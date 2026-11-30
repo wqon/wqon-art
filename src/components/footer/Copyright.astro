@@ -1,0 +1,22 @@
+---
+const year = () => new Date().getFullYear();
+---
+
+<p id="Copyright">
+    Copyright © 2020-{year} WQON.
+    <br />
+    All rights reserved.
+</p>
+
+<style>
+    #Copyright {
+        width: 100%;
+        text-align: center;
+    }
+
+    @media /* desktop */ (width > 768px) {
+        #Copyright {
+            text-align: left;
+        }
+    }
+</style>
