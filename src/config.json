@@ -63,7 +63,13 @@
         "active": true
       },
       {
-        "title": "Gateway",
+        "title": "Guestbook",
+        "href": "/guestbook/",
+        "blank": false,
+        "active": true
+      },
+      {
+        "title": "Links",
         "href": "https://wqon.link/",
         "blank": false,
         "active": true
@@ -128,7 +134,12 @@
       }
     ]
   },
-  "webbuttons": [
+  "buttons": [
+    {
+      "title": "88x31 - Visitor counter",
+      "href": "https://88x31.lol",
+      "src": "https://88x31.lol/counter9.gif"
+    },
     {
       "title": "WQON",
       "href": "https://wqon.art/",
@@ -138,6 +149,11 @@
       "title": "Polyducks",
       "href": "https://polyducks.co.uk/",
       "src": "https://polyducks.co.uk/assets/polyducks-88x31.gif"
+    },
+    {
+      "title": "Polyducks Neocities",
+      "href": "https://polyducks.neocities.org/",
+      "src": "https://polyducks.neocities.org/88x31/polyducks.neocities.88x31.gif"
     },
     {
       "title": "Crabbys Clubhouse",
@@ -173,6 +189,31 @@
       "title": "1bbb",
       "href": "https://1bbb.neocities.org/",
       "src": "https://1bbb.neocities.org/assets/1bbb_88x31.gif"
+    },
+    {
+      "title": "Shen’s World",
+      "href": "https://shens.world/",
+      "src": "https://shens.world/images/badges/shen-88x31-ritual-orange.gif"
+    },
+    {
+      "title": "INKWROUGHT",
+      "href": "https://inkwrought.neocities.org/",
+      "src": "/assets/buttons/inkwrought.gif"
+    },
+    {
+      "title": "Doll Archive",
+      "href": "https://dollarchive.neocities.org/",
+      "src": "https://dollarchive.neocities.org/css/banner.gif"
+    },
+    {
+      "title": "Oleracea",
+      "href": "https://oleracea.neocities.org/",
+      "src": "https://oleracea.neocities.org/88x31/oleracea.gif"
+    },
+    {
+      "title": "Nylmoth",
+      "href": "https://nylmoth.neocities.org/",
+      "src": "https://nylmoth.neocities.org/88x31.gif"
     }
   ]
 }
