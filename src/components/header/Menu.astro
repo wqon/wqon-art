@@ -2,7 +2,7 @@
 import config from "../../config.json";
 ---
 
-<nav id="Menu" class="menu">
+<nav id="Menu">
     {config.menu.header.map(
         (link) =>
             link.active && (
@@ -60,7 +60,7 @@ import config from "../../config.json";
 </nav>
 
 <style>
-    .menu {
+    #Menu {
         height: 100%;
         position: relative;
         display: flex;
@@ -86,7 +86,7 @@ import config from "../../config.json";
     .pageActive {
         color: var(--black);
     }
-    a:hover,
+    a:is(:hover, :active),
     .pageActive,
     .menu:has(.plus-menu a.pageActive) .plus {
         background: var(--light);

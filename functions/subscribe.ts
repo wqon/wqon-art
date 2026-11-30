@@ -23,14 +23,18 @@ export const onRequestPost: PagesFunction = async (context) => {
     const ts = Number(form.get("timestamp"));
     const now = Date.now();
 
-    // referer protection
-    if (!referer || !referer.startsWith("https://wqon.link")) {
-      return new Response("Forbidden", { status: 403 });
+    // DNS MX protection
+    if (!(await hasMX(domain))) {
+      return new Response("Invalid email domain", { status: 400 });
     }
 
-    // honeypot protection
-    if (honeypot && honeypot.trim() !== "") {
-      return new Response("Bot detected", { status: 400 });
+    // referer protection
+    try {
+      if (new URL(referer).origin !== "https://wqon.link") {
+        return new Response("Forbidden", { status: 403 });
+      }
+    } catch {
+      return new Response("Forbidden", { status: 403 });
     }
 
     // timestamp protection
@@ -38,9 +42,9 @@ export const onRequestPost: PagesFunction = async (context) => {
       return new Response("Too fast", { status: 400 });
     }
 
-    // DNS MX protection
-    if (!(await hasMX(domain))) {
-      return new Response("Invalid email domain", { status: 400 });
+    // honeypot protection
+    if (honeypot && honeypot.trim() !== "") {
+      return new Response("Bot detected", { status: 400 });
     }
 
     if (!email) {
