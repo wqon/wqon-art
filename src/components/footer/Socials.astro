@@ -1,0 +1,63 @@
+---
+import config from "../../config.json";
+---
+
+<div id="Socials">
+    {config.menu.socials.map(
+        (link) =>
+            link.active && (
+                <a
+                    class="link"
+                    href={link.href}
+                    target={link.blank ? "_blank" : "_self"}
+                    title={link.title}
+                    data-cursor="pointer"
+                >
+                    <div
+                        class="icon"
+                        style={`--src: url("https://files.wqon.art/socials/${link.title.replaceAll(" ", "")}.png"); --width: ${link.width}; --height: ${link.height};`}
+                        role="img"
+                        aria-label={`${link.title} ${link.blank ? "(new tab)" : "(direct link)"}`}
+                    />
+                </a>
+            ),
+    )}
+</div>
+
+<style>
+    #Socials {
+        --socialzoom: calc(var(--logozoom) / 2);
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        gap: calc((var(--socialzoom) * 1px) * 3);
+        user-select: none;
+    }
+    .link {
+        width: max-content;
+        display: block;
+    }
+    .icon {
+        width: var(--width);
+        height: var(--height);
+        mask-image: var(--src);
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        zoom: var(--socialzoom);
+        background: var(--black);
+    }
+    .link:is(:hover, :active) .icon {
+        translate: 1px 0px;
+    }
+
+    @media /* desktop */ (width > 768px) {
+        #Socials {
+            flex-direction: row;
+        }
+        .link:is(:hover, :active) .icon {
+            translate: 0px -1px;
+        }
+    }
+</style>
