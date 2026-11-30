@@ -4,104 +4,45 @@ import Logotype from "./Logotype.astro";
 ---
 
 <nav id="PocketMenu">
-    <label class="pocket" data-cursor="pointer">
-        <input class="toggle" type="checkbox" />
-        <div class="icon" />
-    </label>
-
-    <div class="menu">
-        <Logotype />
-        <div class="wrapper">
-            <label class="mode" data-cursor="pointer">
-                <input class="mode-toggle" id="setHandMode" type="checkbox" />
-                <span class="left">I’m left-handed!</span>
-                <span class="right">I’m right-handed!</span>
-            </label>
-            <div class="links">
-                {config.menu.header.concat(config.menu.plus).map(
-                    (link) =>
-                        link.active && (
-                            <a
-                                class={
-                                    Astro.url.pathname === link.href
-                                        ? "pageActive"
-                                        : undefined
-                                }
-                                href={
-                                    Astro.url.pathname === link.href
-                                        ? undefined
-                                        : link.href
-                                }
-                                target={link.blank ? "_blank" : "_self"}
-                                data-cursor={
-                                    Astro.url.pathname === link.href
-                                        ? undefined
-                                        : "pointer"
-                                }
-                            >
-                                <span>{link.title}</span>
-                            </a>
-                        ),
-                )}
-            </div>
+    <Logotype />
+    <div class="wrapper">
+        <label class="mode" data-cursor="pointer">
+            <input class="mode-toggle" id="setHandMode" type="checkbox" />
+            <span class="left">I&rsquo;m left-handed!</span>
+            <span class="right">I&rsquo;m right-handed!</span>
+        </label>
+        <div class="links">
+            {config.menu.header.concat(config.menu.plus).map(
+                (link) =>
+                    link.active && (
+                        <a
+                            class={
+                                Astro.url.pathname === link.href
+                                    ? "pageActive"
+                                    : undefined
+                            }
+                            href={
+                                Astro.url.pathname === link.href
+                                    ? undefined
+                                    : link.href
+                            }
+                            target={link.blank ? "_blank" : "_self"}
+                            data-cursor={
+                                Astro.url.pathname === link.href
+                                    ? undefined
+                                    : "pointer"
+                            }
+                        >
+                            <span>{link.title}</span>
+                        </a>
+                    ),
+            )}
         </div>
     </div>
 </nav>
 
 <style>
-    .toggle {
-        display: none;
-        pointer-events: auto;
-    }
-
-    .pocket,
-    .icon {
-        cursor: pointer;
-    }
-    .pocket {
-        position: relative;
-        display: block;
-        width: max-content;
-        aspect-ratio: 1;
-        background: var(--passive);
-        padding: var(--logopad);
-    }
-    .icon {
-        width: 7px;
-        aspect-ratio: 1;
-        mask-image: url("/assets/pocket_invert.png");
-        mask-size: 7px 63px;
-        mask-position: 0px 0px;
-        mask-repeat: no-repeat;
-        image-rendering: pixelated;
-        zoom: var(--logozoom);
-        background: var(--black);
-        animation: 400ms steps(4, end) forwards toPocket;
-    }
-    @keyframes toPocket {
-        from {
-            mask-position: 0px -28px;
-        }
-        to {
-            mask-position: 0px -56px;
-        }
-    }
-    .toggle:checked ~ .icon {
-        animation: 400ms steps(4, end) forwards toPocketX;
-    }
-    @keyframes toPocketX {
-        from {
-            mask-position: 0px 0px;
-        }
-        to {
-            mask-position: 0px -28px;
-        }
-    }
-    .pocket:active .icon {
-        transform: var(--scale);
-    }
-
-    .menu {
+    #PocketMenu {
         position: fixed;
         inset: 0;
         top: calc(var(--headergap) + 2px);
@@ -114,14 +55,15 @@ import Logotype from "./Logotype.astro";
             rgb(from var(--passive) r g b / 75%)
         );
         backdrop-filter: grayscale(1) brightness(100%) blur(var(--4));
-        border-bottom: var(--border);
+        border: var(--border);
+        border-top: none;
         visibility: hidden;
         translate: 0 -101%;
         transition:
             translate 400ms ease-out,
             visibility 0ms 400ms allow-discrete;
     }
-    .pocket:has(.toggle:checked) ~ .menu {
+    :global(header.mobile .content:has(#Pocket .toggle:checked)) ~ #PocketMenu {
         visibility: visible;
         translate: 0 0;
         transition:
@@ -201,19 +143,18 @@ import Logotype from "./Logotype.astro";
         padding-right: 0;
     }
     a,
-    a:active,
     .pageActive {
         color: var(--black);
     }
-    a:active,
+    a:is(:hover, :active),
     .pageActive {
-        background: var(--light);
         font-family: "Mellow";
     }
     a:active span {
         transform: var(--negscale);
     }
     .pageActive {
+        background: var(--light);
         cursor: default;
     }
     .pageActive:active span {

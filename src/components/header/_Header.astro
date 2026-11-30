@@ -1,13 +1,17 @@
 ---
 import Logo from "./Logo.astro";
 import Promo from "./Promo.astro";
+import Pocket from "./Pocket.astro";
 import PocketMenu from "./PocketMenu.astro";
 import Menu from "./Menu.astro";
 ---
 
 <header class="mobile">
-    <Logo />
-    <Promo />
+    <div class="content">
+        <Logo />
+        <Promo />
+        <Pocket />
+    </div>
     <PocketMenu />
 </header>
 
@@ -17,8 +21,7 @@ import Menu from "./Menu.astro";
 </header>
 
 <style>
-    .mobile,
-    .desktop,
+    header,
     :global(.bar) {
         user-select: none;
     }
@@ -31,6 +34,8 @@ import Menu from "./Menu.astro";
         .mobile {
             position: sticky;
             top: 0px;
+        }
+        .mobile .content {
             display: grid;
             grid-template: var(--headergap) / auto 1fr auto;
         }
