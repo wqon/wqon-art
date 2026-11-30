@@ -1,5 +1,5 @@
 ---
-import config from "../../config.json";
+import buttons from "../../data/_Buttons.json";
 ---
 
 <aside id="Buttons">
@@ -15,7 +15,7 @@ import config from "../../config.json";
         .
     </p>
     <div class="slider">
-        {config.buttons.map((button) => (
+        {buttons.map((button) => (
             <a
                 href={button.href}
                 title={button.title}
@@ -45,7 +45,7 @@ import config from "../../config.json";
     .slider {
         display: inline-flex;
         gap: var(--4);
-        scrollbar-color: var(--passive) var(--void);
+        scrollbar-color: var(--dark) var(--void);
         border-radius: var(--r);
         padding: var(--pad);
         overflow-x: scroll;
@@ -56,10 +56,9 @@ import config from "../../config.json";
     }
     .slider a:hover {
         translate: 0 -2px;
-        transform: scale(2);
     }
-    .slider a:hover:is(:first-of-type, :last-of-type) {
-        transform: none;
+    .slider a:not(:first-of-type, :last-of-type):hover {
+        transform: scale(2);
     }
     .slider a:active {
         translate: 0 1px;
