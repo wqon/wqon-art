@@ -1,7 +1,7 @@
-<div class="cursor"></div>
+<div id="Cursor" class="cursor" />
 
 <style>
-    .cursor {
+    #Cursor {
         height: 7px;
         width: 7px;
         background: transparent url("/assets/cursor.png") 0 0 no-repeat;
@@ -10,17 +10,17 @@
         transform: scale(3);
         pointer-events: none;
     }
-    .cursor.pointer {
+    #Cursor.pointer {
         height: 7px;
         width: 11px;
         background-position: -7px 0;
     }
-    .cursor.text {
+    #Cursor.text {
         height: 7px;
         width: 5px;
         background-position: -18px 0;
     }
-    .cursor.tickling {
+    #Cursor.tickling {
         height: 7px;
         width: 38px;
         background-position: -23px 0;
@@ -37,14 +37,14 @@
     }
 
     @media /* mobile behavior */ (pointer: coarse) {
-        .cursor {
+        #Cursor {
             display: none;
         }
     }
 </style>
 
 <script is:inline>
-    const cursor = document.querySelector(".cursor");
+    const cursor = document.querySelector("#Cursor");
     const offsetX = 6;
     const offsetY = 6;
 

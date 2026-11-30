@@ -1,6 +1,7 @@
 ---
 import "./global.css";
 import "./fontface.css";
+import "./brz.css";
 import Head from "../components/Head.astro";
 import Header from "../components/header/_Header.astro";
 import Logotype from "../components/header/Logotype.astro";
@@ -8,7 +9,7 @@ import Promo from "../components/header/Promo.astro";
 import Footer from "../components/footer/_Footer.astro";
 import Loader from "../components/Loader.astro";
 import Cursor from "../components/Cursor.astro";
-import BorderZ from "../components/BorderZ.astro";
+import Border from "../components/Border.astro";
 
 const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
     Astro.props;
@@ -44,7 +45,7 @@ const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
         </main>
         <Loader />
         <Cursor />
-        <BorderZ />
+        <Border />
     </body>
 </html>
 

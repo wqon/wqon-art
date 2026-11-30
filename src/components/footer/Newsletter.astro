@@ -2,9 +2,9 @@
     <div>
         <h3>W’s Club</h3>
         <p>
-            I occasionally send out newsletters about new fonts, things I’m
-            working on, behind-the-scenes insights, and the occasional discount
-            code or useful tip.
+            I share newsletters about released fonts, projects I’m working on,
+            behind-the-scenes insights, and the occasional discount code or
+            useful tip. Usually once a month.
         </p>
     </div>
     <form id="formSubscribe" action="/subscribe" method="POST">
@@ -50,6 +50,7 @@
         background: var(--light);
         color: var(--black);
         padding: calc(var(--headergap) / 1.5);
+        scroll-margin-top: var(--scroll);
     }
 
     form {
@@ -88,6 +89,7 @@
         outline: var(--4) solid var(--white);
         border-radius: var(--r);
         margin-top: calc(var(--gap) * 2);
+        scroll-margin-top: var(--scroll);
     }
     #Newsletter:has(#subscribed:target) form {
         display: none;

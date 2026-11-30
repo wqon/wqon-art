@@ -87,13 +87,15 @@ import config from "../../config.json";
         color: var(--black);
     }
     a:is(:hover, :active),
-    .pageActive,
-    .menu:has(.plus-menu a.pageActive) .plus {
-        background: var(--light);
+    .pageActive {
         font-family: "Mellow";
     }
     a:active span {
         transform: var(--negscale);
+    }
+    .pageActive,
+    #Menu:has(.plus-menu a.pageActive) .plus {
+        background: var(--light);
     }
     .pageActive {
         cursor: default;

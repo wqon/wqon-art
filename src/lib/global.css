@@ -36,9 +36,14 @@
     --64: 4rem;
     --80: 5rem;
     --96: 6rem;
+    --112: 7rem;
     --128: 8rem;
+    --144: 9rem;
+    --160: 10rem;
+    --176: 11rem;
     --192: 12rem;
     --256: 16rem;
+    --scroll: var(--256);
     --border: var(--1) solid var(--dark);
     --r: var(--2);
     --rad: var(--8);
@@ -67,9 +72,11 @@ html {
     font-weight: 400;
     line-height: 1.8;
 }
+html,
 html * {
     cursor: inherit;
 }
+html.js-ready,
 html.js-ready * {
     cursor: none !important;
 }
@@ -136,6 +143,9 @@ a:visited {
 a {
     display: inline-block;
     text-decoration: none;
+}
+a,
+a:is(span, img, div) {
     cursor: pointer;
 }
 p a:hover,

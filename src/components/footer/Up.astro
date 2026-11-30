@@ -29,14 +29,14 @@
 
 <script is:inline>
     document
-        .querySelector("footer.mobile #Up")
+        .querySelector("footer .mobile #Up")
         .addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
             console.log("Wanna up? Okay!");
         });
 
     document
-        .querySelector("footer.desktop #Up")
+        .querySelector("footer .desktop #Up")
         .addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
             console.log("Wanna up? Okay!");
