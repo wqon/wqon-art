@@ -66,11 +66,34 @@
             border-left: var(--border);
             border-right: var(--border);
         }
-        :global(footer) {
+        :global(footer.mobile) {
             border: var(--border);
         }
-        :global(#Newsletter) {
-            border-bottom: var(--border);
+        :global(footer.mobile > .content) {
+            border-top: var(--border);
+        }
+        :global(#WebButtons) {
+            border-top: var(--border);
+        }
+
+        /* -------- RADIUS -------- */
+        :global(header.mobile) {
+            border-radius: 0 0 var(--rad) var(--rad);
+            overflow: hidden;
+        }
+        :global(#PocketMenu > .menu) {
+            box-shadow: 0px -8px 0px 8px var(--light);
+        }
+        :global(footer.mobile) {
+            border-radius: var(--rad) var(--rad) 0 0;
+            overflow: hidden;
+        }
+        :global(footer.mobile > .content) {
+            border-radius: var(--rad) var(--rad) 0 0;
+            box-shadow: 0px -8px 0px 8px var(--light);
+        }
+        :global(#WebButtons) {
+            border-radius: var(--rad) var(--rad) 0 0;
         }
     }
 
@@ -105,8 +128,33 @@
         :global(footer) {
             border: var(--border);
         }
-        :global(#Newsletter) {
-            border-bottom: var(--border);
+        :global(footer.desktop > .content) {
+            border-top: var(--border);
+        }
+        :global(#WebButtons) {
+            border-top: var(--border);
+        }
+
+        /* -------- RADIUS -------- */
+        :global(header.desktop) {
+            border-radius: 0 0 var(--rad) 0;
+            overflow: hidden;
+        }
+        :global(main > .wrapper > .content > .bar) {
+            border-radius: 0 0 var(--rad) 0;
+            box-shadow: -8px -8px 0px 8px var(--light);
+            overflow: hidden;
+        }
+        :global(footer.desktop) {
+            border-radius: 0 var(--rad) 0 0;
+            overflow: hidden;
+        }
+        :global(footer.desktop > .content) {
+            border-radius: var(--rad) var(--rad) 0 0;
+            box-shadow: 0px -8px 0px 8px var(--light);
+        }
+        :global(#WebButtons) {
+            border-radius: var(--rad) var(--rad) 0 0;
         }
     }
 </style>
