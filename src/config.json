@@ -11,28 +11,24 @@
   "menu": {
     "header": [
       {
-        "class": "portfolio",
         "title": "PORTFOLIO",
         "href": "/",
         "blank": false,
         "active": true
       },
       {
-        "class": "fonts",
         "title": "FONTS",
         "href": "https://wqonart.itch.io/",
         "blank": false,
         "active": true
       },
       {
-        "class": "hire-me",
         "title": "HIRE ME",
         "href": "/hire-me/",
         "blank": false,
         "active": true
       },
       {
-        "class": "posts",
         "title": "POSTS",
         "href": "/posts/",
         "blank": false,
@@ -41,14 +37,12 @@
     ],
     "plus": [
       {
-        "class": "about",
         "title": "ABOUT",
         "href": "/about/",
         "blank": false,
         "active": true
       },
       {
-        "class": "support",
         "title": "SUPPORT",
         "href": "/support/",
         "blank": false,
@@ -57,19 +51,128 @@
     ],
     "footer": [
       {
-        "class": "privacy",
         "title": "Privacy",
         "href": "/privacy/",
         "blank": false,
         "active": true
       },
       {
-        "class": "terms",
         "title": "Terms",
         "href": "/terms/",
         "blank": false,
         "active": true
+      },
+      {
+        "title": "Gateway",
+        "href": "https://wqon.link/",
+        "blank": false,
+        "active": true
+      }
+    ],
+    "socials": [
+      {
+        "title": "Bluesky",
+        "href": "https://bsky.app/profile/wqon.art",
+        "width": "9px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "Patreon",
+        "href": "https://www.patreon.com/wqonart",
+        "width": "8px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "Lospec",
+        "href": "https://lospec.com/wqonart",
+        "width": "6px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "Tumblr",
+        "href": "https://www.tumblr.com/wqonart",
+        "width": "6px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "Itchio",
+        "href": "https://wqonart.itch.io/",
+        "width": "8px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "INPRNT",
+        "href": "https://www.inprnt.com/",
+        "width": "9px",
+        "height": "8px",
+        "blank": true,
+        "active": true
+      },
+      {
+        "title": "GitHub",
+        "href": "https://github.com/wqon",
+        "width": "8px",
+        "height": "8px",
+        "blank": true,
+        "active": true
       }
     ]
-  }
+  },
+  "webbuttons": [
+    {
+      "title": "WQON",
+      "href": "https://wqon.art/",
+      "src": "/assets/button.gif"
+    },
+    {
+      "title": "Polyducks",
+      "href": "https://polyducks.co.uk/",
+      "src": "https://polyducks.co.uk/assets/polyducks-88x31.gif"
+    },
+    {
+      "title": "Crabbys Clubhouse",
+      "href": "https://www.cheekynauts.com/crabbys_clubhouse/",
+      "src": "https://www.cheekynauts.com/crabbys_clubhouse/images/crabbys_clubhouse_88x31.gif"
+    },
+    {
+      "title": "SeeOne",
+      "href": "https://seeone.neocities.org/",
+      "src": "https://seeone.neocities.org/Button.gif"
+    },
+    {
+      "title": "Stardop",
+      "href": "https://stardop.neocities.org/",
+      "src": "https://stardop.neocities.org/Neo-banner.png"
+    },
+    {
+      "title": "Ash",
+      "href": "https://aerialdash.neocities.org/",
+      "src": "https://aerialdash.neocities.org/resources_art/sitebanner1.gif"
+    },
+    {
+      "title": "BATFEULA",
+      "href": "https://batfeula.neocities.org/",
+      "src": "https://batfeula.neocities.org/asset/batfeula_website_button.gif"
+    },
+    {
+      "title": "Mayke",
+      "href": "https://www.maykearth.com.br/en",
+      "src": "https://static.wixstatic.com/media/075076_a8b2f9a3ac594eb98eef27124f94be75~mv2.gif"
+    },
+    {
+      "title": "1bbb",
+      "href": "https://1bbb.neocities.org/",
+      "src": "https://1bbb.neocities.org/assets/1bbb_88x31.gif"
+    }
+  ]
 }

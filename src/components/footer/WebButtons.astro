@@ -1,0 +1,103 @@
+---
+import config from "../../config.json";
+---
+
+<aside id="WebButtons">
+    <p>
+        My 88x31px web buttons collection of cool folks!{" "}
+        <a href="/buttons#Get" data-cursor="pointer">
+            Get mine
+        </a>{" "}
+        or view{" "}
+        <a href="/buttons" data-cursor="pointer">
+            full collection
+        </a>
+        .
+    </p>
+    <div class="slider">
+        {config.webbuttons.map((button) => (
+            <a href={button.href} title={button.title} data-cursor="pointer">
+                <img src={button.src} alt={button.title} />
+            </a>
+        ))}
+    </div>
+</aside>
+
+<style>
+    #WebButtons {
+        display: flex;
+        flex-direction: column;
+        background: var(--white);
+    }
+    p {
+        font-size: var(--s);
+        text-align: center;
+        padding: var(--16);
+        padding-bottom: var(--8);
+    }
+    .slider {
+        display: inline-flex;
+        gap: var(--4);
+        scrollbar-color: var(--passive) var(--void);
+        border-radius: var(--r);
+        padding-top: var(--1);
+        padding-bottom: var(--16);
+        margin: 0 var(--16);
+        overflow-x: scroll;
+        user-select: none;
+    }
+    .slider a {
+        line-height: 0;
+    }
+    .slider a:hover {
+        translate: 0 -1px;
+    }
+    .slider a:active {
+        translate: 0 1px;
+    }
+
+    @media /* desktop */ (width > 768px) {
+        p {
+            font-size: var(--s);
+            text-align: center;
+            padding: var(--24);
+            padding-bottom: var(--12);
+        }
+        .slider {
+            padding-bottom: var(--24);
+            margin: 0 var(--24);
+        }
+    }
+</style>
+
+<script is:inline>
+    // mouse -> finger
+    const slider = document.querySelector(".slider");
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener("mousedown", (e) => {
+        isDown = true;
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+    });
+    slider.addEventListener("mouseleave", () => {
+        isDown = false;
+    });
+    slider.addEventListener("mouseup", () => {
+        isDown = false;
+    });
+
+    slider.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+
+        e.preventDefault();
+
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 1.5;
+
+        slider.scrollLeft = scrollLeft - walk;
+    });
+</script>
