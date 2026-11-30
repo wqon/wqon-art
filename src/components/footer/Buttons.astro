@@ -2,7 +2,7 @@
 import config from "../../config.json";
 ---
 
-<aside id="WebButtons">
+<aside id="Buttons">
     <p>
         My 88x31px web buttons collection of cool folks!{" "}
         <a href="/buttons#Get" data-cursor="pointer">
@@ -15,34 +15,39 @@ import config from "../../config.json";
         .
     </p>
     <div class="slider">
-        {config.webbuttons.map((button) => (
-            <a href={button.href} title={button.title} data-cursor="pointer">
-                <img src={button.src} alt={button.title} />
+        {config.buttons.map((button) => (
+            <a
+                href={button.href}
+                title={button.title}
+                target="_blank"
+                data-cursor="pointer"
+            >
+                <img src={button.src} alt={button.title} loading="lazy" />
             </a>
         ))}
     </div>
 </aside>
 
 <style>
-    #WebButtons {
+    #Buttons {
+        --pad: var(--24);
         display: flex;
         flex-direction: column;
-        background: var(--white);
+        background: var(--passive);
     }
     p {
         font-size: var(--s);
         text-align: center;
-        padding: var(--16);
-        padding-bottom: var(--8);
+        padding: var(--pad);
+        padding-bottom: 0;
+        margin-bottom: calc(0px - (var(--pad) / 4));
     }
     .slider {
         display: inline-flex;
         gap: var(--4);
         scrollbar-color: var(--passive) var(--void);
         border-radius: var(--r);
-        padding-top: var(--1);
-        padding-bottom: var(--16);
-        margin: 0 var(--16);
+        padding: var(--pad);
         overflow-x: scroll;
         user-select: none;
     }
@@ -50,22 +55,24 @@ import config from "../../config.json";
         line-height: 0;
     }
     .slider a:hover {
-        translate: 0 -1px;
+        translate: 0 -2px;
+        transform: scale(2);
+    }
+    .slider a:hover:is(:first-of-type, :last-of-type) {
+        transform: none;
     }
     .slider a:active {
         translate: 0 1px;
     }
+    .slider a img {
+        width: auto;
+        height: auto;
+        pointer-events: auto;
+    }
 
     @media /* desktop */ (width > 768px) {
-        p {
-            font-size: var(--s);
-            text-align: center;
-            padding: var(--24);
-            padding-bottom: var(--12);
-        }
-        .slider {
-            padding-bottom: var(--24);
-            margin: 0 var(--24);
+        #Buttons {
+            --pad: var(--32);
         }
     }
 </style>
@@ -100,4 +107,16 @@ import config from "../../config.json";
 
         slider.scrollLeft = scrollLeft - walk;
     });
+
+    slider.addEventListener(
+        "click",
+        (e) => {
+            if (isDragging) {
+                e.preventDefault();
+                e.stopPropagation();
+                isDragging = false;
+            }
+        },
+        true,
+    );
 </script>
