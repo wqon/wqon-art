@@ -1,16 +1,16 @@
 ---
 import Newsletter from "../../components/footer/Newsletter.astro";
-import ByHuman from "../../components/footer/ByHuman.astro";
 import Socials from "../../components/footer/Socials.astro";
+import Menu from "../../components/footer/FooterMenu.astro";
 import Up from "../../components/footer/Up.astro";
 import Copyright from "../../components/footer/Copyright.astro";
-import Menu from "../../components/footer/FooterMenu.astro";
-import WebButtons from "../../components/footer/WebButtons.astro";
+import ByHuman from "../../components/footer/ByHuman.astro";
+import Buttons from "../../components/footer/Buttons.astro";
 ---
 
-<footer class="mobile">
+<footer>
     <Newsletter />
-    <div class="content">
+    <div class="mobile">
         <div class="a">
             <Socials />
             <div class="b">
@@ -23,12 +23,7 @@ import WebButtons from "../../components/footer/WebButtons.astro";
             <ByHuman />
         </div>
     </div>
-    <WebButtons />
-</footer>
-
-<footer class="desktop">
-    <Newsletter />
-    <div class="content">
+    <div class="desktop">
         <div class="a">
             <div class="b">
                 <Socials />
@@ -41,15 +36,16 @@ import WebButtons from "../../components/footer/WebButtons.astro";
             <ByHuman />
         </div>
     </div>
-    <WebButtons />
+    <Buttons />
 </footer>
 
 <style>
-    .mobile,
-    .desktop {
+    footer {
+        display: block;
         margin-top: -1px;
     }
-    .content {
+    .mobile,
+    .desktop {
         background: var(--passive);
     }
 
@@ -59,9 +55,6 @@ import WebButtons from "../../components/footer/WebButtons.astro";
         }
 
         .mobile {
-            display: block;
-        }
-        .content {
             display: flex;
             flex-direction: column;
             gap: var(--headergap);
@@ -91,9 +84,6 @@ import WebButtons from "../../components/footer/WebButtons.astro";
         }
 
         .desktop {
-            display: block;
-        }
-        .content {
             display: flex;
             flex-direction: column;
             gap: calc(var(--headergap) / 2);
