@@ -1,0 +1,130 @@
+/* -------- Z -------- */
+#Cursor {
+    z-index: 512;
+}
+header.mobile > .content {
+    z-index: 128;
+}
+#PocketMenu {
+    z-index: -1;
+}
+header.desktop {
+    z-index: 126;
+}
+header.desktop #Logo {
+    z-index: 125;
+}
+header.desktop > .bar {
+    z-index: 124;
+}
+footer {
+    z-index: 96;
+}
+
+@media /* mobile */ (width <= 768px) {
+    /* -------- BORDERS -------- */
+    header.mobile > .content {
+        border: var(--border);
+    }
+    #Promo {
+        border-left: var(--border);
+        border-right: var(--border);
+    }
+    #Logotype {
+        border-bottom: var(--border);
+    }
+    main > .wrapper > .content {
+        border-left: var(--border);
+        border-right: var(--border);
+    }
+    footer {
+        border: var(--border);
+    }
+    footer .mobile {
+        border-top: var(--border);
+    }
+    #Buttons {
+        border-top: var(--border);
+    }
+
+    /* -------- RADIUS -------- */
+    header.mobile > .content {
+        border-radius: 0 0 var(--rad) var(--rad);
+        overflow: clip;
+    }
+    #PocketMenu {
+        box-shadow: 0px -8px 0px 8px var(--light);
+    }
+    footer {
+        border-radius: var(--rad) var(--rad) 0 0;
+        overflow: clip;
+    }
+    footer .mobile {
+        border-radius: var(--rad) var(--rad) 0 0;
+        box-shadow: 0px -8px 0px 8px var(--light);
+    }
+    #Buttons {
+        border-radius: var(--rad) var(--rad) 0 0;
+    }
+}
+
+@media /* desktop */ (width > 768px) {
+    .pocket-border {
+        display: none;
+    }
+
+    .border {
+        position: fixed;
+        inset: 0;
+        border: var(--border);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    /* -------- BORDERS -------- */
+    header.desktop {
+        border: var(--border);
+    }
+    .bar {
+        box-sizing: content-box;
+        border-top: var(--border);
+        border-bottom: var(--border);
+    }
+    #Logotype {
+        border-right: var(--border);
+    }
+    main > .wrapper > .content {
+        border-right: var(--border);
+    }
+    footer {
+        border: var(--border);
+    }
+    footer .desktop {
+        border-top: var(--border);
+    }
+    #Buttons {
+        border-top: var(--border);
+    }
+
+    /* -------- RADIUS -------- */
+    header.desktop {
+        border-radius: 0 0 var(--rad) 0;
+        overflow: clip;
+    }
+    main > .wrapper > .content > .bar {
+        border-radius: 0 0 var(--rad) 0;
+        box-shadow: -8px -8px 0px 8px var(--light);
+        overflow: clip;
+    }
+    footer {
+        border-radius: 0 var(--rad) 0 0;
+        overflow: clip;
+    }
+    footer .desktop {
+        border-radius: var(--rad) var(--rad) 0 0;
+        box-shadow: 0px -8px 0px 8px var(--light);
+    }
+    #Buttons {
+        border-radius: var(--rad) var(--rad) 0 0;
+    }
+}
