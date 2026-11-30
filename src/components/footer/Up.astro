@@ -1,0 +1,44 @@
+<button id="Up" data-cursor="pointer">
+    <span class="outline">⬆</span>
+    <span class="fill">⬆</span>
+</button>
+
+<style>
+    #Up {
+        position: relative;
+        width: max-content;
+        background: none;
+        color: var(--dark);
+        font-size: var(--h2);
+        line-height: 1;
+        border: none;
+        user-select: none;
+        padding: 0;
+    }
+    #Up:hover {
+        transform: var(--scale);
+    }
+    .outline {
+        position: absolute;
+    }
+    .fill {
+        color: var(--light);
+        font-family: "Mellow";
+    }
+</style>
+
+<script is:inline>
+    document
+        .querySelector("footer.mobile #Up")
+        .addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            console.log("Wanna up? Okay!");
+        });
+
+    document
+        .querySelector("footer.desktop #Up")
+        .addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            console.log("Wanna up? Okay!");
+        });
+</script>
