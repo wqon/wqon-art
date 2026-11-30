@@ -1,0 +1,60 @@
+---
+import config from "../../config.json";
+---
+
+<nav id="FooterMenu">
+    {config.menu.footer.map(
+        (link) =>
+            link.active && (
+                <a
+                    class={
+                        Astro.url.pathname === link.href
+                            ? "pageActive"
+                            : undefined
+                    }
+                    href={
+                        Astro.url.pathname === link.href ? undefined : link.href
+                    }
+                    target={link.blank ? "_blank" : "_self"}
+                    data-cursor={
+                        Astro.url.pathname === link.href ? undefined : "pointer"
+                    }
+                >
+                    <span>{link.title}</span>
+                </a>
+            ),
+    )}
+</nav>
+
+<style>
+    #FooterMenu {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: calc(var(--gap) * 1.5);
+        user-select: none;
+    }
+    a {
+        color: var(--black);
+        font-family: "Mellow Void", sans-serif;
+        font-size: calc(var(--l) * 1.125);
+        line-height: 1.2;
+    }
+    :is(a:hover, a:active),
+    .pageActive {
+        font-family: "Mellow";
+    }
+    a:active:not(.pageActive) {
+        translate: 0 1px;
+    }
+
+    @media /* desktop */ (width > 768px) {
+        #FooterMenu {
+            flex-direction: row;
+            gap: calc(var(--gap) * 1.125);
+        }
+        a {
+            font-size: var(--l);
+        }
+    }
+</style>
