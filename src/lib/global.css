@@ -14,7 +14,7 @@
     --s: clamp(0.625rem, -0.125rem + 1.5625vw, 0.875rem);
     --m: clamp(0.875rem, 0.125rem + 1.5625vw, 1.125rem);
     --l: clamp(1.125rem, 0.375rem + 1.5625vw, 1.375rem);
-    --gap: clamp(0.5rem, -0.0714rem + 1.1905dvw, 1rem);
+    --gap: clamp(0.5rem, -1rem + 3.125vw, 1rem);
     --sitegap: clamp(2rem, -0.2857rem + 4.7619dvw, 4rem);
     --logozoom: 6;
     --logopixel: calc(var(--logozoom) * 1px);
@@ -49,7 +49,7 @@
     --rad: var(--8);
 }
 
-/* -------- CORE -------- */
+/* <-------- CORE --------> */
 ::selection {
     background: var(--accent);
     color: var(--subaccent);
@@ -81,11 +81,10 @@ html.js-ready * {
     cursor: none !important;
 }
 body {
-    color: var(--white);
+    color: var(--dark);
     font-size: var(--m);
 }
 main {
-    color: var(--dark);
     width: 100%;
     max-width: 100svw;
     white-space: normal;
@@ -93,7 +92,7 @@ main {
     overflow: clip;
 }
 
-/* ———————— SIZING ———————— */
+/* <-------- SIZING --------> */
 h3,
 .h3 {
     font-size: var(--h3);
@@ -125,7 +124,7 @@ h1,
     height: var(--gap);
 }
 
-/* ———————— ELEMENTS ———————— */
+/* <-------- ELEMENTS --------> */
 :is(h1, h2, h3) {
     font-family: "Mellow";
 }
@@ -162,8 +161,16 @@ img {
     pointer-events: none;
 }
 .hd {
+    max-width: 100%;
+    height: auto;
     image-rendering: smooth;
 }
+
+video {
+    max-width: 100%;
+    height: auto;
+}
+
 form {
     width: 100%;
 }
@@ -216,7 +223,9 @@ button:active {
     translate: 0 1px;
 }
 
-/* -------- MODS -------- */
+/* <-------- SPACING -------->  */
+
+/* <-------- MODS --------> */
 .seo {
     position: absolute;
     visibility: hidden;
@@ -224,7 +233,7 @@ button:active {
     user-select: none;
 }
 
-/* -------- RESPONSIVENESS -------- */
+/* <-------- RESPONSIVENESS --------> */
 @media /* mobile */ (width <= 768px) {
     :root {
         --logozoom: 6;

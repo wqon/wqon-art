@@ -1,3 +1,14 @@
+<aside id="Switch">
+    <label class="grid">
+        <input name="toggle" type="radio" />
+        <div class="icon" />
+    </label>
+    <label class="split">
+        <input name="toggle" type="radio" />
+        <div class="icon" />
+    </label>
+</aside>
+
 <aside id="Settings">
     <label class="gear" data-cursor="pointer">
         <input class="toggle" type="checkbox" />
@@ -6,6 +17,16 @@
 </aside>
 
 <style>
+    #Switch {
+        position: absolute;
+        right: var(--16);
+        bottom: var(--16);
+        display: block;
+        border: var(--border);
+        border-radius: var(--r);
+        user-select: none;
+    }
+
     .toggle {
         display: none;
         pointer-events: auto;

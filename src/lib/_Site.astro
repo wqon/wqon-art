@@ -3,7 +3,6 @@ import "./global.css";
 import "./fontface.css";
 import "./brz.css";
 import Head from "../components/Head.astro";
-import Settings from "../components/Settings.astro";
 import Header from "../components/header/_Header.astro";
 import Logotype from "../components/header/Logotype.astro";
 import Promo from "../components/header/Promo.astro";
@@ -20,7 +19,8 @@ const {
     ogTitle,
     ogDescription,
     ogImage,
-    bg,
+    background,
+    color,
 } = Astro.props;
 ---
 
@@ -38,17 +38,21 @@ const {
         ogDescription={ogDescription}
         ogImage={ogImage}
     />
-    <body style={`background: ${bg ? bg : "var(--passive)"}`}>
-        <Settings />
+    <body style={`background: ${background ? background : "var(--passive)"};`}>
         <main>
             <div class="wrapper">
                 <Header />
-                <div class="content">
-                    <div class="bar">
+                <div
+                    class="content"
+                    style={`color: ${color || "var(--dark)"};`}
+                >
+                    <div class="a">
                         <Logotype />
                         <Promo />
                     </div>
-                    <slot />
+                    <div class="b">
+                        <slot />
+                    </div>
                 </div>
             </div>
             <Footer />
@@ -69,25 +73,27 @@ const {
         display: flex;
         flex-direction: column;
     }
-    .bar {
-        display: none;
-    }
     .content {
         flex: 1;
-        color: var(--dark);
+    }
+    .a {
+        display: none;
     }
 
     @media /* desktop */ (width > 768px) {
         .wrapper {
             flex-direction: row;
         }
-        .bar {
+        .a {
             height: var(--headergap);
             position: sticky;
             top: 0px;
             display: grid;
             grid-template: auto / auto 1fr;
             border-radius: 0 0 var(--ri) 0;
+        }
+        .content {
+            max-width: calc(100% - var(--headergap));
         }
         :global(#Logotype) {
             padding: 0 var(--16);

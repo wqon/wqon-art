@@ -18,12 +18,6 @@
       },
       {
         "on": true,
-        "title": "ABOUT",
-        "href": "/about/",
-        "blank": false
-      },
-      {
-        "on": true,
         "title": "HIRE ME",
         "href": "/hire-me/",
         "blank": false
@@ -32,6 +26,12 @@
         "on": true,
         "title": "SHOP",
         "href": "https://wqonart.itch.io/",
+        "blank": false
+      },
+      {
+        "on": true,
+        "title": "POSTS",
+        "href": "/posts/",
         "blank": false
       }
     ],
@@ -44,8 +44,8 @@
       },
       {
         "on": true,
-        "title": "POSTS",
-        "href": "/posts/",
+        "title": "ABOUT",
+        "href": "/about/",
         "blank": false
       }
     ],
