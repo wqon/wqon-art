@@ -11,126 +11,126 @@
   "menu": {
     "header": [
       {
+        "on": true,
         "title": "PORTFOLIO",
         "href": "/",
-        "blank": false,
-        "active": true
+        "blank": false
       },
       {
-        "title": "FONTS",
-        "href": "https://wqonart.itch.io/",
-        "blank": false,
-        "active": true
+        "on": true,
+        "title": "ABOUT",
+        "href": "/about/",
+        "blank": false
       },
       {
+        "on": true,
         "title": "HIRE ME",
         "href": "/hire-me/",
-        "blank": false,
-        "active": true
+        "blank": false
       },
       {
-        "title": "POSTS",
-        "href": "/posts/",
-        "blank": false,
-        "active": true
+        "on": true,
+        "title": "SHOP",
+        "href": "https://wqonart.itch.io/",
+        "blank": false
       }
     ],
     "plus": [
       {
-        "title": "ABOUT",
-        "href": "/about/",
-        "blank": false,
-        "active": true
-      },
-      {
+        "on": true,
         "title": "SUPPORT",
         "href": "/support/",
-        "blank": false,
-        "active": true
+        "blank": false
+      },
+      {
+        "on": true,
+        "title": "POSTS",
+        "href": "/posts/",
+        "blank": false
       }
     ],
     "footer": [
       {
+        "on": true,
         "title": "Privacy",
         "href": "/privacy/",
-        "blank": false,
-        "active": true
+        "blank": false
       },
       {
+        "on": true,
         "title": "Terms",
         "href": "/terms/",
-        "blank": false,
-        "active": true
+        "blank": false
       },
       {
+        "on": true,
         "title": "Guestbook",
         "href": "/guestbook/",
-        "blank": false,
-        "active": true
+        "blank": false
       },
       {
-        "title": "Links",
-        "href": "https://wqon.link/",
-        "blank": false,
-        "active": true
+        "on": true,
+        "title": "Account",
+        "href": "/account/",
+        "blank": false
       }
     ],
     "socials": [
       {
+        "on": true,
         "title": "Bluesky",
         "href": "https://bsky.app/profile/wqon.art",
         "width": "9px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "Patreon",
         "href": "https://www.patreon.com/wqonart",
         "width": "8px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "Lospec",
         "href": "https://lospec.com/wqonart",
         "width": "6px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "Tumblr",
         "href": "https://www.tumblr.com/wqonart",
         "width": "6px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "Itchio",
         "href": "https://wqonart.itch.io/",
         "width": "8px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "INPRNT",
         "href": "https://www.inprnt.com/",
         "width": "9px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       },
       {
+        "on": true,
         "title": "GitHub",
         "href": "https://github.com/wqon",
         "width": "8px",
         "height": "8px",
-        "blank": true,
-        "active": true
+        "blank": true
       }
     ]
   }

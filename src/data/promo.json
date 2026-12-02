@@ -1,0 +1,27 @@
+{
+  "config": {
+    "time": "45s",
+    "x": 2,
+    "divider": "•"
+  },
+  "links": [
+    {
+      "on": true,
+      "title": "Site is under development since 2026/9/4!",
+      "href": "/",
+      "blank": false
+    },
+    {
+      "on": true,
+      "title": "See its evolution by returning here once in a while.",
+      "href": "/",
+      "blank": false
+    },
+    {
+      "on": true,
+      "title": "Crafting this from a scratch using human inteligence. :)",
+      "href": "/",
+      "blank": false
+    }
+  ]
+}

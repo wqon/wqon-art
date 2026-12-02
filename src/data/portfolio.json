@@ -1,0 +1,76 @@
+[
+  {
+    "Dragons": {
+      "on": true,
+      "title": "Dragons",
+      "content": [
+        {
+          "on": true,
+          "id": "BreezeOfSkies",
+          "src": "https://files.wqon.art/portfolio/Dragons/_Breeze-of-Skies_216x288_6c_2025-5-8.png",
+          "title": "Breeze of Skies",
+          "subtitle": "2025, 216x288px, 6 colors",
+          "description": "",
+          "alt": "Pixel art of a young pastel‑blue dragon streaked with orange and purple, soaring through a bluish sky with an orb of air‑like energy glowing in his claws.",
+          "width": 216,
+          "height": 288,
+          "pixelated": true,
+          "year": 2025,
+          "cta": "",
+          "href": ""
+        },
+        {
+          "on": true,
+          "id": "WoodlandMage",
+          "src": "https://files.wqon.art/portfolio/Dragons/_Woodland-Mage_216x288_15c_12fr_2025-8-14.gif",
+          "title": "Woodland Mage",
+          "subtitle": "2025, 216x288px, 15 colors, 12 frames",
+          "description": "",
+          "alt": "Pixel art of a green eastern forest dragon with a wand, releasing small bursts of golden energy around his tall, curling body against an evergreen backdrop.",
+          "width": 216,
+          "height": 288,
+          "pixelated": true,
+          "year": 2025,
+          "cta": "",
+          "href": ""
+        },
+        {
+          "on": true,
+          "id": "Lovers",
+          "src": "https://files.wqon.art/portfolio/Dragons/_Lovers_311x416_9c_2026-6-30.png",
+          "title": "Lovers",
+          "subtitle": "2026, 311x416px, 9 colors",
+          "description": "",
+          "alt": "Pixel art painting of two male dragons with intertwined bodies, gazing into each other’s eyes while gently touching hands. Their scales shimmer in rainbow colors against a dark pastel-green backdrop.",
+          "width": 311,
+          "height": 416,
+          "pixelated": true,
+          "year": 2026,
+          "cta": "",
+          "href": ""
+        }
+      ]
+    },
+    "Fonts": {
+      "on": true,
+      "title": "Pixel Fonts",
+      "content": [
+        {
+          "on": true,
+          "id": "",
+          "src": "",
+          "title": "",
+          "subtitle": "",
+          "description": "",
+          "alt": "",
+          "width": 0,
+          "height": 0,
+          "pixelated": true,
+          "year": 2026,
+          "cta": "",
+          "href": ""
+        }
+      ]
+    }
+  }
+]
