@@ -1,4 +1,4 @@
-// pocket-mode memory
+// #setHandMode memory
 const handmode = document.querySelector("#setHandMode");
 handmode.checked = localStorage.getItem("handmodeLeft") === "true";
 

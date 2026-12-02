@@ -3,7 +3,7 @@
 !.gitignore
 !README.md
 !LICENSE.md
-!notes.txt
+!notes.md
 !package.json
 !pnpm-workspace.yaml
 !astro.config.mjs
