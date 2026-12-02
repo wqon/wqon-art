@@ -1,7 +1,11 @@
 /* -------- Z -------- */
+#Border {
+    z-index: 1024;
+}
 #Cursor {
     z-index: 512;
 }
+header.mobile,
 header.mobile > .content {
     z-index: 128;
 }
@@ -14,14 +18,14 @@ header.desktop {
 header.desktop #Logo {
     z-index: 125;
 }
-header.desktop > .bar {
+main > .wrapper > .content > .a {
     z-index: 124;
-}
-#Settings .gear {
-    z-index: 95;
 }
 footer {
     z-index: 96;
+}
+main > .wrapper > .content > .b {
+    z-index: 64;
 }
 
 @media /* mobile */ (width <= 768px) {
@@ -88,7 +92,7 @@ footer {
     header.desktop {
         border: var(--border);
     }
-    .bar {
+    main > .wrapper > .content > .a {
         box-sizing: content-box;
         border-top: var(--border);
         border-bottom: var(--border);
@@ -114,7 +118,7 @@ footer {
         border-radius: 0 0 var(--rad) 0;
         overflow: clip;
     }
-    main > .wrapper > .content > .bar {
+    main > .wrapper > .content > .a {
         border-radius: 0 0 var(--rad) 0;
         box-shadow: -8px -8px 0px 8px var(--light);
         overflow: clip;
