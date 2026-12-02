@@ -17,6 +17,9 @@ header.desktop #Logo {
 header.desktop > .bar {
     z-index: 124;
 }
+#Settings .gear {
+    z-index: 95;
+}
 footer {
     z-index: 96;
 }

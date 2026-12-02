@@ -81,7 +81,6 @@ html.js-ready * {
     cursor: none !important;
 }
 body {
-    background: var(--passive);
     color: var(--white);
     font-size: var(--m);
 }
