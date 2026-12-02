@@ -5,7 +5,7 @@ import config from "../../config.json";
 <nav id="FooterMenu">
     {config.menu.footer.map(
         (link) =>
-            link.active && (
+            link.on && (
                 <a
                     class={
                         Astro.url.pathname === link.href

@@ -5,7 +5,7 @@ import config from "../../config.json";
 <div id="Socials">
     {config.menu.socials.map(
         (link) =>
-            link.active && (
+            link.on && (
                 <a
                     class="link"
                     href={link.href}

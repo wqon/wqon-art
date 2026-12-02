@@ -14,7 +14,7 @@ import Logotype from "./Logotype.astro";
         <div class="links">
             {config.menu.header.concat(config.menu.plus).map(
                 (link) =>
-                    link.active && (
+                    link.on && (
                         <a
                             class={
                                 Astro.url.pathname === link.href

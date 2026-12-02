@@ -1,0 +1,40 @@
+<aside id="Settings">
+    <label class="gear" data-cursor="pointer">
+        <input class="toggle" type="checkbox" />
+        <div class="icon" />
+    </label>
+</aside>
+
+<style>
+    .toggle {
+        display: none;
+        pointer-events: auto;
+    }
+
+    .gear,
+    .icon {
+        cursor: pointer;
+    }
+    .gear {
+        position: fixed;
+        right: var(--16);
+        bottom: var(--16);
+        display: block;
+        width: max-content;
+        aspect-ratio: 1;
+    }
+    .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/gear.png");
+        mask-size: 7px 7px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        zoom: calc(var(--logozoom) / 2);
+        background: var(--black);
+    }
+    .gear:active .icon {
+        transform: var(--scale);
+    }
+</style>

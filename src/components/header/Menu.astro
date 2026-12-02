@@ -5,7 +5,7 @@ import config from "../../config.json";
 <nav id="Menu">
     {config.menu.header.map(
         (link) =>
-            link.active && (
+            link.on && (
                 <a
                     class={
                         Astro.url.pathname === link.href
@@ -33,7 +33,7 @@ import config from "../../config.json";
     <div class="plus-menu">
         {config.menu.plus.map(
             (link) =>
-                link.active && (
+                link.on && (
                     <a
                         class={
                             Astro.url.pathname === link.href

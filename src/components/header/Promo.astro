@@ -1,7 +1,6 @@
 ---
-const promo = await fetch("https://files.wqon.art/promo.json").then((res) =>
-    res.json(),
-);
+import promo from "../../data/promo.json";
+
 const x = promo.config.x;
 const divider = promo.config.divider;
 ---
@@ -13,7 +12,7 @@ const divider = promo.config.divider;
                 <div class="content" aria-label="hidden">
                     {promo.links.map(
                         (promo: any) =>
-                            promo.active && (
+                            promo.on && (
                                 <>
                                     <a
                                         href={promo.href}

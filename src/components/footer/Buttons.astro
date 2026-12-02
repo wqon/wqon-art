@@ -1,5 +1,5 @@
 ---
-import buttons from "../../data/_Buttons.json";
+import buttons from "../../data/buttons.json";
 ---
 
 <aside id="Buttons">
@@ -22,7 +22,13 @@ import buttons from "../../data/_Buttons.json";
                 target="_blank"
                 data-cursor="pointer"
             >
-                <img src={button.src} alt={button.title} loading="lazy" />
+                <img
+                    src={button.src}
+                    alt={button.title}
+                    width="88"
+                    height="31"
+                    loading="lazy"
+                />
             </a>
         ))}
     </div>

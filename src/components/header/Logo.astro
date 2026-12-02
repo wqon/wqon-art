@@ -1,15 +1,15 @@
 <h1 class="seo">WQON - Pixel Artist, Type Designer & Web Developer</h1>
 
-<a id="Logo" class="logo" href="/" data-cursor="pointer">
+<a id="Logo" href="/" data-cursor="pointer">
     <div class="wn home" />
 </a>
 
 <style>
-    .logo,
+    #Logo,
     .wn {
         cursor: pointer;
     }
-    .logo {
+    #Logo {
         width: max-content;
         aspect-ratio: 1;
         display: block;
@@ -27,7 +27,7 @@
         zoom: var(--logozoom);
         background: var(--light);
     }
-    .logo:hover .wn {
+    #Logo:hover .wn {
         animation: 700ms steps(7, end) forwards toHome;
     }
     :global(.js-ready) .logo:hover .wn {
@@ -41,13 +41,13 @@
             mask-position: 0px -49px;
         }
     }
-    .logo:active .wn {
+    #Logo:active .wn {
         mask-position: 0px -49px !important;
         transform: var(--scale);
     }
 
     .home,
-    :global(.js-ready) .logo:hover .home {
+    :global(.js-ready) #Logo:hover .home {
         mask-position: 0px -49px;
         animation: 600ms steps(6, end) 1s forwards toWN;
     }
@@ -62,7 +62,7 @@
 </style>
 
 <script is:inline>
-    document.querySelectorAll(".logo").forEach((logo) => {
+    document.querySelectorAll("#Logo").forEach((logo) => {
         const wn = logo.querySelector(".wn");
 
         setTimeout(() => {
