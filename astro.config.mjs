@@ -10,6 +10,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "ignore",
   site: "https://wqon.art",
+  prefetch: true,
   server: {
     port: 6363,
   },

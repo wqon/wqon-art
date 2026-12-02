@@ -1,3 +1,5 @@
+# @MEDIA QUERIES -------->
+
 @media /* mobile */ (width <= 768px) {
 }
 
@@ -13,24 +15,47 @@
 @media /* tv, big screen */ (width > 1920px) {
 }
 
-# <-------- BEHAVIOR -------->
+-
+-
+-
+
+# CHEATSHEET -------->
 
 @media /* touch is active */ (pointer: coarse) {
 }
 
-# <-------- HEAD CHEATSHEET -------->
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-# <-------- JSON TEMPLATES -------->
+<a href="link" data-astro-prefetch>
+    -> It preloads the page on :hover.
 
-🎨 portfolio.json -------->
-"Category": {
+<element transition:name="name">
+    -> It loads the element with the same name only once visiting the website.
+
+<element transition:persist>
+    -> It leaves the element loaded during navigation.
+
+-
+-
+-
+
+# JSON TEMPLATES -------->
+
+🎨 portfolio.json ---->
+{
 "on": true,
+"id": "",
 "title": "",
+"description": "",
+"background": "",
+"color": "",
+"outline": true,
+"columns": 3,
+"height": 0,
 "content": [
 {
 "on": true,
+"type": "image",
 "id": "",
 "src": "",
 "title": "",
@@ -47,7 +72,7 @@
 ]
 }
 
-🔗 button.json -------->
+🔗 button.json ---->
 {
 "title": "",
 "href": "",
