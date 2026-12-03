@@ -1,8 +1,183 @@
 ---
 import portfolio from "../../data/portfolio.json";
-import Gallery from "./Gallery.astro";
+import Lightbox from "./Lightbox.astro";
+import Navigation from "./Navigation.astro";
+import Settings from "./Settings.astro";
 ---
 
 <div id="Explorer">
-    <Gallery />
+    {portfolio.map(
+        (category) =>
+            category.on && (
+                <section
+                    id={category.id}
+                    style={`--background: ${category.background || "var(--subaccent)"}; --color: ${category.color || "var(--accent)"}; background: ${category.background || "inherit"}; color: ${category.color || "inherit"}; border-color: ${category.color};`}
+                >
+                    <div class="meta">
+                        <h2>{category.title}</h2>
+                        <p>{category.description}</p>
+                    </div>
+                    <div
+                        class="gallery mouseFinger"
+                        style={`--height: ${category.height}px;
+                            ${
+                                category.color
+                                    ? `scrollbar-color: ${category.color} var(--void);`
+                                    : undefined
+                            };
+                        `}
+                        data-cursor="grab"
+                        tabindex="-1"
+                    >
+                        {category.content.map(
+                            (item) =>
+                                item.on &&
+                                (item.type === "image" ? (
+                                    <figure id={item.id}>
+                                        <a href={`#${item.id}`}>
+                                            <img
+                                                class={
+                                                    item.pixelated
+                                                        ? undefined
+                                                        : "hd"
+                                                }
+                                                style={`outline: ${category.outline ? "var(--border)" : "none"}; ${category.outline ? `outline-color: ${category.color};` : undefined}`}
+                                                src={item.src}
+                                                alt={item.alt}
+                                                width={item.width}
+                                                height={item.height}
+                                            />
+                                        </a>
+                                        <figcaption>
+                                            {item.title} — {item.subtitle}
+                                        </figcaption>
+                                    </figure>
+                                ) : (
+                                    <a href={`#${item.id}`}>
+                                        <video
+                                            id={item.id}
+                                            style={`outline: ${category.outline ? "var(--border)" : "none"}; outline-color: ${category.color}; ${category.outline ? `outline-color: ${category.color};` : undefined}`}
+                                            width={item.width}
+                                            height={item.height}
+                                            poster={item.alt}
+                                            muted
+                                            loop
+                                            controls
+                                            playsinline
+                                            preload="none"
+                                            tabindex="-1"
+                                        >
+                                            <source
+                                                src={item.src}
+                                                type="video/mp4"
+                                            />
+                                            <img
+                                                class={
+                                                    item.pixelated
+                                                        ? undefined
+                                                        : "hd"
+                                                }
+                                                style={`outline: ${category.outline ? "var(--border)" : "none"};`}
+                                                src={item.src}
+                                                width={item.width}
+                                                height={item.height}
+                                                loading="lazy"
+                                            />
+                                        </video>
+                                    </a>
+                                )),
+                        )}
+                    </div>
+                </section>
+            ),
+    )}
+    <Lightbox />
+    <Navigation />
+    <Settings />
 </div>
+
+<style>
+    #Explorer {
+        --explorergap: calc(var(--gap) * 3);
+        position: relative;
+        box-shadow: 0px -8px 0px 0px var(--light);
+        border-top: var(--border);
+        border-radius: var(--rad) var(--rad) 0 0;
+        padding: var(--explorergap);
+    }
+    section {
+        display: flex;
+        flex-direction: column;
+        border: var(--border);
+        border-radius: var(--rad);
+        margin-bottom: var(--explorergap);
+    }
+    section:last-of-type {
+        margin-bottom: 0;
+    }
+    section ::selection {
+        background: var(--color);
+        color: var(--background);
+    }
+    .meta {
+        padding: var(--explorergap);
+        padding-bottom: 0;
+    }
+    .gallery {
+        display: inline-flex;
+        gap: calc(var(--explorergap) / 2);
+        align-items: center;
+        padding: var(--explorergap);
+        overflow-x: auto;
+    }
+    figure {
+        font-size: var(--s);
+        line-height: 0;
+        outline: none;
+        border-radius: var(--r);
+    }
+    figure:is(:hover),
+    video:is(:hover),
+    :target {
+        background: var(--white);
+        scroll-margin-top: var(--256);
+        outline: var(--6) solid var(--white);
+    }
+    a {
+        postion: relative;
+        display: block;
+    }
+    img,
+    video,
+    .hd {
+        width: calc(100vw - var(--explorergap) * 5.25);
+        max-width: unset;
+        height: auto;
+        border-radius: var(--r);
+    }
+    figcaption {
+        display: none;
+        font-size: var(--s);
+    }
+
+    :target {
+        scroll-margin-top: var(--256);
+    }
+
+    @media /* tablet */ (width > 768px) {
+        img,
+        video,
+        .hd {
+            width: calc(
+                100vw - var(--explorergap) * 5.25 - var(--headergap) * 3
+            );
+        }
+    }
+    @media /* desktop */ (width > 1024px) {
+        img,
+        video,
+        .hd {
+            width: calc(100vh - var(--headergap) * 2 - var(--explorergap) * 12);
+        }
+    }
+</style>
