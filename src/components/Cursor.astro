@@ -20,19 +20,29 @@
         width: 5px;
         background-position: -18px 0;
     }
+    #Cursor.grab {
+        height: 7px;
+        width: 7px;
+        background-position: -23px 0;
+    }
+    #Cursor.grabbing {
+        height: 7px;
+        width: 7px;
+        background-position: -30px 0;
+    }
     #Cursor.tickling {
         height: 7px;
         width: 38px;
-        background-position: -23px 0;
-        animation: 800ms steps(8) infinite Tickle;
+        background-position: -37px 0;
+        animation: 700ms steps(7) infinite Tickling;
     }
 
-    @keyframes Tickle {
+    @keyframes Tickling {
         from {
-            background-position: -23px 0;
+            background-position: -37px 0;
         }
         to {
-            background-position: -327px 0;
+            background-position: -303px 0;
         }
     }
 
@@ -44,21 +54,39 @@
 </style>
 
 <script is:inline>
-    const cursor = document.querySelector("#Cursor");
-    const offsetX = 6;
-    const offsetY = 6;
+    function Cursor() {
+        const cursor = document.querySelector("#Cursor");
+        const offsetX = 6;
+        const offsetY = 6;
 
-    document.addEventListener("mousemove", (e) => {
-        cursor.style.left = e.clientX + offsetX + "px";
-        cursor.style.top = e.clientY + offsetY + "px";
-    });
+        document.addEventListener("mousemove", (e) => {
+            cursor.style.left = e.clientX + offsetX + "px";
+            cursor.style.top = e.clientY + offsetY + "px";
+        });
 
-    document.querySelectorAll("[data-cursor]").forEach((el) => {
-        el.addEventListener("mouseenter", () => {
-            cursor.classList.add(el.dataset.cursor);
+        document.querySelectorAll("[data-cursor]").forEach((el) => {
+            el.addEventListener("mouseenter", () => {
+                cursor.classList.add(el.dataset.cursor);
+            });
+            el.addEventListener("mouseleave", () => {
+                cursor.classList.remove(el.dataset.cursor);
+            });
         });
-        el.addEventListener("mouseleave", () => {
-            cursor.classList.remove(el.dataset.cursor);
+
+        // grabbing
+        document.addEventListener("pointerdown", (e) => {
+            if (e.target.closest('[data-cursor="grab"]')) {
+                cursor.classList.add("grabbing");
+            }
         });
+        document.addEventListener("pointerup", () => {
+            cursor.classList.remove("grabbing");
+        });
+    }
+
+    // INIT -------->
+    document.addEventListener("astro:page-load", () => {
+        Cursor();
+        console.log("Cursor() is initialized!");
     });
 </script>
