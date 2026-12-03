@@ -1,9 +1,4 @@
-<a
-    id="Logotype"
-    class="logotype"
-    href="https://wqon.link/"
-    data-cursor="pointer"
->
+<a id="Logotype" href="https://wqon.link/" data-cursor="pointer">
     <img
         class="static"
         src="/assets/logotype.png"
@@ -17,7 +12,7 @@
 </a>
 
 <style>
-    .logotype {
+    #Logotype {
         width: 100%;
         height: 100%;
         display: grid;
@@ -37,13 +32,13 @@
     .hover {
         display: none;
     }
-    .logotype:hover .static {
+    #Logotype:hover .static {
         display: none;
     }
-    .logotype:hover .hover {
+    #Logotype:hover .hover {
         display: block;
     }
-    .logotype:active :is(.static, .hover) {
+    #Logotype:active :is(.static, .hover) {
         transform: var(--negscale);
     }
 

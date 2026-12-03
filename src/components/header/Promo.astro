@@ -5,9 +5,9 @@ const x = promo.config.x;
 const divider = promo.config.divider;
 ---
 
-<aside id="Promo" class="wrapper">
+<aside id="Promo">
     <div class="mask">
-        <div class="promo" style={`animation-duration: ${promo.config.time}`}>
+        <div class="wrapper" style={`animation-duration: ${promo.config.time}`}>
             {Array.from({ length: x }, () => (
                 <div class="content" aria-label="hidden">
                     {promo.links.map(
@@ -19,6 +19,7 @@ const divider = promo.config.divider;
                                         target={
                                             promo.blank ? "_blank" : "_self"
                                         }
+                                        tabindex="-1"
                                         data-cursor="pointer"
                                     >
                                         <span>{promo.title}</span>
@@ -34,7 +35,7 @@ const divider = promo.config.divider;
 </aside>
 
 <style>
-    .wrapper {
+    #Promo {
         width: 100%;
         background: var(--light);
         overflow-x: hidden;
@@ -49,7 +50,7 @@ const divider = promo.config.divider;
         );
         mask-size: 100%;
     }
-    .promo {
+    .wrapper {
         --promogap: var(--32);
         width: max-content;
         height: var(--headergap);
@@ -63,7 +64,7 @@ const divider = promo.config.divider;
             translate: -50% 0;
         }
     }
-    .wrapper:hover .promo {
+    #Promo:hover .wrapper {
         animation-play-state: paused;
     }
     .content {
