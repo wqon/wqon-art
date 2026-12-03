@@ -1,7 +1,7 @@
 ---
 import Newsletter from "../../components/footer/Newsletter.astro";
 import Socials from "../../components/footer/Socials.astro";
-import Menu from "../../components/footer/FooterMenu.astro";
+import FooterMenu from "../../components/footer/FooterMenu.astro";
 import Up from "../../components/footer/Up.astro";
 import Copyright from "../../components/footer/Copyright.astro";
 import ByHuman from "../../components/footer/ByHuman.astro";
@@ -10,31 +10,12 @@ import Buttons from "../../components/footer/Buttons.astro";
 
 <footer>
     <Newsletter />
-    <div class="mobile">
-        <div class="a">
-            <Socials />
-            <div class="b">
-                <Menu />
-                <Up />
-            </div>
-        </div>
-        <div class="c">
-            <Copyright />
-            <ByHuman />
-        </div>
-    </div>
-    <div class="desktop">
-        <div class="a">
-            <div class="b">
-                <Socials />
-                <Menu />
-            </div>
-            <Up />
-        </div>
-        <div class="c">
-            <Copyright />
-            <ByHuman />
-        </div>
+    <div class="wrapper">
+        <Socials />
+        <FooterMenu />
+        <Up />
+        <Copyright />
+        <ByHuman />
     </div>
     <Buttons />
 </footer>
@@ -42,69 +23,56 @@ import Buttons from "../../components/footer/Buttons.astro";
 <style>
     footer {
         display: block;
+        background: var(--passive);
         margin-top: -1px;
     }
-    .mobile,
-    .desktop {
-        background: var(--passive);
+    .wrapper {
+        display: grid;
+        grid-template-areas:
+            "Socials FooterMenu"
+            "Socials Up"
+            "Copyright Copyright"
+            "ByHuman ByHuman";
+        padding: calc(var(--headergap) / 1.5);
     }
-
-    @media /* mobile */ (width <= 768px) {
-        .desktop {
-            display: none;
-        }
-
-        .mobile {
-            display: flex;
-            flex-direction: column;
-            gap: var(--headergap);
-            padding: calc(var(--headergap) / 1.5);
-        }
-        .a {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-        }
-        .b {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: end;
-        }
-        .c {
-            display: flex;
-            flex-direction: column;
-            gap: calc(var(--gap) * 3);
-        }
+    :global(#Socials) {
+        grid-area: Socials;
+    }
+    :global(#FooterMenu) {
+        grid-area: FooterMenu;
+    }
+    :global(#Up) {
+        grid-area: Up;
+        justify-self: end;
+        align-self: end;
+    }
+    :global(#Copyright) {
+        grid-area: Copyright;
+        margin-top: var(--headergap);
+        margin-bottom: calc(var(--gap) * 3);
+    }
+    :global(#ByHuman) {
+        grid-area: ByHuman;
     }
 
     @media /* desktop */ (width > 768px) {
-        .mobile {
-            display: none;
-        }
-
-        .desktop {
-            display: flex;
-            flex-direction: column;
-            gap: var(--headergap);
+        .wrapper {
+            grid-template-areas:
+                "Socials Socials"
+                "FooterMenu Up"
+                "Copyright ByHuman";
             padding: var(--headergap);
         }
-        .a {
-            display: flex;
-            flex-directioén: row;
-            justify-content: space-between;
-            align-items: center;
+        :global(#Up) {
+            margin-bottom: var(--4);
         }
-        .b {
-            display: flex;
-            flex-direction: column;
-            gap: var(--gap);
+        :global(#Copyright) {
+            margin-top: var(--headergap);
+            margin-bottom: 0;
         }
-        .c {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
+        :global(#ByHuman) {
+            align-self: end;
+            margin-bottom: var(--4);
         }
     }
 </style>
