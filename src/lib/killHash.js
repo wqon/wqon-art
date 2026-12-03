@@ -7,7 +7,11 @@ function killHash() {
     );
   }
 
-  killHash();
-
   window.addEventListener("hashchange", killHash);
 }
+
+// INIT -------->
+document.addEventListener("astro:page-load", () => {
+  killHash();
+  console.log("killHash() is initialized!");
+});
