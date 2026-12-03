@@ -1,58 +1,111 @@
 export const onRequestPost: PagesFunction = async (context) => {
-  async function hasMX(domain: string) {
-    const url = `https://cloudflare-dns.com/dns-query?name=${domain}&type=MX`;
-
-    const res = await fetch(url, {
-      headers: { Accept: "application/dns-json" },
+  // JSON RESPONSE ->
+  function json(data: unknown, status = 200) {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers: { "Content-Type": "application/json" },
     });
+  }
+
+  // DNS MX CHECK -->
+  async function hasMX(domain: string) {
+    const res = await fetch(
+      `https://cloudflare-dns.com/dns-query?name=${domain}&type=MX`,
+      { headers: { Accept: "application/dns-json" } },
+    );
 
     if (!res.ok) return false;
 
-    const data: any = await res.json();
+    const data = (await res.json()) as { Answer?: unknown[] };
 
     return Array.isArray(data.Answer) && data.Answer.length > 0;
   }
 
   try {
     const form = await context.request.formData();
-    const referer = context.request.headers.get("referer") || "";
-    const email = form.get("email")?.toString() || "";
-    const domain = email.split("@")[1];
-    const tag = form.get("tag")?.toString() || "form";
-    const honeypot = form.get("website")?.toString();
-    const ts = Number(form.get("timestamp"));
-    const now = Date.now();
 
-    // DNS MX protection
-    if (!(await hasMX(domain))) {
-      return new Response("Invalid email domain", { status: 400 });
+    const email = String(form.get("email") ?? "").trim();
+    const tag = String(form.get("tag") ?? "artform");
+    const honeypot = String(form.get("website") ?? "");
+    const timestamp = Number(form.get("timestamp"));
+
+    // EMAIL VALIDATION --->
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json(
+        {
+          error: {
+            title: "Invalid email.",
+            detail: "Please enter a valid email address.",
+          },
+        },
+        400,
+      );
     }
 
-    // referer protection
+    // REFERER ---->
+    const referer = context.request.headers.get("referer") || "";
+
     try {
-      if (new URL(referer).origin !== "https://wqon.link") {
-        return new Response("Forbidden", { status: 403 });
+      if (new URL(referer).origin !== "https://wqon.art") {
+        return json(
+          {
+            error: {
+              title: "Forbidden.",
+              detail: "Invalid request origin.",
+            },
+          },
+          403,
+        );
       }
     } catch {
-      return new Response("Forbidden", { status: 403 });
+      return json(
+        {
+          error: {
+            title: "Forbidden.",
+            detail: "Invalid request origin.",
+          },
+        },
+        403,
+      );
     }
 
-    // timestamp protection
-    if (!ts || now - ts < 2000) {
-      return new Response("Too fast", { status: 400 });
+    // TIMESTAMP ----->
+    if (timestamp && Date.now() - timestamp < 2000) {
+      return json(
+        { error: { title: "Too fast.", detail: "Please try again." } },
+        400,
+      );
     }
 
-    // honeypot protection
-    if (honeypot && honeypot.trim() !== "") {
-      return new Response("Bot detected", { status: 400 });
+    // HONEYPOT ------>
+    if (honeypot.trim() !== "") {
+      return json(
+        {
+          error: {
+            title: "Bot detected.",
+            detail: "Get lost, robot!",
+          },
+        },
+        400,
+      );
     }
 
-    if (!email) {
-      return new Response(JSON.stringify({ error: "Missing email" }), {
-        status: 400,
-      });
+    // DNS MX PROTECTION ------->
+    const domain = email.split("@")[1];
+
+    if (!(await hasMX(domain))) {
+      return json(
+        {
+          error: {
+            title: "Invalid email domain.",
+            detail: "This domain cannot receive emails.",
+          },
+        },
+        400,
+      );
     }
 
+    // <-------- EMAILOCTOPUS API -------->
     const apiKey = context.env.OCTOPUS_API;
     const listId = context.env.OCTOPUS_ID;
 
@@ -74,21 +127,43 @@ export const onRequestPost: PagesFunction = async (context) => {
       },
     );
 
-    const data = await eoRes.json();
+    const eoText = await eoRes.text();
 
-    if (!eoRes.ok) {
-      return new Response(JSON.stringify({ error: data }), {
-        status: eoRes.status,
-      });
+    let eoData: any = null;
+
+    try {
+      eoData = eoText ? JSON.parse(eoText) : null;
+    } catch {
+      // Invalid JSON
     }
 
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ error: "Internal server error" }), {
-      status: 500,
-    });
+    if (!eoRes.ok) {
+      return json(
+        {
+          error: {
+            title: "Subscription failed.",
+            detail:
+              eoData?.message ||
+              eoData?.error?.message ||
+              "EmailOctopus couldn’t process your request.",
+          },
+        },
+        eoRes.status,
+      );
+    }
+
+    return json({ success: true });
+  } catch (error) {
+    console.error("Newsletter error:", error);
+
+    return json(
+      {
+        error: {
+          title: "Internal server error.",
+          detail: "Something went wrong. Please try again later.",
+        },
+      },
+      500,
+    );
   }
 };

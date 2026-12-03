@@ -9,7 +9,7 @@
     </div>
     <form id="formSubscribe" action="/subscribe" method="POST">
         <>
-            <input type="hidden" name="tag" value="form" />
+            <input type="hidden" name="tag" value="artform" />
             <input type="hidden" name="timestamp" value={Date.now()} />
             <input
                 type="email"
@@ -24,6 +24,7 @@
                 type="text"
                 name="website"
                 autocomplete="off"
+                tabindex="-1"
             />
         </>
         <>
@@ -116,28 +117,49 @@
 </style>
 
 <script is:inline>
-    document
-        .querySelector("#formSubscribe")
-        .addEventListener("submit", async (e) => {
+    function newsletterSubmit() {
+        const form = document.querySelector("#formSubscribe");
+
+        if (!form || form.dataset.initialized) return;
+
+        form.dataset.initialized = "true";
+
+        form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
-            const form = e.target;
-            const formData = new FormData(form);
+            const submit = form.querySelector('[type="submit"]');
 
-            const res = await fetch(form.action, {
-                method: "POST",
-                body: formData,
-            });
+            if (submit) submit.disabled = true;
 
-            const data = await res.json();
+            try {
+                const res = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                });
 
-            if (res.ok) {
-                window.location.hash = "subscribed";
-            } else {
-                const title = data.error?.title || "Error.";
-                const detail = data.error?.detail || "Something went wrong.";
+                const data = await res.json();
 
-                alert(`${title}\n${detail}`);
+                if (res.ok && data.success) {
+                    window.location.hash = "subscribed";
+                } else {
+                    alert(
+                        `${data.error?.title || "Error."}\n${
+                            data.error?.detail || "Something went wrong."
+                        }`,
+                    );
+                }
+            } catch (error) {
+                console.error("Newsletter submission error:", error);
+                alert("Something went wrong. Please try again later.");
+            } finally {
+                if (submit) submit.disabled = false;
             }
         });
+    }
+
+    // INIT -------->
+    document.addEventListener("astro:page-load", () => {
+        newsletterSubmit();
+        console.log("newsletterSubmit() is initialized!");
+    });
 </script>
