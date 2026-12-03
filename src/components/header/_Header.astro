@@ -21,11 +21,6 @@ import Menu from "./Menu.astro";
 </header>
 
 <style>
-    header,
-    :global(.bar) {
-        user-select: none;
-    }
-
     @media /* mobile */ (width <= 768px) {
         .desktop {
             display: none;
@@ -35,9 +30,26 @@ import Menu from "./Menu.astro";
             position: sticky;
             top: 0px;
         }
-        .mobile .content {
+        .content {
             display: grid;
             grid-template: var(--headergap) / auto 1fr auto;
+        }
+
+        /* <-------- BORDERS --------> */
+        .content {
+            border: var(--border);
+            border-radius: 0 0 var(--rad) var(--rad);
+            overflow: clip;
+        }
+        :global(#Promo) {
+            border-left: var(--border);
+            border-right: var(--border);
+        }
+        :global(#PocketMenu) {
+            box-shadow: 0px -8px 0px 0px var(--light);
+        }
+        :global(#Logotype) {
+            border-bottom: var(--border);
         }
     }
 
@@ -53,6 +65,13 @@ import Menu from "./Menu.astro";
             bottom: 1px;
             display: grid;
             grid-template: auto 1fr / var(--headergap);
+        }
+
+        /* <-------- BORDERS --------> */
+        .desktop {
+            border: var(--border);
+            border-radius: 0 0 var(--rad) 0;
+            overflow: clip;
         }
     }
 </style>

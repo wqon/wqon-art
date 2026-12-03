@@ -55,7 +55,8 @@
     color: var(--subaccent);
 }
 :focus-visible {
-    outline: var(--8) solid var(--white);
+    outline: var(--6) solid var(--white);
+    border-radius: var(--r);
     z-index: 512;
 }
 * {

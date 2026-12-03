@@ -1,7 +1,7 @@
 ---
 import "./global.css";
 import "./fontface.css";
-import "./brz.css";
+import "./z.css";
 import Head from "../components/Head.astro";
 import Header from "../components/header/_Header.astro";
 import Logotype from "../components/header/Logotype.astro";
@@ -64,6 +64,9 @@ const {
 </html>
 
 <style>
+    body {
+        user-select: none;
+    }
     main {
         display: flex;
         flex-direction: column;
@@ -75,14 +78,44 @@ const {
     }
     .content {
         flex: 1;
+        user-select: text;
     }
     .a {
         display: none;
+        user-select: none;
+    }
+    :global(footer) {
+        user-select: text;
+    }
+
+    @media /* mobile */ (width <= 768px) {
+        /* <-------- BORDERS --------> */
+        .content {
+            border-left: var(--border);
+            border-right: var(--border);
+        }
+        :global(footer) {
+            border: var(--border);
+            border-radius: var(--rad) var(--rad) 0 0;
+            overflow: clip;
+        }
+        :global(footer .mobile) {
+            border-top: var(--border);
+            border-radius: var(--rad) var(--rad) 0 0;
+            box-shadow: 0px -8px 0px 8px var(--light);
+        }
+        :global(#Buttons) {
+            border-top: var(--border);
+            border-radius: var(--rad) var(--rad) 0 0;
+        }
     }
 
     @media /* desktop */ (width > 768px) {
         .wrapper {
             flex-direction: row;
+        }
+        .content {
+            max-width: calc(100% - var(--headergap));
         }
         .a {
             height: var(--headergap);
@@ -90,13 +123,39 @@ const {
             top: 0px;
             display: grid;
             grid-template: auto / auto 1fr;
-            border-radius: 0 0 var(--ri) 0;
-        }
-        .content {
-            max-width: calc(100% - var(--headergap));
         }
         :global(#Logotype) {
             padding: 0 var(--16);
+        }
+
+        /* <-------- BORDERS --------> */
+        .content {
+            border-right: var(--border);
+        }
+        .a {
+            box-sizing: content-box;
+            border-top: var(--border);
+            border-bottom: var(--border);
+            border-radius: 0 0 var(--rad) 0;
+            box-shadow: -8px -8px 0px 8px var(--light);
+            overflow: clip;
+        }
+        :global(#Logotype) {
+            border-right: var(--border);
+        }
+        :global(footer) {
+            border: var(--border);
+            border-radius: 0 var(--rad) 0 0;
+            overflow: clip;
+        }
+        :global(footer .desktop) {
+            border-top: var(--border);
+            border-radius: var(--rad) var(--rad) 0 0;
+            box-shadow: 0px -8px 0px 8px var(--light);
+        }
+        :global(#Buttons) {
+            border-top: var(--border);
+            border-radius: var(--rad) var(--rad) 0 0;
         }
     }
 </style>
