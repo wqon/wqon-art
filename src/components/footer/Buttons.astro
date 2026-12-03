@@ -54,8 +54,8 @@ import buttons from "../../data/buttons.json";
         scrollbar-color: var(--dark) var(--void);
         border-radius: var(--r);
         padding: var(--pad);
-        overflow-x: scroll;
-        user-select: none;
+        padding-bottom: calc(var(--pad) * 2);
+        overflow-x: auto;
     }
     .slider a {
         line-height: 0;
@@ -78,6 +78,9 @@ import buttons from "../../data/buttons.json";
     @media /* desktop */ (width > 768px) {
         #Buttons {
             --pad: var(--32);
+        }
+        .slider {
+            padding-bottom: var(--pad);
         }
     }
 </style>
