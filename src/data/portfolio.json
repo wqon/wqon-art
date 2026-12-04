@@ -8,8 +8,7 @@
     "color": "",
     "outline": true,
     "columns": 3,
-    "height": 432,
-    "content": [
+    "items": [
       {
         "on": true,
         "type": "image",
@@ -69,8 +68,7 @@
     "color": "var(--white)",
     "outline": true,
     "columns": 2,
-    "height": 384,
-    "content": [
+    "items": [
       {
         "on": true,
         "type": "image",
@@ -210,8 +208,7 @@
     "color": "var(--light)",
     "outline": false,
     "columns": 2,
-    "height": 192,
-    "content": [
+    "items": [
       {
         "on": true,
         "type": "image",
@@ -319,8 +316,7 @@
     "color": "#D34F0D",
     "outline": false,
     "columns": 6,
-    "height": 240,
-    "content": [
+    "items": [
       {
         "on": true,
         "type": "image",
@@ -812,8 +808,7 @@
     "color": "",
     "outline": true,
     "columns": 3,
-    "height": 300,
-    "content": [
+    "items": [
       {
         "on": true,
         "id": "wqon-link",

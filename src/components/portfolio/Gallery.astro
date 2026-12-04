@@ -1,0 +1,244 @@
+---
+import portfolio from "../../data/portfolio.json";
+import Lightbox from "./Lightbox.astro";
+import Explorer from "./Explorer.astro";
+import Settings from "./Settings.astro";
+---
+
+<div id="Gallery">
+    {portfolio.map(
+        (category) =>
+            category.on && (
+                <section
+                    id={category.id}
+                    class="wrapper"
+                    style={`--color: ${category.color || "var(--white)"}; --selectionBackground: ${category.color || "var(--accent)"}; --selectionColor: ${category.background || "var(--subaccent)"}; background: ${category.background || ""}; color: ${category.color || ""}; border-color: ${category.color};`}
+                >
+                    <div class="category">
+                        <a
+                            class="categoryCopy"
+                            style={`color: ${category.color || ""}`}
+                            href={`#${category.id}`}
+                            title="copy link"
+                            aria-label={`Copy link to ${category.title}.`}
+                            data-clipboard={`https://wqon.art/#${category.id}`}
+                            data-cursor="pointer"
+                        ></a>
+                        <h2>{category.title}</h2>
+                        <p>{category.description}</p>
+                    </div>
+                    <div
+                        class="content mouseFinger"
+                        style={
+                            category.color &&
+                            `scrollbar-color: ${category.color} var(--void);`
+                        }
+                        data-cursor="grab"
+                        tabindex="-1"
+                    >
+                        {category.items.map(
+                            (item) =>
+                                item.on &&
+                                (item.type === "image" ? (
+                                    <figure
+                                        id={item.id}
+                                        style={`outline: ${category.outline ? "var(--border)" : "none"}; ${category.outline ? `outline-color: ${category.color};` : undefined}`}
+                                    >
+                                        <a class="id" href={`#${item.id}`}>
+                                            <img
+                                                class={
+                                                    item.pixelated
+                                                        ? "item"
+                                                        : "hd item"
+                                                }
+                                                src={item.src}
+                                                alt={item.alt}
+                                                width={item.width}
+                                                height={item.height}
+                                            />
+                                        </a>
+                                        <figcaption>
+                                            {item.title} — {item.subtitle}
+                                        </figcaption>
+                                    </figure>
+                                ) : (
+                                    <figure
+                                        id={item.id}
+                                        style={`outline: ${category.outline ? "var(--border)" : "none"}; ${category.outline && `outline-color: ${category.color};`}`}
+                                    >
+                                        <video
+                                            class="item"
+                                            width={item.width}
+                                            height={item.height}
+                                            poster={item.alt}
+                                            muted
+                                            loop
+                                            controls
+                                            playsinline
+                                            preload="none"
+                                            tabindex="-1"
+                                        >
+                                            <source
+                                                src={item.src}
+                                                type="video/mp4"
+                                            />
+                                            <a class="id" href={`#${item.id}`}>
+                                                <img
+                                                    class={
+                                                        item.pixelated
+                                                            ? "item"
+                                                            : "hd item"
+                                                    }
+                                                    style={`outline: ${category.outline ? "var(--border)" : "none"};`}
+                                                    src={item.src}
+                                                    width={item.width}
+                                                    height={item.height}
+                                                    loading="lazy"
+                                                />
+                                            </a>
+                                            <figcaption>
+                                                {item.title} — {item.subtitle}
+                                            </figcaption>
+                                        </video>
+                                    </figure>
+                                )),
+                        )}
+                    </div>
+                </section>
+            ),
+    )}
+    <Lightbox />
+    <Explorer />
+    <Settings />
+</div>
+
+<style>
+    #Gallery {
+        --gallerygap: calc(var(--gap) * 3);
+        position: relative;
+        background: var(--black);
+        box-shadow: 0px -8px 0px 0px var(--light);
+        border-top: var(--border);
+        border-radius: var(--rad) var(--rad) 0 0;
+        padding: calc(var(--gallerygap) * 2) var(--gallerygap);
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        background: var(--passive);
+        color: var(--dark);
+        border: var(--border);
+        border-color: var(--white);
+        border-radius: var(--rad);
+        margin-bottom: var(--gallerygap);
+    }
+    .wrapper:target {
+        scroll-margin-top: var(--144);
+        outline: var(--6) solid var(--color);
+    }
+    .wrapper:last-of-type {
+        margin-bottom: 0;
+    }
+    .wrapper ::selection {
+        background: var(--selectionBackground);
+        color: var(--selectionColor);
+    }
+    .category {
+        padding: var(--gallerygap);
+        padding-bottom: 0;
+    }
+    .category h2 {
+        display: inline;
+    }
+    .categoryCopy::before {
+        content: "#";
+    }
+    .categoryCopy.copied::before {
+        content: "✔";
+    }
+    .categoryCopy {
+        width: var(--32);
+        color: var(--dark);
+        font-family: "Mellow Void", sans-serif;
+        font-size: calc(var(--h2) / 1.5);
+        opacity: 0.5;
+        cursor: pointer;
+    }
+    .categoryCopy:hover {
+        opacity: 1;
+    }
+    .categoryCopy.copied {
+        opacity: 1;
+        cursor: normal;
+    }
+    .content {
+        display: inline-flex;
+        gap: calc(var(--gallerygap) / 2);
+        align-items: center;
+        padding: calc(var(--gallerygap) * 1.5) var(--gallerygap);
+        overflow-x: auto;
+    }
+    figure {
+        font-size: var(--s);
+        line-height: 0;
+        border-radius: var(--r);
+    }
+    figure:target {
+        background: var(--white);
+        scroll-margin-top: 35vh;
+        scroll-snap-align: center;
+    }
+    figure:target .item {
+        outline: var(--6) solid var(--white);
+    }
+    figure:hover {
+        translate: 0 -1px;
+    }
+    figure:active {
+        translate: 0 1px;
+    }
+    figure:is(:hover, :active):target {
+        translate: none;
+    }
+    .id {
+        postion: relative;
+        display: block;
+    }
+    .item {
+        width: calc(100vw - var(--gallerygap) * 5.25);
+        max-width: unset;
+        height: auto;
+        border-radius: var(--r);
+    }
+    figcaption {
+        display: none;
+        font-size: var(--s);
+    }
+
+    @media /* tablet */ (width > 768px) {
+        .item {
+            width: calc(
+                100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3
+            );
+        }
+    }
+    @media /* desktop */ (width > 1024px) {
+        .item {
+            width: calc(100vh - var(--headergap) * 2 - var(--gallerygap) * 12);
+        }
+    }
+</style>
+
+<script is:inline>
+    // categoryCopy
+    document.addEventListener("astro:page-load", () => {
+        document.querySelectorAll(".categoryCopy").forEach((e) => {
+            e.addEventListener("click", () => {
+                e.classList.add("copied");
+                setTimeout(() => {
+                    e.classList.remove("copied");
+                }, 1000);
+            });
+        });
+    });
+</script>
