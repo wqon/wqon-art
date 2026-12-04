@@ -8,6 +8,7 @@
 !pnpm-workspace.yaml
 !astro.config.mjs
 !tsconfig.json
+!types.d.ts
 !wrangler.jsonc
 
 !functions

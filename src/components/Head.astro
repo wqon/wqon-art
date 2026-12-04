@@ -11,7 +11,8 @@ const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
     <title>{config.title ?? `${title} - WQON`}</title>
     <meta name="description" content={config.description ?? description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Lukáš Nox / WQON" />
+    <meta name="author" content="WQON (Lukáš Nox)" />
+    <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={config.theme ?? theme} />
     <meta name="color-scheme" content="dark light" />
     <meta name="canonical" content={config.canon ?? canon} />
@@ -47,6 +48,7 @@ const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
     <script src="../lib/noDrag.js" />
     <script src="../lib/clientStorage.js" />
     <script src="../lib/mouseFinger.js" />
+    <script src="../lib/toClipboard.js" />
     <script
         data-goatcounter="https://stats.wqon.art/count"
         data-goatcounter-settings='{"no_onload": true}'

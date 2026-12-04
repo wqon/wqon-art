@@ -51,8 +51,7 @@
 "color": "",
 "outline": true,
 "columns": 3,
-"height": 0,
-"content": [
+"items": [
 {
 "on": true,
 "type": "image",
