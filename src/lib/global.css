@@ -72,6 +72,8 @@ html {
     font-family: "Hawthorn Sans", sans-serif;
     font-weight: 400;
     line-height: 1.8;
+    white-space: normal;
+    word-spacing: normal;
 }
 html,
 html * {
@@ -82,15 +84,9 @@ html.js-ready * {
     cursor: none !important;
 }
 body {
+    background: var(--passive);
     color: var(--dark);
     font-size: var(--m);
-}
-main {
-    width: 100%;
-    max-width: 100svw;
-    white-space: normal;
-    word-spacing: normal;
-    overflow: clip;
 }
 
 /* <-------- SIZING --------> */

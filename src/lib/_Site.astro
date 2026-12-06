@@ -4,8 +4,7 @@ import "./fontface.css";
 import "./z.css";
 import Head from "../components/Head.astro";
 import Header from "../components/header/_Header.astro";
-import Logotype from "../components/header/Logotype.astro";
-import Promo from "../components/header/Promo.astro";
+import Bar from "../components/header/Bar.astro";
 import Footer from "../components/footer/_Footer.astro";
 import Loader from "../components/Loader.astro";
 import Cursor from "../components/Cursor.astro";
@@ -38,61 +37,41 @@ const {
         ogDescription={ogDescription}
         ogImage={ogImage}
     />
-    <body style={`background: ${background ? background : "var(--passive)"};`}>
-        <main>
-            <div class="wrapper">
-                <Header />
-                <div
-                    class="content"
-                    style={`color: ${color || "var(--dark)"};`}
-                >
-                    <div class="a">
-                        <Logotype />
-                        <Promo />
-                    </div>
-                    <div class="b">
-                        <slot />
-                    </div>
-                </div>
-            </div>
-            <Footer />
-        </main>
-        <Loader />
-        <Cursor />
-        <Border />
+    <body style={background && `background: ${background};`}>
+        <div class="wrapper">
+            <Header />
+            <main style={color && `color: ${color}`}>
+                <Bar />
+                <slot />
+            </main>
+        </div>
+        <Footer />
     </body>
+    <Loader />
+    <Cursor />
+    <Border />
 </html>
 
 <style>
     body {
+        overflow-x: hidden;
         user-select: none;
     }
     main {
-        display: flex;
-        flex-direction: column;
-    }
-    .wrapper {
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-    }
-    .content {
-        flex: 1;
-    }
-    .a {
-        display: none;
-        user-select: none;
-    }
-    .b {
-        user-select: text;
-    }
-    :global(footer) {
+        min-height: calc(100dvh - var(--headergap));
         user-select: text;
     }
 
     @media /* mobile */ (width <= 768px) {
+        main {
+            max-width: 100dvw;
+        }
+        main :global(#Bar) {
+            display: none;
+        }
+
         /* <-------- BORDERS --------> */
-        .content {
+        main {
             border-left: var(--border);
             border-right: var(--border);
         }
@@ -114,30 +93,21 @@ const {
 
     @media /* desktop */ (width > 768px) {
         .wrapper {
+            display: flex;
             flex-direction: row;
         }
-        .content {
-            max-width: calc(100% - var(--headergap));
-        }
-        .a {
-            height: var(--headergap);
-            position: sticky;
-            top: 0px;
-            display: grid;
-            grid-template: auto / auto 1fr;
-        }
-        :global(#Logotype) {
-            padding: 0 var(--16);
+        main {
+            max-width: calc(100dvw - var(--headergap) - 2px);
         }
 
         /* <-------- BORDERS --------> */
-        .content {
+        main {
             border-right: var(--border);
         }
-        .a {
+        :global(#Bar) {
             box-sizing: content-box;
-            border-top: var(--border);
-            border-bottom: var(--border);
+            border: var(--border);
+            border-left: 0;
             border-radius: 0 0 var(--rad) 0;
             box-shadow: -8px -8px 0px 8px var(--light);
             overflow: clip;

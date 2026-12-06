@@ -27,18 +27,12 @@
 </style>
 
 <script is:inline>
-    function Up() {
+    document.addEventListener("astro:page-load", () => {
         document.querySelectorAll("#Up").forEach((up) => {
             up.addEventListener("click", () => {
                 window.scrollTo({ top: 0, behavior: "smooth" });
                 console.log("Wanna up? Okay!");
             });
         });
-    }
-
-    // INIT -------->
-    document.addEventListener("astro:page-load", () => {
-        Up();
-        console.log("Up() is initialized!");
     });
 </script>

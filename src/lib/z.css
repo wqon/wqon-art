@@ -1,28 +1,24 @@
-#Border {
+#Cursor {
     z-index: 1024;
 }
-#Cursor {
+#Border {
     z-index: 512;
 }
-header.mobile,
-header.mobile > .content {
+body > .wrapper > header {
     z-index: 128;
 }
 #PocketMenu {
     z-index: -1;
 }
-header.desktop {
+#Logo {
+    z-index: 127;
+}
+#Bar {
     z-index: 126;
-}
-header.desktop #Logo {
-    z-index: 125;
-}
-main > .wrapper > .content > .a {
-    z-index: 124;
 }
 footer {
     z-index: 96;
 }
-main > .wrapper > .content > .b {
+body > .wrapper > main {
     z-index: 64;
 }

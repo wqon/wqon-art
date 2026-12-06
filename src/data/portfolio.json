@@ -1,12 +1,13 @@
 [
   {
     "on": true,
-    "id": "Dragons",
-    "title": "Dragons",
+    "id": "PixelArt",
+    "title": "Pixel Art",
     "description": "I craft my drakes in my own style, using limited color palettes and distinctive dithering patterns. They mostly come to life through my imagination, inspired by nature, folklore, and emotions.",
-    "background": "",
-    "color": "",
-    "outline": true,
+    "background": "var(--passive)",
+    "color": "var(--dark)",
+    "border": true,
+    "borderColor": "var(--light)",
     "columns": 3,
     "items": [
       {
@@ -61,12 +62,13 @@
   },
   {
     "on": true,
-    "id": "PixelFonts",
-    "title": "Pixel Fonts",
+    "id": "TypeDesign",
+    "title": "Type Design",
     "description": "With every font I create, I strive for high quality, broad language support, stylistic versatility, and modern features such as OpenType functionality.",
     "background": "var(--subaccent)",
     "color": "var(--white)",
-    "outline": true,
+    "border": true,
+    "borderColor": "var(--white)",
     "columns": 2,
     "items": [
       {
@@ -204,9 +206,10 @@
     "id": "SkyfaringBreeze",
     "title": "Skyfaring Breeze",
     "description": "A comic series following the wanderings and everyday moments of Breeze, an adventurous little drake.",
-    "background": "var(--dark)",
-    "color": "var(--light)",
-    "outline": false,
+    "background": "#020226",
+    "color": "#ffba63",
+    "border": false,
+    "borderColor": "#ffba63",
     "columns": 2,
     "items": [
       {
@@ -314,7 +317,8 @@
     "description": "Thirty landscapes, each measuring 64x64 pixels and rendered in four colors with a chilling theme. Created for the “Septembit 2026” pixel-art challenge.",
     "background": "#06060E",
     "color": "#D34F0D",
-    "outline": false,
+    "border": false,
+    "borderColor": "#D34F0D",
     "columns": 6,
     "items": [
       {
@@ -804,9 +808,10 @@
     "id": "Web Design",
     "title": "Web Design",
     "description": "I develop websites with HTML, CSS, JavaScript, and TypeScript using the Astro framework. I aim for retro and indie aesthetics, pushing back against the modern trend of sterile, soulless web design.",
-    "background": "",
-    "color": "",
-    "outline": true,
+    "background": "var(--passive)",
+    "color": "var(--dark)",
+    "border": true,
+    "borderColor": "var(--light)",
     "columns": 3,
     "items": [
       {

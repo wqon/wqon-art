@@ -49,7 +49,8 @@
 "description": "",
 "background": "",
 "color": "",
-"outline": true,
+"border": true,
+"borderColor": "",
 "columns": 3,
 "items": [
 {

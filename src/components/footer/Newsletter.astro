@@ -1,12 +1,12 @@
-<aside id="Newsletter">
-    <div>
+<section id="Newsletter">
+    <header>
         <h3>W’s Club</h3>
         <p>
             I share newsletters about released fonts, projects I’m working on,
             behind-the-scenes insights, and the occasional discount code or
             useful tip. Usually once a month.
         </p>
-    </div>
+    </header>
     <form id="formSubscribe" action="/subscribe" method="POST">
         <>
             <input type="hidden" name="tag" value="artform" />
@@ -33,7 +33,7 @@
             </button>
         </>
     </form>
-    <span id="subscribed">Thank you for joining! ❤</span>
+    <span id="subscribed" aria-live="polite">Thank you for joining! ❤</span>
     <span class="s">
         By subscribing, you agree to the{" "}
         <a href="/privacy" data-cursor="pointer">
@@ -41,7 +41,7 @@
         </a>
         .
     </span>
-</aside>
+</section>
 
 <style>
     #Newsletter {

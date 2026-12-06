@@ -63,7 +63,7 @@ import Logotype from "./Logotype.astro";
             translate 400ms ease-out,
             visibility 0ms 400ms allow-discrete;
     }
-    :global(header.mobile .content:has(#Pocket .toggle:checked)) ~ #PocketMenu {
+    :global(header :has(#Pocket .toggle:checked)) ~ #PocketMenu {
         visibility: visible;
         translate: 0 0;
         transition:
