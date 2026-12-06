@@ -15,7 +15,7 @@ import Cart from "./Cart.astro";
         position: sticky;
         top: 0px;
         display: grid;
-        grid-template: var(--headergap) / auto 1fr auto;
+        grid-template: calc(var(--headergap) + 1px) / auto 1fr auto;
         user-select: none;
     }
     :global(#Logotype) {

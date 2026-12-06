@@ -53,21 +53,32 @@ const {
 </html>
 
 <style>
-    body {
-        overflow-x: hidden;
-        user-select: none;
-    }
-    main {
-        min-height: calc(100dvh - var(--headergap));
-        user-select: text;
-    }
-
     @media /* mobile */ (width <= 768px) {
-        main {
-            max-width: 100dvw;
-        }
         main :global(#Bar) {
             display: none;
+        }
+
+        /* <-------- ANCHOR --------> */
+        html {
+            overflow-x: hidden;
+        }
+        html,
+        body {
+            min-width: 0;
+            width: 100%;
+            user-select: none;
+        }
+        main {
+            min-height: calc(100dvh - var(--headergap));
+            user-select: text;
+        }
+        main,
+        main > * {
+            min-width: 0;
+            width: 100%;
+        }
+        :global(footer) {
+            user-select: text;
         }
 
         /* <-------- BORDERS --------> */
@@ -96,8 +107,28 @@ const {
             display: flex;
             flex-direction: row;
         }
+
+        /* <-------- ANCHOR --------> */
+        html {
+            overflow-x: clip;
+        }
+        html,
+        body {
+            min-width: 0;
+            width: 100%;
+            user-select: none;
+        }
         main {
-            max-width: calc(100dvw - var(--headergap) - 2px);
+            min-height: calc(100dvh - var(--headergap));
+            user-select: text;
+        }
+        main,
+        main > * {
+            min-width: 0;
+            width: calc(100% - var(--headergap) - 2px);
+        }
+        :global(footer) {
+            user-select: text;
         }
 
         /* <-------- BORDERS --------> */
@@ -106,8 +137,7 @@ const {
         }
         :global(#Bar) {
             box-sizing: content-box;
-            border: var(--border);
-            border-left: 0;
+            border-bottom: var(--border);
             border-radius: 0 0 var(--rad) 0;
             box-shadow: -8px -8px 0px 8px var(--light);
             overflow: clip;

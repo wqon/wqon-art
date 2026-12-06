@@ -192,7 +192,7 @@ import Settings from "./Settings.astro";
         display: block;
     }
     .item {
-        width: calc(100dvw - var(--gallerygap) * 5.25);
+        width: calc(100vw - var(--gallerygap) * 5.25);
         max-width: unset;
         height: auto;
         border-color: var(--categoryColor) !important;
@@ -206,13 +206,13 @@ import Settings from "./Settings.astro";
     @media /* tablet */ (width > 768px) {
         .item {
             width: calc(
-                100dvw - var(--gallerygap) * 5.25 - var(--headergap) * 3
+                100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3
             );
         }
     }
     @media /* desktop */ (width > 1024px) {
         .item {
-            width: calc(100dvh - var(--headergap) * 2 - var(--gallerygap) * 8);
+            width: calc(100vh - var(--headergap) * 2 - var(--gallerygap) * 8);
         }
     }
 </style>
