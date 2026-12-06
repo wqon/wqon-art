@@ -1,0 +1,24 @@
+---
+import Logotype from "./Logotype.astro";
+import Promo from "./Promo.astro";
+import Cart from "./Cart.astro";
+---
+
+<aside id="Bar">
+    <Logotype />
+    <Promo />
+    <Cart />
+</aside>
+
+<style>
+    #Bar {
+        position: sticky;
+        top: 0px;
+        display: grid;
+        grid-template: var(--headergap) / auto 1fr auto;
+        user-select: none;
+    }
+    :global(#Logotype) {
+        padding: 0 var(--16);
+    }
+</style>
