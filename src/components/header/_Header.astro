@@ -1,32 +1,31 @@
 ---
 import Logo from "./Logo.astro";
+import Menu from "./Menu.astro";
 import Promo from "./Promo.astro";
 import Pocket from "./Pocket.astro";
 import PocketMenu from "./PocketMenu.astro";
-import Menu from "./Menu.astro";
 ---
 
-<header class="mobile">
+<header>
     <div class="content">
         <Logo />
+        <Menu />
         <Promo />
         <Pocket />
     </div>
     <PocketMenu />
 </header>
 
-<header class="desktop">
-    <Logo />
-    <Menu />
-</header>
-
 <style>
+    header {
+        user-select: none;
+    }
     @media /* mobile */ (width <= 768px) {
-        .desktop {
+        header :global(#Menu) {
             display: none;
         }
 
-        .mobile {
+        header {
             position: sticky;
             top: 0px;
         }
@@ -36,7 +35,7 @@ import Menu from "./Menu.astro";
         }
 
         /* <-------- BORDERS --------> */
-        .content {
+        header .content {
             border: var(--border);
             border-radius: 0 0 var(--rad) var(--rad);
             overflow: clip;
@@ -54,21 +53,25 @@ import Menu from "./Menu.astro";
     }
 
     @media /* desktop */ (width > 768px) {
-        .mobile {
+        header :global(:is(#Promo, #Pocket)),
+        :global(#PocketMenu) {
             display: none;
         }
 
-        .desktop {
-            height: 100svh;
+        header {
+            height: 100dvh;
             position: sticky;
             top: 0px;
             bottom: 1px;
+        }
+        .content {
+            height: 100%;
             display: grid;
             grid-template: auto 1fr / var(--headergap);
         }
 
         /* <-------- BORDERS --------> */
-        .desktop {
+        header {
             border: var(--border);
             border-radius: 0 0 var(--rad) 0;
             overflow: clip;
