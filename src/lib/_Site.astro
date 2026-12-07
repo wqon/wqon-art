@@ -1,7 +1,6 @@
 ---
 import "./global.css";
 import "./fontface.css";
-import "./z.css";
 import Head from "../components/Head.astro";
 import Header from "../components/header/_Header.astro";
 import Bar from "../components/header/Bar.astro";
@@ -53,6 +52,32 @@ const {
 </html>
 
 <style>
+    /* <-------- Z --------> */
+    :global(#Cursor) {
+        z-index: 1024;
+    }
+    :global(#Border) {
+        z-index: 512;
+    }
+    :global(body > .wrapper > header) {
+        z-index: 128;
+    }
+    :global(#PocketMenu) {
+        z-index: -1;
+    }
+    :global(#Logo) {
+        z-index: 127;
+    }
+    :global(#Bar) {
+        z-index: 126;
+    }
+    :global(footer) {
+        z-index: 96;
+    }
+    main {
+        z-index: 64;
+    }
+
     @media /* mobile */ (width <= 768px) {
         main :global(#Bar) {
             display: none;
@@ -139,7 +164,7 @@ const {
             box-sizing: content-box;
             border-bottom: var(--border);
             border-radius: 0 0 var(--rad) 0;
-            box-shadow: -8px -8px 0px 8px var(--light);
+            box-shadow: -8px 0px 0px 0px var(--light);
             overflow: clip;
         }
         :global(#Logotype) {
