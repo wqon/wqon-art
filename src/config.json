@@ -64,13 +64,7 @@
       },
       {
         "on": true,
-        "title": "Guestbook",
-        "href": "/guestbook/",
-        "blank": false
-      },
-      {
-        "on": true,
-        "title": "Account",
+        "title": "Your Orders",
         "href": "/account/",
         "blank": false
       }

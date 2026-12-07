@@ -14,9 +14,9 @@
         cursor: pointer;
     }
     #Pocket {
+        width: max-content;
         position: relative;
         display: block;
-        width: max-content;
         aspect-ratio: 1;
         background: var(--passive);
         padding: var(--logopad);
@@ -29,8 +29,8 @@
         mask-position: 0px 0px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        zoom: var(--logozoom);
         background: var(--black);
+        zoom: var(--logozoom);
         animation: 400ms steps(4, end) forwards toPocket;
     }
     @keyframes toPocket {

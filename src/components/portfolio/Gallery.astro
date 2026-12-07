@@ -1,17 +1,20 @@
 ---
 import portfolio from "../../data/portfolio.json";
-import Lightbox from "./Lightbox.astro";
+import Category from "./Category.astro";
 import Explorer from "./Explorer.astro";
+import Lightbox from "./Lightbox.astro";
 import Settings from "./Settings.astro";
 ---
 
 <article id="Gallery">
+    <Category />
     {portfolio.map(
         (category) =>
             category.on && (
                 <section
                     id={category.id}
                     style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --borderColor: ${category.borderColor}`}
+                    data-category={category.title}
                 >
                     <header>
                         <a
@@ -86,10 +89,10 @@ import Settings from "./Settings.astro";
                                                     loading="lazy"
                                                 />
                                             </a>
-                                            <figcaption>
-                                                {item.title} — {item.subtitle}
-                                            </figcaption>
                                         </video>
+                                        <figcaption>
+                                            {item.title} — {item.subtitle}
+                                        </figcaption>
                                     </figure>
                                 )),
                         )}
@@ -97,8 +100,8 @@ import Settings from "./Settings.astro";
                 </section>
             ),
     )}
-    <Lightbox />
     <Explorer />
+    <Lightbox />
     <Settings />
 </article>
 
@@ -107,7 +110,9 @@ import Settings from "./Settings.astro";
         --gallerygap: calc(var(--gap) * 3);
         position: relative;
         background: var(--black);
-        padding: calc(var(--gallerygap) * 2) var(--gallerygap);
+        padding: var(--gallerygap);
+        padding-top: calc(var(--headergap) * 2 + var(--8));
+        overflow: clip;
     }
     section {
         display: flex;
@@ -117,7 +122,9 @@ import Settings from "./Settings.astro";
         border: var(--border);
         border-color: var(--borderColor);
         border-radius: var(--rad);
-        margin-bottom: var(--gallerygap);
+    }
+    section + section {
+        margin-top: var(--gallerygap);
     }
     section:target {
         scroll-margin-top: var(--144);
@@ -160,8 +167,9 @@ import Settings from "./Settings.astro";
     }
     .content {
         display: inline-flex;
+        align-items: start;
         gap: calc(var(--gallerygap) / 2);
-        align-items: center;
+        scrollbar-color: var(--borderColor) var(--void);
         padding: calc(var(--gallerygap) * 1.5) var(--gallerygap);
         overflow-x: auto;
     }
@@ -172,8 +180,13 @@ import Settings from "./Settings.astro";
     }
     figure:target {
         background: var(--white);
-        scroll-margin-top: 35dvh;
+        color: var(--dark);
+        scroll-margin-top: calc(var(--headergap) + var(--256));
         scroll-snap-align: center;
+        outline: var(--6) solid var(--white);
+    }
+    figure:target figcaption {
+        opacity: 1;
     }
     figure:target .item {
         outline: var(--6) solid var(--white);
@@ -199,11 +212,18 @@ import Settings from "./Settings.astro";
         border-radius: var(--r);
     }
     figcaption {
-        display: none;
+        display: inline-block;
         font-size: var(--s);
+        line-height: 1.4;
+        opacity: 0.5;
+        margin-top: var(--6);
+        margin-bottom: var(--2);
     }
 
     @media /* tablet */ (width > 768px) {
+        #Gallery {
+            padding-top: calc(var(--gap) * 8.5);
+        }
         .item {
             width: calc(
                 100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3

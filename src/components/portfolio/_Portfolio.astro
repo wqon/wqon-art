@@ -17,9 +17,17 @@ import TipJar from "../_widgets/TipJar.astro";
 </article>
 
 <style>
+    /* <-------- BORDERS --------> */
+    :global(#Hero) {
+        box-shadow: 0px -8px 0px 0px var(--passive);
+    }
     :global(#Gallery) {
-        box-shadow: 0px -8px 0px 0px var(--subpassive);
         border-top: var(--border);
         border-radius: var(--rad) var(--rad) 0 0;
+    }
+
+    /* <-------- Z --------> */
+    :global(#Category) {
+        z-index: 63;
     }
 </style>

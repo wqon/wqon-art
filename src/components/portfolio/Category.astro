@@ -1,0 +1,208 @@
+---
+import portfolio from "../../data/portfolio.json";
+
+const total = portfolio.reduce(
+    (sum, category) =>
+        sum +
+        (category.on ? category.items.filter((item) => item.on).length : 0),
+    0,
+);
+---
+
+<aside class="void">
+    <span class="total">{total} works in total</span>
+    <nav id="Category">
+        <label class="dropdown">
+            <input class="toggle" type="checkbox" />
+            <span id="Selector">Categories</span>
+            <div class="drop" data-cursor="pointer">
+                <div class="icon" />
+            </div>
+        </label>
+        <div class="categories">
+            {portfolio.map(
+                (category) =>
+                    category.on && (
+                        <a href={`#${category.id}`} data-cursor="pointer">
+                            <span>
+                                {category.title} (
+                                {
+                                    category.items.filter((item) => item.on)
+                                        .length
+                                }
+                                )
+                            </span>
+                        </a>
+                    ),
+            )}
+        </div>
+    </nav>
+</aside>
+
+<style>
+    .void {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--16);
+        padding: 0 calc(var(--gallerygap) * 3);
+        padding-top: var(--gallerygap);
+        user-select: none;
+        pointer-events: none;
+    }
+    .total {
+        color: var(--light);
+        text-align: center;
+    }
+    #Category {
+        --dropzoom: 4;
+        --droppixel: calc(var(--dropzoom) * 1px);
+        --droppad: calc(var(--droppixel) * 1);
+        --dropgap: calc(var(--dropzoom) * 7px + var(--droppad) * 2 + 2px);
+        max-width: 100%;
+        position: sticky;
+        top: calc(var(--headergap) + var(--gallerygap) / 2);
+        display: flex;
+        flex-direction: column;
+        border: var(--border);
+        border-color: var(--light);
+        border-radius: var(--r);
+        user-select: none;
+        pointer-events: auto;
+    }
+    #Category:has(.toggle:checked) {
+        border-radius: var(--r) var(--r) 0 0;
+    }
+    .dropdown {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background: rgb(from var(--subaccent) r g b / 50%);
+        backdrop-filter: blur(var(--6)) invert(1);
+    }
+    #Selector {
+        display: block;
+        color: var(--light);
+        padding: 0 var(--8);
+    }
+    .drop {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+        padding: var(--droppad);
+        border-left: var(--border);
+        border-color: var(--light);
+    }
+    .toggle {
+        display: none;
+    }
+    .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/dropdown.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--light);
+        zoom: var(--dropzoom);
+    }
+    .drop:is(:hover, :active) .icon {
+        background: var(--white);
+    }
+    .toggle:checked ~ .drop .icon {
+        mask-position: 0px -7px;
+        background: var(--white);
+    }
+    .categories {
+        display: none;
+    }
+    #Category:has(.toggle:checked) .categories {
+        width: calc(100% + 2px);
+        position: absolute;
+        top: var(--dropgap);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: var(--border);
+        border-top: none;
+        border-color: var(--passive);
+        border-radius: 0 0 var(--rad) var(--rad);
+        margin-left: -1px;
+        overflow: clip;
+    }
+    .categories a {
+        height: calc(var(--dropgap) * 1.125);
+        display: inline-flex;
+        align-items: center;
+        color: var(--passive);
+        background: rgb(from var(--subaccent) r g b / 50%);
+        backdrop-filter: blur(var(--6));
+        border-bottom: var(--border);
+        border-color: var(--passive);
+        padding: 0 var(--8);
+    }
+    .categories a:last-of-type {
+        border-bottom: none;
+    }
+    .categories a:is(:hover, :active) {
+        background: rgb(from var(--dark) r g b / 80%);
+        color: var(--light);
+    }
+    .categories a:active span {
+        translate: 0 1px;
+    }
+
+    @media /* desktop */ (width > 768px) {
+        .void {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: start;
+            padding: 0 calc(var(--gallerygap) * 1.5);
+            padding-top: var(--gallerygap);
+        }
+        .total {
+            text-align: left;
+            translate: 0 var(--12);
+        }
+        #Category {
+            width: calc(var(--headergap) * 4);
+        }
+    }
+</style>
+
+<script is:inline>
+    document.addEventListener("astro:page-load", () => {
+        // Category Observer
+        const selector = document.querySelector("#Selector");
+        const observer = new IntersectionObserver(
+            (categories) => {
+                categories.forEach((category) => {
+                    if (category.isIntersecting) {
+                        selector.textContent = category.target.dataset.category;
+                    }
+                });
+            },
+            {
+                rootMargin: "-192px 0px -64% 0px",
+            },
+        );
+
+        document.querySelectorAll("#Gallery section").forEach((section) => {
+            observer.observe(section);
+        });
+
+        // kill :checked if missclick
+        const toggle = document.querySelector("#Category .dropdown .toggle");
+        const dropdown = document.querySelector(".dropdown");
+
+        document.addEventListener("click", (event) => {
+            if (toggle.checked && !dropdown.contains(event.target)) {
+                toggle.checked = false;
+            }
+        });
+    });
+</script>
