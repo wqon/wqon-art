@@ -191,25 +191,6 @@ input:focus {
     outline: none;
 }
 
-button {
-    background: var(--black);
-    color: var(--light);
-    font-family: "Mellow Void", sans-serif;
-    font-size: var(--l);
-    border: var(--border);
-    border-radius: var(--r);
-    padding: 0 var(--16);
-    user-select: none;
-    cursor: pointer;
-}
-button:is(:hover, :active) {
-    background: var(--subaccent);
-    font-family: "Mellow", serif;
-}
-button:active {
-    translate: 0 1px;
-}
-
 /* <-------- SPACING -------->  */
 
 /* <-------- MODS --------> */
@@ -241,6 +222,6 @@ button:active {
 
 @media /* tv, big screen */ (width > 1920px) {
     :root {
-        --logozoom: 8;
+        --logozoom: 7;
     }
 }

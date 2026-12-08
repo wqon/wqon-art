@@ -40,6 +40,7 @@ const total = portfolio.reduce(
         display: block;
         color: var(--light);
         text-align: center;
+        line-height: 2.25;
         user-select: none;
     }
     #Category {
@@ -55,8 +56,8 @@ const total = portfolio.reduce(
         border: var(--border);
         border-color: var(--light);
         border-radius: var(--r);
-        margin: 0 calc(var(--gallerygap) * 3);
-        margin-top: calc(var(--gallerygap) + var(--16));
+        margin: 0 calc(var(--headergap) + var(--16));
+        margin-top: calc(var(--gallerygap) + var(--gallerygap) / 2);
         user-select: none;
         pointer-events: auto;
     }
@@ -91,9 +92,9 @@ const total = portfolio.reduce(
     .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/dropdown.png");
-        mask-size: 7px 14px;
-        mask-position: 0px 0px;
+        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -14px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
         background: var(--light);
@@ -103,7 +104,7 @@ const total = portfolio.reduce(
         background: var(--white);
     }
     .toggle:checked ~ .drop .icon {
-        mask-position: 0px -7px;
+        mask-position: 0px -21px;
         background: var(--white);
     }
     .categories {
@@ -150,12 +151,12 @@ const total = portfolio.reduce(
             width: auto;
             display: inline;
             translate: 0 var(--12);
-            margin-left: calc(var(--gallerygap) * 2);
+            margin-left: calc(var(--gallerygap) / 1.5);
         }
         #Category {
             width: calc(var(--headergap) * 4);
             margin-left: auto;
-            margin-right: calc(var(--gallerygap) * 2);
+            margin-right: calc(var(--gallerygap) / 1.5);
             margin-top: 0;
         }
     }

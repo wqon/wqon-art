@@ -1,3 +1,7 @@
+---
+import Button from "../Button.astro";
+---
+
 <section id="Newsletter">
     <header>
         <h3>W’s Club</h3>
@@ -28,12 +32,14 @@
             />
         </>
         <>
-            <button class="submit" type="submit" data-cursor="pointer">
+            <Button primary borderColorActive="var(--dark)" type="submit">
                 ENTER
-            </button>
+            </Button>
         </>
     </form>
-    <span id="subscribed" aria-live="polite">Thank you for joining! ❤</span>
+    <span id="subscribed" aria-live="polite">
+        Thank you for joining! ❤
+    </span>
     <span class="s">
         By subscribing, you agree to the{" "}
         <a href="/privacy" data-cursor="pointer">
@@ -64,7 +70,7 @@
         flex: 2;
         min-height: calc(var(--headergap) / 1.25);
     }
-    button {
+    :global(#formSubscribe button) {
         flex: 1;
         min-height: calc(var(--headergap) / 1.5);
     }
@@ -110,7 +116,7 @@
             flex-direction: row;
         }
         input:not(.website),
-        button {
+        :global(#formSubscribe button) {
             min-height: 100%;
         }
     }

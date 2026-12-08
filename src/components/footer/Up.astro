@@ -1,24 +1,30 @@
-<button id="Up" data-cursor="pointer">
+---
+import Button from "../Button.astro";
+---
+
+<Button id="Up" plain>
     <span class="outline">⬆</span>
     <span class="fill">⬆</span>
-</button>
+</Button>
 
 <style>
-    #Up {
-        position: relative;
+    :global(#Up) {
         width: max-content;
-        background: none;
+        position: relative;
         color: var(--dark);
         font-size: var(--h2);
         line-height: 1;
-        border: none;
-        padding: 0;
     }
-    #Up:hover {
+    :global(#Up:hover) * {
+        font-family: "Mellow";
         transform: var(--scale);
+    }
+    :global(#Up:active) * {
+        translate: 0 1px;
     }
     .outline {
         position: absolute;
+        font-family: "Mellow Void";
     }
     .fill {
         color: var(--light);
@@ -28,11 +34,10 @@
 
 <script is:inline>
     document.addEventListener("astro:page-load", () => {
-        document.querySelectorAll("#Up").forEach((up) => {
-            up.addEventListener("click", () => {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                console.log("Wanna up? Okay!");
-            });
+        const up = document.querySelector("#Up");
+        up.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            console.log("Wanna up? Okay!");
         });
     });
 </script>
