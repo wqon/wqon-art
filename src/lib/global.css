@@ -75,10 +75,6 @@ html {
     white-space: normal;
     word-spacing: normal;
 }
-html,
-html * {
-    cursor: inherit;
-}
 html.js-ready,
 html.js-ready * {
     cursor: none !important;
@@ -139,16 +135,10 @@ a {
     display: inline-block;
     text-decoration: none;
 }
-a,
-a:is(span, img, div) {
-    cursor: pointer;
-}
-p a:hover,
-span a:hover {
+:is(p, span) a:hover {
     translate: 0 -1px;
 }
-p a:active,
-span a:active {
+:is(p, span) a:active {
     translate: 0 1px;
 }
 

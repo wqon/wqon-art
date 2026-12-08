@@ -55,12 +55,10 @@
 "items": [
 {
 "on": true,
-"type": "image",
 "id": "",
 "src": "",
 "title": "",
-"subtitle": "",
-"description": "",
+"caption": "",
 "alt": "",
 "width": 0,
 "height": 0,

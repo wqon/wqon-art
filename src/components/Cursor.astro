@@ -1,14 +1,18 @@
 <div id="Cursor" />
 
 <style>
+    :global(html:not(.js-ready)) #Cursor {
+        opacity: 0;
+    }
     #Cursor {
         height: 7px;
         width: 7px;
+        position: fixed;
         background: transparent url("/assets/cursor.png") 0 0 no-repeat;
         image-rendering: pixelated;
-        position: fixed;
         transform: scale(3);
         pointer-events: none;
+        user-select: none;
     }
     #Cursor.pointer {
         height: 7px;
@@ -50,6 +54,20 @@
         #Cursor {
             display: none;
         }
+    }
+
+    /* <-------- FALLBACK --------> */
+    :global(*[data-cursor="pointer"]) {
+        cursor: pointer;
+    }
+    :global(*[data-cursor="text"]) {
+        cursor: text;
+    }
+    :global(*[data-cursor="grab"]) {
+        cursor: grab;
+    }
+    :global(*[data-cursor="grab"]:active) {
+        cursor: grabbing;
     }
 </style>
 

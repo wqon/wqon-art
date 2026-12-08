@@ -64,7 +64,7 @@
       },
       {
         "on": true,
-        "title": "Your Orders",
+        "title": "Account",
         "href": "/account/",
         "blank": false
       }
