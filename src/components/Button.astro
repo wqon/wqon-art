@@ -1,0 +1,126 @@
+---
+const {
+    id,
+    plain,
+    primary,
+    secondary,
+    href,
+    blank,
+    background,
+    backgroundActive,
+    color,
+    colorActive,
+    borderColor,
+    borderColorActive,
+    padding,
+} = Astro.props;
+---
+
+{plain && (
+    <button id={id || undefined} class="plain" data-cursor="pointer">
+        {href ? (
+            <a href={href} target={blank ? "_blank" : "_self"}>
+                <slot />
+            </a>
+        ) : (
+            <slot />
+        )}
+    </button>
+)}
+
+{primary && (
+    <button
+        id={id || undefined}
+        class="primary"
+        style={`--background: ${background || "var(--black)"}; --backgroundActive: ${backgroundActive || "var(--subaccent)"}; --color: ${color || "var(--light)"}; --colorActive: ${colorActive || "var(--light)"}; --borderColor: ${borderColor || "var(--dark)"}; --borderColorActive: ${borderColorActive || "var(--light)"}; --padding: ${padding || "var(--8)"};`}
+        data-cursor="pointer"
+    >
+        {href ? (
+            <a href={href} target={blank ? "_blank" : "_self"}>
+                <slot />
+            </a>
+        ) : (
+            <slot />
+        )}
+    </button>
+)}
+
+{secondary && (
+    <button
+        id={id || undefined}
+        class="secondary"
+        style={`--background: ${background || "var(--void)"}; --backgroundActive: ${backgroundActive || "var(--void)"}; --color: ${color || "var(--black)"}; --colorActive: ${colorActive || "var(--white)"}; --borderColor: ${borderColor || "var(--black)"}; --borderColorActive: ${borderColorActive || "var(--white)"}; --padding: ${padding || "var(--8)"};`}
+        data-cursor="pointer"
+    >
+        {href ? (
+            <a href={href} target={blank ? "_blank" : "_self"}>
+                <slot />
+            </a>
+        ) : (
+            <slot />
+        )}
+    </button>
+)}
+
+<style>
+    .plain {
+        background: var(--void);
+        color: var(--dark);
+        font-family: "Hawthorn Sans", sans;
+        border: none;
+    }
+
+    .primary {
+        background: var(--background);
+        color: var(--color);
+        font-family: "Mellow Void", sans-serif;
+        font-size: var(--l);
+        line-height: 1;
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--r);
+        padding: var(--padding);
+        user-select: none;
+    }
+    .primary a {
+        color: var(--color);
+    }
+    .primary:is(:hover, :active) {
+        background: var(--backgroundActive);
+        color: var(--colorActive);
+        font-family: "Mellow", serif;
+        border-color: var(--borderColorActive);
+    }
+    .primary:is(:hover, :active) a {
+        color: var(--colorActive);
+    }
+    .primary:active {
+        translate: 0 1px;
+    }
+
+    .secondary {
+        background: var(--background);
+        color: var(--color);
+        font-family: "Mellow", sans-serif;
+        font-size: var(--l);
+        line-height: 1;
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--r);
+        padding: var(--padding);
+        user-select: none;
+    }
+    .secondary a {
+        color: var(--color);
+    }
+    .secondary:is(:hover, :active) {
+        color: var(--colorActive);
+        border-color: var(--borderColorActive);
+    }
+    .secondary:is(:hover, :active) a {
+        color: var(--colorActive);
+    }
+    .secondary:active {
+        translate: 0 1px;
+    }
+</style>
