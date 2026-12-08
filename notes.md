@@ -1,3 +1,5 @@
+❓ 1920px (max-width)
+
 # @MEDIA QUERIES -------->
 
 @media /* mobile */ (width <= 768px) {
@@ -19,31 +21,12 @@
 -
 -
 
-# CHEATSHEET -------->
-
-@media /* touch is active */ (pointer: coarse) {
-}
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<a href="link" data-astro-prefetch>
-    -> It preloads the page on :hover.
-
-<element transition:name="name">
-    -> It loads the element with the same name only once visiting the website.
-
-<element transition:persist>
-    -> It leaves the element loaded during navigation.
-
--
--
--
-
 # JSON TEMPLATES -------->
 
 🎨 portfolio.json ---->
 {
 "on": true,
+"archive": false,
 "id": "",
 "title": "",
 "description": "",
@@ -76,3 +59,37 @@
 "href": "",
 "src": ""
 }
+
+-
+-
+-
+
+# CHEATSHEET -------->
+
+@media /* touch is active */ (pointer: coarse) {
+}
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<a href="link" data-astro-prefetch>
+    -> It preloads the page on :hover.
+
+<element transition:name="name">
+    -> It loads the element with the same name only once visiting the website.
+
+<element transition:persist>
+    -> It leaves the element loaded during navigation.
+
+## custom play button
+
+<label class="play" data-cursor="pointer">
+    <input
+        class="toggle"
+        type="checkbox"
+        onchange="
+            const video = this.closest('.videoWrap').querySelector('video.video');
+            this.checked ? video.play() : video.pause();
+            "
+    />
+    <div class="icon" />
+</label>
