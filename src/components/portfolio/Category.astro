@@ -9,49 +9,35 @@ const total = portfolio.reduce(
 );
 ---
 
-<aside class="void">
-    <span class="total">{total} works in total</span>
-    <nav id="Category">
-        <label class="dropdown">
-            <input class="toggle" type="checkbox" />
-            <span id="Selector">Categories</span>
-            <div class="drop" data-cursor="pointer">
-                <div class="icon" />
-            </div>
-        </label>
-        <div class="categories">
-            {portfolio.map(
-                (category) =>
-                    category.on && (
-                        <a href={`#${category.id}`} data-cursor="pointer">
-                            <span>
-                                {category.title} (
-                                {
-                                    category.items.filter((item) => item.on)
-                                        .length
-                                }
-                                )
-                            </span>
-                        </a>
-                    ),
-            )}
+<span class="total">{total} works in total</span>
+<nav id="Category">
+    <label class="dropdown">
+        <input class="toggle" type="checkbox" />
+        <span id="Selector">Categories</span>
+        <div class="drop" data-cursor="pointer">
+            <div class="icon" />
         </div>
-    </nav>
-</aside>
+    </label>
+    <div class="categories">
+        {portfolio.map(
+            (category) =>
+                category.on && (
+                    <a href={`#${category.id}`} data-cursor="pointer">
+                        <span>
+                            {category.title} (
+                            {category.items.filter((item) => item.on).length})
+                        </span>
+                    </a>
+                ),
+        )}
+    </div>
+</nav>
 
 <style>
-    .void {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        gap: var(--16);
-        padding: 0 calc(var(--gallerygap) * 3);
-        padding-top: var(--gallerygap);
-        user-select: none;
-        pointer-events: none;
-    }
     .total {
+        width: 100%;
+        position: absolute;
+        display: block;
         color: var(--light);
         text-align: center;
     }
@@ -68,6 +54,8 @@ const total = portfolio.reduce(
         border: var(--border);
         border-color: var(--light);
         border-radius: var(--r);
+        margin: 0 calc(var(--gallerygap) * 3);
+        margin-top: calc(var(--gallerygap) + var(--16));
         user-select: none;
         pointer-events: auto;
     }
@@ -157,19 +145,17 @@ const total = portfolio.reduce(
     }
 
     @media /* desktop */ (width > 768px) {
-        .void {
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: start;
-            padding: 0 calc(var(--gallerygap) * 1.5);
-            padding-top: var(--gallerygap);
-        }
         .total {
-            text-align: left;
+            width: auto;
+            display: inline;
             translate: 0 var(--12);
+            margin-left: calc(var(--gallerygap) * 2);
         }
         #Category {
             width: calc(var(--headergap) * 4);
+            margin-left: auto;
+            margin-right: calc(var(--gallerygap) * 2);
+            margin-top: 0;
         }
     }
 </style>

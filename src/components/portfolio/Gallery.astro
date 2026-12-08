@@ -110,8 +110,7 @@ import Settings from "./Settings.astro";
         --gallerygap: calc(var(--gap) * 3);
         position: relative;
         background: var(--black);
-        padding: var(--gallerygap);
-        padding-top: calc(var(--headergap) * 2 + var(--8));
+        padding: var(--gallerygap) 0;
         overflow: clip;
     }
     section {
@@ -122,9 +121,7 @@ import Settings from "./Settings.astro";
         border: var(--border);
         border-color: var(--borderColor);
         border-radius: var(--rad);
-    }
-    section + section {
-        margin-top: var(--gallerygap);
+        margin: var(--gallerygap);
     }
     section:target {
         scroll-margin-top: var(--144);
@@ -221,9 +218,6 @@ import Settings from "./Settings.astro";
     }
 
     @media /* tablet */ (width > 768px) {
-        #Gallery {
-            padding-top: calc(var(--gap) * 8.5);
-        }
         .item {
             width: calc(
                 100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3
