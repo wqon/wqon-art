@@ -239,7 +239,7 @@ import Explorer from "./Explorer.astro";
         scrollbar-color: var(--borderColor) var(--void);
         padding: calc(var(--gallerygap) * 1.5) var(--gallerygap);
         overflow-x: auto;
-        scroll-snap-type: x mandatory;
+        scroll-snap-type: both mandatory;
     }
     figure {
         font-size: var(--s);
@@ -251,6 +251,7 @@ import Explorer from "./Explorer.astro";
         background: var(--white);
         color: var(--dark);
         outline: var(--6) solid var(--white);
+        scroll-margin-top: 25vh;
         scroll-snap-align: center;
     }
     figure:hover {
