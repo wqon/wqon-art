@@ -1,0 +1,197 @@
+---
+import Button from "../Button.astro";
+const { itemid, background, color, borderColor, cta, href, video } =
+    Astro.props;
+---
+
+<div
+    id="Options"
+    style={`--background: ${background}; --color: ${color}; --borderColor: ${borderColor};`}
+>
+    <div class="hidden">
+        {cta && (
+            <Button
+                id="buttonCTA"
+                primary
+                href={href}
+                background={background}
+                backgroundActive={background}
+                color={color}
+                colorActive={color}
+                borderColor={borderColor}
+                borderColorActive={borderColor}
+            >
+                {cta}
+            </Button>
+        )}
+        <div
+            class="itemCopy"
+            data-clipboard={`https://wqon.art/#${itemid}`}
+            data-cursor="pointer"
+        >
+            <div class="icon" />
+        </div>
+        <div class="max" data-cursor="pointer">
+            <div class="icon" />
+        </div>
+    </div>
+    <div class="visible">
+        <label class="dots" data-cursor="pointer">
+            <input id="setOptionsToggle" class="toggle" type="checkbox" />
+            <div class="icon" />
+        </label>
+        {video && (
+            <label class="play" data-cursor="pointer">
+                <input
+                    class="toggle"
+                    type="checkbox"
+                    onchange="
+                        const video = this.closest('.videoWrap').querySelector('video.video');
+                        this.checked ? video.play() : video.pause();
+                    "
+                />
+                <div class="icon" />
+            </label>
+        )}
+    </div>
+</div>
+
+<style>
+    #Options {
+        --optzoom: 3;
+        --optpixel: calc(var(--optzoom) * 1px);
+        --optpad: calc(var(--optpixel) * 1);
+        --optgap: calc(var(--optzoom) * 7px + var(--optpad) * 2 + 2px);
+        width: max-content;
+        height: max-content;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        margin: var(--8);
+    }
+
+    .visible {
+        display: flex;
+        flex-direction: row;
+        gap: var(--2);
+    }
+    .dots .toggle {
+        display: none;
+    }
+    .dots {
+        width: max-content;
+        aspect-ratio: 1;
+        position: relative;
+        display: block;
+        background: var(--background);
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--rad);
+        padding: var(--optpad);
+    }
+    .dots .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/options.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--optzoom);
+    }
+    .dots .toggle:checked ~ .icon {
+        mask-position: 0px -7px;
+    }
+    .play .toggle {
+        display: none;
+    }
+    .play {
+        width: max-content;
+        aspect-ratio: 1;
+        position: relative;
+        display: block;
+        background: var(--background);
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--rad);
+        padding: var(--optpad);
+    }
+    .play .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/play.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--optzoom);
+    }
+    .play .toggle:checked ~ .icon {
+        mask-position: 0px -7px;
+    }
+
+    .hidden {
+        width: var(--optgap);
+        display: none;
+        flex-direction: column;
+        gap: var(--2);
+        margin-bottom: var(--2);
+    }
+    #Options:has(.dots .toggle:checked) .hidden {
+        display: flex;
+    }
+    .max {
+        width: max-content;
+        aspect-ratio: 1;
+        position: relative;
+        display: block;
+        background: var(--background);
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--rad);
+        padding: var(--optpad);
+    }
+    .max .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/max.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--optzoom);
+    }
+    .itemCopy {
+        width: max-content;
+        aspect-ratio: 1;
+        position: relative;
+        display: block;
+        background: var(--background);
+        border: var(--border);
+        border-color: var(--borderColor);
+        border-radius: var(--rad);
+        padding: var(--optpad);
+    }
+    .itemCopy .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/copy.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--optzoom);
+    }
+    .copied .icon {
+        mask-position: 0px -7px;
+    }
+    :global(#buttonCTA) {
+        writing-mode: vertical-lr;
+        font-size: var(--s);
+        border-radius: var(--rad);
+    }
+</style>
