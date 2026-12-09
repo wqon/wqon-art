@@ -34,7 +34,6 @@
 "color": "",
 "border": true,
 "borderColor": "",
-"columns": 3,
 "items": [
 {
 "on": true,
@@ -80,10 +79,13 @@
 <element transition:persist>
     -> It leaves the element loaded during navigation.
 
-## custom play button
+|----> RANDOMIZED ID SELECTOR
+element[id]
+element[id^="Prefix-"]
 
+|----> CUSTOM PLAY BUTTON
 <label class="play" data-cursor="pointer">
-    <input
+<input
         class="toggle"
         type="checkbox"
         onchange="
@@ -91,5 +93,5 @@
             this.checked ? video.play() : video.pause();
             "
     />
-    <div class="icon" />
+<div class="icon" />
 </label>
