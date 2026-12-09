@@ -24,13 +24,14 @@ const { itemid, background, color, borderColor, cta, href, video } =
                 {cta}
             </Button>
         )}
-        <div
+        <a
             class="itemCopy"
+            href={`/#${itemid}`}
             data-clipboard={`https://wqon.art/#${itemid}`}
             data-cursor="pointer"
         >
             <div class="icon" />
-        </div>
+        </a>
         <div class="max" data-cursor="pointer">
             <div class="icon" />
         </div>
@@ -67,7 +68,7 @@ const { itemid, background, color, borderColor, cta, href, video } =
         position: absolute;
         left: 0;
         bottom: 0;
-        margin: var(--8);
+        padding: var(--8);
     }
 
     .visible {
@@ -81,7 +82,6 @@ const { itemid, background, color, borderColor, cta, href, video } =
     .dots {
         width: max-content;
         aspect-ratio: 1;
-        position: relative;
         display: block;
         background: var(--background);
         border: var(--border);
@@ -109,7 +109,6 @@ const { itemid, background, color, borderColor, cta, href, video } =
     .play {
         width: max-content;
         aspect-ratio: 1;
-        position: relative;
         display: block;
         background: var(--background);
         border: var(--border);
@@ -131,7 +130,9 @@ const { itemid, background, color, borderColor, cta, href, video } =
     .play .toggle:checked ~ .icon {
         mask-position: 0px -7px;
     }
-
+    :global(html:not(.jsReady)) .play {
+        display: none;
+    }
     .hidden {
         width: var(--optgap);
         display: none;
@@ -145,7 +146,6 @@ const { itemid, background, color, borderColor, cta, href, video } =
     .max {
         width: max-content;
         aspect-ratio: 1;
-        position: relative;
         display: block;
         background: var(--background);
         border: var(--border);
@@ -167,7 +167,6 @@ const { itemid, background, color, borderColor, cta, href, video } =
     .itemCopy {
         width: max-content;
         aspect-ratio: 1;
-        position: relative;
         display: block;
         background: var(--background);
         border: var(--border);
@@ -193,5 +192,8 @@ const { itemid, background, color, borderColor, cta, href, video } =
         writing-mode: vertical-lr;
         font-size: var(--s);
         border-radius: var(--rad);
+    }
+    :is(.dots, .play, .max, .itemCopy, :global(#buttonCTA)):active {
+        translate: 0 1px;
     }
 </style>

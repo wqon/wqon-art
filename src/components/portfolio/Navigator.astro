@@ -1,0 +1,89 @@
+---
+import portfolio from "../../data/portfolio.json";
+import Switch from "./Switch.astro";
+
+const { category, categoryid, color } = Astro.props;
+const items = category.items.filter((item: any) => item.on).length;
+---
+
+<aside id="Navigator" style={`--color: ${color}`}>
+    <div class="wrapper">
+        <nav>
+            <button class="left" data-cursor="pointer">
+                <div class="icon" />
+            </button>
+            <p class="position">
+                ( <span id="Position">0</span>/{items} )
+            </p>
+            <button class="right" data-cursor="pointer">
+                <div class="icon" />
+            </button>
+        </nav>
+        <Switch categoryid={categoryid} color={color} />
+    </div>
+</aside>
+
+<style>
+    #Navigator {
+        --navigatorzoom: 3;
+        --navigatorpixel: calc(var(--navigatorzoom) * 1px);
+        --navigatorgap: calc(var(--navigatorzoom) * 7px);
+        padding: 0 var(--gallerygap);
+        user-select: none;
+    }
+    .wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: calc(var(--navigatorpixel) * 3);
+    }
+    button:active {
+        translate: 0 1px;
+    }
+    .left {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .left .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-size: 7px 28px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+    .position {
+        display: block;
+        font-size: var(--s);
+        line-height: 0;
+        opacity: 0.5;
+    }
+    .right {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .right .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -7px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+</style>

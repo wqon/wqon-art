@@ -1,0 +1,189 @@
+---
+const { categoryid, color } = Astro.props;
+---
+
+<div id="Switch" style={`--color: ${color};`}>
+    <div class="wrapper">
+        <input
+            id={`Carousel-${categoryid}`}
+            name="switch"
+            type="radio"
+            checked
+        />
+        <label
+            for={`Carousel-${categoryid}`}
+            class="carousel"
+            title="Carousel View"
+            data-cursor="pointer"
+            onclick={`requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    document.getElementById('${categoryid}').scrollIntoView({
+                        block: 'start',
+                        behavior: 'instant'
+                    });
+                });
+            })`}
+        >
+            <div class="icon" />
+        </label>
+        <input id={`Grid-${categoryid}`} name="switch" type="radio" />
+        <label
+            for={`Grid-${categoryid}`}
+            class="grid"
+            title="Grid View"
+            data-cursor="pointer"
+            onclick={`requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    document.getElementById('${categoryid}').scrollIntoView({
+                        block: 'start',
+                        behavior: 'instant'
+                    });
+                });
+            })`}
+        >
+            <div class="icon" />
+        </label>
+
+        <a
+            href={`/explorer/#${categoryid}`}
+            class="max"
+            title="Maximalize"
+            data-cursor="pointer"
+        >
+            <div class="icon" />
+        </a>
+
+        <input id={`InfoON-${categoryid}`} name="info" type="radio" checked />
+        <label
+            for={`InfoON-${categoryid}`}
+            class="infoOn"
+            title="Captions OFF"
+            data-cursor="pointer"
+        >
+            <div class="icon" />
+        </label>
+        <input id={`InfoOFF-${categoryid}`} name="info" type="radio" />
+        <label
+            for={`InfoOFF-${categoryid}`}
+            class="infoOff"
+            title="Captions ON"
+            data-cursor="pointer"
+        >
+            <div class="icon" />
+        </label>
+    </div>
+</div>
+
+<style>
+    #Switch {
+        display: block;
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: calc(var(--navigatorpixel) * 3);
+    }
+    input {
+        display: none;
+    }
+    .carousel {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+        opacity: 0.5;
+    }
+    .carousel .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/switch.png");
+        mask-size: 7px 28px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+    :global(#Gallery:has(#Switch input[id^="Carousel-"]:checked)) .carousel {
+        opacity: 1;
+    }
+    .grid {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+        opacity: 0.5;
+    }
+    .grid .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/switch.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -7px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+    :global(#Gallery:has(#Switch input[id^="Grid-"]:checked)) .grid {
+        opacity: 1;
+    }
+
+    .max {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+        opacity: 0.5;
+    }
+    .max .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/switch.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -14px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+    .max:active {
+        opacity: 1;
+    }
+
+    :is(.infoOn, .infoOff) {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+        margin-right: calc(1px - var(--navigatorpixel));
+    }
+    :is(.infoOn, .infoOff) {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/_Portfolio/switch.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -21px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--navigatorzoom);
+    }
+    :global(#Gallery:has(#Switch input[id^="InfoON-"]:checked)) .infoOn {
+        display: none;
+    }
+    :global(#Gallery:has(#Switch input[id^="InfoON-"]:checked)) .infoOff {
+        opacity: 0.5;
+    }
+    :global(#Gallery:has(#Switch input[id^="InfoOFF-"]:checked)) .infoOff {
+        display: none;
+    }
+    :global(#Gallery:has(#Switch input[id^="InfoOFF-"]:checked)) .infoOn {
+        display: block;
+        opacity: 1;
+    }
+
+    :is(.carousel, .grid, .max, .info):active {
+        translate: 0 1px;
+    }
+</style>

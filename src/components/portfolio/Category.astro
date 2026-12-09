@@ -35,12 +35,9 @@ const total = portfolio.reduce(
 
 <style>
     .total {
-        width: 100%;
-        position: absolute;
         display: block;
         color: var(--light);
-        text-align: center;
-        line-height: 2.25;
+        margin-bottom: var(--16);
         user-select: none;
     }
     #Category {
@@ -48,7 +45,7 @@ const total = portfolio.reduce(
         --droppixel: calc(var(--dropzoom) * 1px);
         --droppad: calc(var(--droppixel) * 1);
         --dropgap: calc(var(--dropzoom) * 7px + var(--droppad) * 2 + 2px);
-        max-width: 100%;
+        width: calc(var(--headergap) * 4);
         position: sticky;
         top: calc(var(--headergap) + var(--gallerygap) / 2);
         display: flex;
@@ -56,8 +53,6 @@ const total = portfolio.reduce(
         border: var(--border);
         border-color: var(--light);
         border-radius: var(--r);
-        margin: 0 calc(var(--headergap) + var(--16));
-        margin-top: calc(var(--gallerygap) + var(--gallerygap) / 2);
         user-select: none;
         pointer-events: auto;
     }
@@ -148,16 +143,12 @@ const total = portfolio.reduce(
 
     @media /* desktop */ (width > 768px) {
         .total {
-            width: auto;
-            display: inline;
-            translate: 0 var(--12);
+            translate: 0 calc(var(--16) + var(--2));
             margin-left: calc(var(--gallerygap) / 1.5);
+            margin-bottom: 0;
         }
         #Category {
-            width: calc(var(--headergap) * 4);
-            margin-left: auto;
             margin-right: calc(var(--gallerygap) / 1.5);
-            margin-top: 0;
         }
     }
 </style>
