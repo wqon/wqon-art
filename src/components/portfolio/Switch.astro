@@ -53,7 +53,7 @@ const { categoryid, color } = Astro.props;
             <div class="icon" />
         </a>
 
-        <input id={`InfoON-${categoryid}`} name="info" type="radio" checked />
+        <input id={`InfoON-${categoryid}`} name="info" type="radio" />
         <label
             for={`InfoON-${categoryid}`}
             class="infoOn"
@@ -62,7 +62,7 @@ const { categoryid, color } = Astro.props;
         >
             <div class="icon" />
         </label>
-        <input id={`InfoOFF-${categoryid}`} name="info" type="radio" />
+        <input id={`InfoOFF-${categoryid}`} name="info" type="radio" checked />
         <label
             for={`InfoOFF-${categoryid}`}
             class="infoOff"
