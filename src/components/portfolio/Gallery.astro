@@ -262,7 +262,9 @@ import Explorer from "./Explorer.astro";
     }
     section:target {
         outline: var(--4) solid var(--borderColor);
-        scroll-margin-top: calc(var(--headergap) + var(--16));
+        scroll-margin-top: calc(
+            var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) * 2
+        );
     }
     section:last-of-type {
         margin-bottom: 0;
