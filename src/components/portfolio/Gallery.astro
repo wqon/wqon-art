@@ -1,6 +1,7 @@
 ---
 import portfolio from "../../data/portfolio.json";
 import Category from "./Category.astro";
+import Navigator from "./Navigator.astro";
 import Options from "./Options.astro";
 import Explorer from "./Explorer.astro";
 ---
@@ -8,68 +9,79 @@ import Explorer from "./Explorer.astro";
 <article id="Gallery">
     <div class="wrapper">
         <Category />
-        {portfolio.map(
-            (category) =>
-                category.on && (
-                    <section
-                        id={category.id}
-                        style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --borderColor: ${category.borderColor}`}
-                        data-category={category.title}
-                    >
-                        <header>
-                            <a
-                                class="categoryCopy"
-                                href={`#${category.id}`}
-                                title="copy link"
-                                aria-label={`Copy link to ${category.title}.`}
-                                data-clipboard={`https://wqon.art/#${category.id}`}
-                                data-cursor="pointer"
-                            ></a>
-                            <h2>{category.title}</h2>
-                            <p>{category.description}</p>
-                        </header>
-                        <main
-                            class="content mouseFinger"
-                            data-cursor="grab"
-                            tabindex="-1"
+        <div class="wrap">
+            {portfolio.map(
+                (category) =>
+                    category.on && (
+                        <section
+                            id={category.id}
+                            style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --borderColor: ${category.borderColor}`}
+                            data-category={category.title}
                         >
-                            {category.items.map((item) => {
-                                const isImage =
-                                    /\.(png|jpe?g|gif|webp|avif)$/i.test(
+                            <header>
+                                <a
+                                    class="categoryCopy"
+                                    href={`#${category.id}`}
+                                    title="copy link"
+                                    aria-label={`Copy link to ${category.title}.`}
+                                    data-clipboard={`https://wqon.art/#${category.id}`}
+                                    data-cursor="pointer"
+                                ></a>
+                                <h2>{category.title}</h2>
+                                <p>{category.description}</p>
+                            </header>
+                            <Navigator
+                                category={category}
+                                categoryid={category.id}
+                                color={category.color}
+                            />
+                            <main
+                                class="mouseFinger"
+                                data-cursor="grab"
+                                tabindex="-1"
+                            >
+                                {category.items.map((item) => {
+                                    const isImage =
+                                        /\.(png|jpe?g|gif|webp|avif)$/i.test(
+                                            item.src,
+                                        );
+                                    const isVideo = /\.(mp4|webm|mov)$/i.test(
                                         item.src,
                                     );
-                                const isVideo = /\.(mp4|webm|mov)$/i.test(
-                                    item.src,
-                                );
-                                const cta = item.cta;
-                                const href = item.href;
+                                    const cta = item.cta;
+                                    const href = item.href;
 
-                                return (
-                                    <>
-                                        {item.on && isImage ? (
-                                            <>
-                                                <figure id={item.id}>
-                                                    <a
-                                                        class="id"
-                                                        href={`#${item.id}`}
-                                                    >
+                                    return (
+                                        <>
+                                            {item.on && isImage ? (
+                                                <>
+                                                    <figure id={item.id}>
                                                         <div class="fullitem">
-                                                            <img
-                                                                class={
-                                                                    item.pixelated
-                                                                        ? "item"
-                                                                        : "hd item"
-                                                                }
-                                                                style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                                src={item.src}
-                                                                alt={item.alt}
-                                                                width={
-                                                                    item.width
-                                                                }
-                                                                height={
-                                                                    item.height
-                                                                }
-                                                            />
+                                                            <a
+                                                                class="id"
+                                                                href={`#${item.id}`}
+                                                            >
+                                                                <img
+                                                                    class={
+                                                                        item.pixelated
+                                                                            ? "item"
+                                                                            : "hd item"
+                                                                    }
+                                                                    style={`border: ${category.border ? "var(--border)" : "none"};`}
+                                                                    src={
+                                                                        item.src
+                                                                    }
+                                                                    alt={
+                                                                        item.alt
+                                                                    }
+                                                                    width={
+                                                                        item.width
+                                                                    }
+                                                                    height={
+                                                                        item.height
+                                                                    }
+                                                                />
+                                                            </a>
                                                             <Options
                                                                 itemid={item.id}
                                                                 background={
@@ -89,57 +101,76 @@ import Explorer from "./Explorer.astro";
                                                                 }
                                                             />
                                                         </div>
-                                                        <figcaption>
-                                                            <h3>
-                                                                {item.title}
-                                                            </h3>
-                                                            <p>
-                                                                {item.caption}
-                                                            </p>
-                                                        </figcaption>
-                                                    </a>
-                                                </figure>
-                                            </>
-                                        ) : isVideo ? (
-                                            <figure id={item.id}>
-                                                <a
-                                                    class="id"
-                                                    href={`#${item.id}`}
-                                                >
-                                                    <div class="fullitem videoWrap">
-                                                        <video
-                                                            class="item video"
-                                                            style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                            width={item.width}
-                                                            height={item.height}
-                                                            poster={item.alt}
-                                                            muted
-                                                            loop
-                                                            playsinline
-                                                            preload="none"
+                                                        <a
+                                                            class="id"
+                                                            href={`#${item.id}`}
                                                             tabindex="-1"
                                                         >
-                                                            <source
-                                                                src={item.src}
-                                                                type="video/mp4"
-                                                            />
-                                                            <img
-                                                                class={
-                                                                    item.pixelated
-                                                                        ? "item"
-                                                                        : "hd item"
-                                                                }
+                                                            <figcaption>
+                                                                <h3>
+                                                                    {item.title}
+                                                                </h3>
+                                                                <p>
+                                                                    {
+                                                                        item.caption
+                                                                    }
+                                                                </p>
+                                                            </figcaption>
+                                                        </a>
+                                                    </figure>
+                                                </>
+                                            ) : isVideo ? (
+                                                <figure id={item.id}>
+                                                    <div class="fullitem videoWrap">
+                                                        <a
+                                                            class="id"
+                                                            href={`#${item.id}`}
+                                                        >
+                                                            <video
+                                                                class="item video"
                                                                 style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                                src={item.src}
                                                                 width={
                                                                     item.width
                                                                 }
                                                                 height={
                                                                     item.height
                                                                 }
-                                                                loading="lazy"
-                                                            />
-                                                        </video>
+                                                                poster={
+                                                                    item.alt
+                                                                }
+                                                                muted
+                                                                loop
+                                                                controls
+                                                                playsinline
+                                                                preload="none"
+                                                                tabindex="-1"
+                                                            >
+                                                                <source
+                                                                    src={
+                                                                        item.src
+                                                                    }
+                                                                    type="video/mp4"
+                                                                />
+                                                                <img
+                                                                    class={
+                                                                        item.pixelated
+                                                                            ? "item"
+                                                                            : "hd item"
+                                                                    }
+                                                                    style={`border: ${category.border ? "var(--border)" : "none"};`}
+                                                                    src={
+                                                                        item.src
+                                                                    }
+                                                                    width={
+                                                                        item.width
+                                                                    }
+                                                                    height={
+                                                                        item.height
+                                                                    }
+                                                                    loading="lazy"
+                                                                />
+                                                            </video>
+                                                        </a>
                                                         <Options
                                                             itemid={item.id}
                                                             background={
@@ -156,20 +187,30 @@ import Explorer from "./Explorer.astro";
                                                             video
                                                         />
                                                     </div>
-                                                    <figcaption>
-                                                        <h3>{item.title}</h3>
-                                                        <p>{item.caption}</p>
-                                                    </figcaption>
-                                                </a>
-                                            </figure>
-                                        ) : null}
-                                    </>
-                                );
-                            })}
-                        </main>
-                    </section>
-                ),
-        )}
+                                                    <a
+                                                        class="id"
+                                                        href={`#${item.id}`}
+                                                        tabindex="-1"
+                                                    >
+                                                        <figcaption>
+                                                            <h3>
+                                                                {item.title}
+                                                            </h3>
+                                                            <p>
+                                                                {item.caption}
+                                                            </p>
+                                                        </figcaption>
+                                                    </a>
+                                                </figure>
+                                            ) : null}
+                                        </>
+                                    );
+                                })}
+                            </main>
+                        </section>
+                    ),
+            )}
+        </div>
     </div>
     <Explorer />
 </article>
@@ -184,6 +225,28 @@ import Explorer from "./Explorer.astro";
     .wrapper {
         max-width: 1728px;
         margin: 0 auto;
+        display: grid;
+        grid-template-areas:
+            "Total"
+            "Category"
+            "Wrap";
+    }
+    :global(.total) {
+        grid-area: Total;
+        justify-self: center;
+    }
+    :global(#Category) {
+        grid-area: Category;
+        justify-self: center;
+    }
+    .wrap {
+        min-width: 0;
+        max-width: 100%;
+        grid-area: Wrap;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gallerygap);
+        margin-top: calc(var(--gallerygap) * 1.5);
     }
     section {
         display: flex;
@@ -193,11 +256,13 @@ import Explorer from "./Explorer.astro";
         border: var(--border);
         border-color: var(--borderColor);
         border-radius: var(--rad);
-        margin-top: var(--gallerygap);
+        scroll-margin-top: calc(
+            var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) * 2
+        );
     }
     section:target {
-        scroll-margin-top: var(--144);
         outline: var(--4) solid var(--borderColor);
+        scroll-margin-top: calc(var(--headergap) + var(--16));
     }
     section:last-of-type {
         margin-bottom: 0;
@@ -208,7 +273,6 @@ import Explorer from "./Explorer.astro";
     }
     header {
         padding: var(--gallerygap);
-        padding-bottom: 0;
     }
     header h2 {
         display: inline;
@@ -232,14 +296,19 @@ import Explorer from "./Explorer.astro";
     .categoryCopy.copied {
         opacity: 1;
     }
-    .content {
+    main {
         display: inline-flex;
         align-items: start;
         gap: calc(var(--gallerygap) / 2);
         scrollbar-color: var(--borderColor) var(--void);
-        padding: calc(var(--gallerygap) * 1.5) var(--gallerygap);
+        padding: var(--gallerygap);
         overflow-x: auto;
-        scroll-snap-type: both mandatory;
+        scroll-snap-type: x mandatory;
+    }
+    :is(figure, .fullitem, .item) {
+        width: calc(100vw - var(--gallerygap) * 5.25);
+        max-width: unset;
+        height: auto;
     }
     figure {
         font-size: var(--s);
@@ -251,8 +320,7 @@ import Explorer from "./Explorer.astro";
         background: var(--white);
         color: var(--dark);
         outline: var(--6) solid var(--white);
-        scroll-margin-top: 25vh;
-        scroll-snap-align: center;
+        scroll-margin-top: clamp(0px, 30vh, 300px);
     }
     figure:hover {
         translate: 0 -1px;
@@ -271,14 +339,9 @@ import Explorer from "./Explorer.astro";
         color: var(--dark);
     }
     .fullitem {
-        width: max-content;
-        height: max-content;
         position: relative;
     }
     .item {
-        width: calc(100vw - var(--gallerygap) * 5.25);
-        max-width: unset;
-        height: auto;
         display: block;
         border-color: var(--categoryColor) !important;
         border-radius: var(--r);
@@ -290,11 +353,10 @@ import Explorer from "./Explorer.astro";
         outline: var(--6) solid var(--white);
     }
     figcaption {
-        max-width: 100%;
         display: block;
         margin-top: var(--6);
         margin-bottom: var(--2);
-        user-select: none;
+        overflow-wrap: anywhere;
     }
     figcaption h3 {
         font-size: var(--m);
@@ -309,20 +371,115 @@ import Explorer from "./Explorer.astro";
         opacity: 1;
     }
 
+    /* <-------- GRID --------> */
+    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+        :global(#Navigator) {
+        position: sticky;
+        top: var(--headergap);
+        background: rgb(from var(--categoryBackground) r g b / 80%);
+        backdrop-filter: blur(var(--6));
+        border-bottom: var(--border);
+        border-color: var(--borderColor);
+        border-radius: 0 0 var(--rad) var(--rad);
+        padding-top: calc(var(--headergap) - var(--2));
+        padding-bottom: calc(var(--gallerygap) / 2);
+        margin-top: calc(0px - var(--headergap) - var(--2));
+        margin-bottom: -1px;
+    }
+    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+        grid-auto-rows: max-content;
+        overflow-x: hidden;
+        scroll-snap-type: y proximity;
+    }
+    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figure {
+        scroll-snap-align: none;
+    }
+    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+        :is(figure, .fullitem, .item) {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figcaption {
+        text-align: center;
+        zoom: 0.5;
+    }
+    #Gallery:has(:global(#Switch input[id^="InfoON-"]:checked)) figcaption {
+        display: none;
+    }
+
     @media /* tablet */ (width > 768px) {
-        section {
-            margin-top: calc(var(--gallerygap) / 1.5);
+        .wrapper {
+            grid-template-areas:
+                "Total Category"
+                "Wrap Wrap";
         }
-        .item {
+        :global(.total) {
+            justify-self: start;
+        }
+        :global(#Category) {
+            justify-self: end;
+        }
+        .wrap {
+            margin-top: var(--gallerygap);
+        }
+        section {
+            scroll-margin-top: calc(
+                var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) *
+                    1.25
+            );
+        }
+        :is(figure, .fullitem, .item) {
             width: calc(
                 100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3
             );
         }
+
+        /* <-------- GRID --------> */
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+            :global(#Navigator) {
+            padding-top: calc(var(--headergap) + var(--8));
+            margin-top: calc(0px - var(--headergap) + var(--8));
+        }
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+            :is(figure, .fullitem, .item) {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figcaption {
+            zoom: 0.75;
+        }
     }
 
     @media /* desktop */ (width > 1024px) {
-        .item {
+        :is(figure, .fullitem, .item) {
             width: calc(100vh - var(--headergap) * 2 - var(--gallerygap) * 10);
+        }
+
+        /* <-------- GRID --------> */
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+            :global(#Navigator) {
+            padding-top: calc(var(--gallerygap) * 1.75);
+            margin-top: calc(0px - var(--gallerygap) * 1.75);
+        }
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
+            :is(figure, .fullitem, .item) {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figcaption {
+            zoom: 1;
         }
     }
 
@@ -330,14 +487,47 @@ import Explorer from "./Explorer.astro";
         #Gallery {
             padding: var(--gallerygap) calc(var(--gallerygap) * 2);
         }
-        section + section {
-            margin-top: calc(var(--gallerygap) * 1.5);
+
+        /* <-------- GRID --------> */
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @media /* tv, big screen */ (width > 1920px) {
+        /* <-------- GRID --------> */
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
         }
     }
 </style>
 
 <script is:inline>
     document.addEventListener("astro:page-load", () => {
+        // #Position
+        function updatePosition() {
+            const target = document.querySelector(":target");
+
+            document
+                .querySelectorAll("#Gallery section")
+                .forEach((category) => {
+                    const items = [...category.querySelectorAll("figure[id]")];
+                    const position = category.querySelector("#Position");
+
+                    const index = items.indexOf(target);
+
+                    position.textContent = index >= 0 ? index + 1 : 0;
+                });
+        }
+
+        document.querySelector("#Gallery").addEventListener("click", (e) => {
+            if (!e.target.closest("a[href^='#']")) return;
+
+            requestAnimationFrame(updatePosition);
+        });
+
+        updatePosition();
+
         // #Options :hover
         document.querySelectorAll("#Options").forEach((options) => {
             const dots = options.querySelector(".dots");
@@ -351,6 +541,11 @@ import Explorer from "./Explorer.astro";
                     toggle.checked = false;
                 });
             });
+        });
+
+        // Video: kill controls if jsReady
+        document.querySelectorAll("video").forEach((video) => {
+            video.removeAttribute("controls");
         });
     });
 </script>

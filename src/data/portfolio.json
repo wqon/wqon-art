@@ -9,7 +9,6 @@
     "color": "var(--dark)",
     "border": true,
     "borderColor": "var(--light)",
-    "columns": 3,
     "items": [
       {
         "on": true,
@@ -65,7 +64,6 @@
     "color": "var(--white)",
     "border": true,
     "borderColor": "var(--white)",
-    "columns": 2,
     "items": [
       {
         "on": true,
@@ -135,7 +133,7 @@
         "pixelated": false,
         "year": 2026,
         "cta": "explore",
-        "href": "/shop/mellowe/"
+        "href": "/shop/mellow/"
       },
       {
         "on": true,
@@ -149,7 +147,7 @@
         "pixelated": false,
         "year": 2026,
         "cta": "explore",
-        "href": "/shop/mellowe/"
+        "href": "/shop/mellow/"
       },
       {
         "on": true,
@@ -191,7 +189,6 @@
     "color": "#ffba63",
     "border": false,
     "borderColor": "#ffba63",
-    "columns": 2,
     "items": [
       {
         "on": true,
@@ -289,7 +286,6 @@
     "color": "#D34F0D",
     "border": false,
     "borderColor": "#D34F0D",
-    "columns": 6,
     "items": [
       {
         "on": true,
@@ -723,7 +719,6 @@
     "color": "var(--dark)",
     "border": true,
     "borderColor": "var(--light)",
-    "columns": 3,
     "items": [
       {
         "on": true,
