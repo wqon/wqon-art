@@ -123,7 +123,7 @@ import Button from "../Button.astro";
 </style>
 
 <script is:inline>
-    function newsletterSubmit() {
+    document.addEventListener("astro:page-load", () => {
         const form = document.querySelector("#formSubscribe");
 
         if (!form || form.dataset.initialized) return;
@@ -161,11 +161,5 @@ import Button from "../Button.astro";
                 if (submit) submit.disabled = false;
             }
         });
-    }
-
-    // INIT -------->
-    document.addEventListener("astro:page-load", () => {
-        newsletterSubmit();
-        console.log("newsletterSubmit() is initialized!");
     });
 </script>

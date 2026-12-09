@@ -1,5 +1,5 @@
 function jsReady() {
-  document.querySelector("html").classList.add("js-ready");
+  document.querySelector("html").classList.add("jsReady");
 }
 
 // INIT -------->
