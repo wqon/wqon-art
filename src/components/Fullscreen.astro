@@ -1,0 +1,110 @@
+---
+const { color, zoom, checked } = Astro.props;
+const randomid = Math.random().toString(36).substring(2, 10);
+---
+
+<input
+    id={`FullscreenON-${randomid}`}
+    name="fullscreen"
+    type="radio"
+    checked={!checked}
+/>
+<label
+    for={`FullscreenON-${randomid}`}
+    style={`--color: ${color}; --zoom: ${zoom};`}
+    class="fullscreenOn"
+    title="Show Menu UI"
+    data-cursor="pointer"
+>
+    <div class="icon" />
+</label>
+
+<input
+    id={`FullscreenOFF-${randomid}`}
+    name="fullscreen"
+    type="radio"
+    checked={checked}
+/>
+<label
+    for={`FullscreenOFF-${randomid}`}
+    style={`--color: ${color}; --zoom: ${zoom};`}
+    class="fullscreenOff"
+    title="Hide Menu UI"
+    data-cursor="pointer"
+>
+    <div class="icon" />
+</label>
+
+<style>
+    input {
+        display: none;
+    }
+    :is(.fullscreenOn, .fullscreenOff) {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    :is(.fullscreenOn, .fullscreenOff) .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/fullscreen.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--color);
+        zoom: var(--zoom);
+    }
+    .fullscreenOn .icon {
+        mask-position: 0px -7px;
+    }
+    :global(#WQON-ART:has(input[id^="FullscreenON-"]:checked)) .fullscreenOn {
+        display: none;
+    }
+    :global(#WQON-ART:has(#Switch input[id^="FullscreenON-"]:checked))
+        .fullscreenOff {
+        opacity: 0.5;
+    }
+    :global(#WQON-ART:has(#Switch input[id^="FullscreenOFF-"]:checked))
+        .fullscreenOff {
+        display: none;
+    }
+    :global(#WQON-ART:has(#Switch input[id^="FullscreenOFF-"]:checked))
+        .fullscreenOn {
+        display: block;
+        opacity: 1;
+    }
+    :is(.fullscreenOn, .fullscreenOff):active {
+        translate: 0 1px;
+    }
+
+    /* <-------- KILL UI --------> */
+    :global(
+        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked) > .wrapper > header,
+        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked)
+            > .wrapper
+            > main
+            > #Bar
+    ) {
+        display: none;
+    }
+    :global(
+        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked) > .wrapper > main
+    ) {
+        min-height: 100dvh;
+    }
+    :global(
+        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked)
+            > .wrapper
+            > :is(main, main *)
+    ) {
+        width: 100%;
+    }
+    :global(#WQON-ART:has(input[id^="FullscreenOFF-"]:checked) #Category) {
+        top: calc(var(--spacer) / 2);
+    }
+    :global(#WQON-ART:has(input[id^="FullscreenOFF-"]:checked) #Navigator) {
+        top: 0 !important;
+    }
+</style>
