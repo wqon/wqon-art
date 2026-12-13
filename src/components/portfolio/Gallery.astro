@@ -15,15 +15,15 @@ import Explorer from "./Explorer.astro";
                     category.on && (
                         <section
                             id={category.id}
-                            style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --borderColor: ${category.borderColor}`}
+                            style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --categoryBorderColor: ${category.borderColor}`}
                             data-category={category.title}
                         >
                             <header>
                                 <a
                                     class="categoryCopy"
                                     href={`#${category.id}`}
-                                    title="copy link"
                                     aria-label={`Copy link to ${category.title}.`}
+                                    title="Copy Link"
                                     data-clipboard={`https://wqon.art/#${category.id}`}
                                     data-cursor="pointer"
                                 ></a>
@@ -33,13 +33,8 @@ import Explorer from "./Explorer.astro";
                             <Navigator
                                 category={category}
                                 categoryid={category.id}
-                                color={category.color}
                             />
-                            <main
-                                class="mouseFinger"
-                                data-cursor="grab"
-                                tabindex="-1"
-                            >
+                            <main data-cursor="grab" tabindex="-1">
                                 {category.items.map((item) => {
                                     const isImage =
                                         /\.(png|jpe?g|gif|webp|avif)$/i.test(
@@ -84,15 +79,6 @@ import Explorer from "./Explorer.astro";
                                                             </a>
                                                             <Options
                                                                 itemid={item.id}
-                                                                background={
-                                                                    category.background
-                                                                }
-                                                                color={
-                                                                    category.color
-                                                                }
-                                                                borderColor={
-                                                                    category.borderColor
-                                                                }
                                                                 cta={
                                                                     cta || null
                                                                 }
@@ -212,14 +198,16 @@ import Explorer from "./Explorer.astro";
             )}
         </div>
     </div>
+    <p class="archive" data-cursor="pointer">
+        <a href="/archive">See archived items... →</a>
+    </p>
     <Explorer />
 </article>
 
 <style>
     #Gallery {
-        --gallerygap: calc(var(--gap) * 3);
         background: var(--black);
-        padding: var(--gallerygap);
+        padding: var(--spacer);
         overflow: clip;
     }
     .wrapper {
@@ -231,6 +219,7 @@ import Explorer from "./Explorer.astro";
             "Category"
             "Wrap";
     }
+
     :global(.total) {
         grid-area: Total;
         justify-self: center;
@@ -239,14 +228,15 @@ import Explorer from "./Explorer.astro";
         grid-area: Category;
         justify-self: center;
     }
+
     .wrap {
         min-width: 0;
         max-width: 100%;
         grid-area: Wrap;
         display: flex;
         flex-direction: column;
-        gap: var(--gallerygap);
-        margin-top: calc(var(--gallerygap) * 1.5);
+        gap: var(--spacer);
+        margin-top: calc(var(--spacer) * 1.5);
     }
     section {
         display: flex;
@@ -254,16 +244,16 @@ import Explorer from "./Explorer.astro";
         background: var(--categoryBackground);
         color: var(--categoryColor);
         border: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
         scroll-margin-top: calc(
-            var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) * 2
+            var(--headergap) + var(--spacer) / 2 + var(--spacer) * 2
         );
     }
     section:target {
-        outline: var(--4) solid var(--borderColor);
+        outline: var(--4) solid var(--categoryBorderColor);
         scroll-margin-top: calc(
-            var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) * 2
+            var(--headergap) + var(--spacer) / 2 + var(--spacer) * 2
         );
     }
     section:last-of-type {
@@ -274,7 +264,7 @@ import Explorer from "./Explorer.astro";
         color: var(--selectionColor);
     }
     header {
-        padding: var(--gallerygap);
+        padding: var(--spacer);
     }
     header h2 {
         display: inline;
@@ -298,17 +288,18 @@ import Explorer from "./Explorer.astro";
     .categoryCopy.copied {
         opacity: 1;
     }
+
     main {
         display: inline-flex;
         align-items: start;
-        gap: calc(var(--gallerygap) / 2);
-        scrollbar-color: var(--borderColor) var(--void);
-        padding: var(--gallerygap);
+        gap: calc(var(--spacer) / 2);
+        scrollbar-color: var(--categoryBorderColor) var(--void);
+        padding: var(--spacer);
         overflow-x: auto;
         scroll-snap-type: x mandatory;
     }
     :is(figure, .fullitem, .item) {
-        width: calc(100vw - var(--gallerygap) * 5.25);
+        width: calc(100vw - var(--spacer) * 5.25);
         max-width: unset;
         height: auto;
     }
@@ -359,6 +350,7 @@ import Explorer from "./Explorer.astro";
         margin-top: var(--6);
         margin-bottom: var(--2);
         overflow-wrap: anywhere;
+        user-select: none;
     }
     figcaption h3 {
         font-size: var(--m);
@@ -373,21 +365,22 @@ import Explorer from "./Explorer.astro";
         opacity: 1;
     }
 
-    /* <-------- GRID --------> */
-    #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
-        :global(#Navigator) {
-        position: sticky;
-        top: var(--headergap);
-        background: rgb(from var(--categoryBackground) r g b / 80%);
-        backdrop-filter: blur(var(--6));
-        border-bottom: var(--border);
-        border-color: var(--borderColor);
-        border-radius: 0 0 var(--rad) var(--rad);
-        padding-top: calc(var(--headergap) - var(--2));
-        padding-bottom: calc(var(--gallerygap) / 2);
-        margin-top: calc(0px - var(--headergap) - var(--2));
-        margin-bottom: -1px;
+    .archive {
+        display: block;
+        font-family: "hawthorn Serif", serif;
+        text-align: right;
+        margin-top: calc(var(--spacer) - var(--4));
+        margin-right: var(--spacer);
     }
+    .archive a {
+        color: var(--light);
+        opacity: 0.5;
+    }
+    .archive:is(:hover, :active) a {
+        opacity: 1;
+    }
+
+    /* <-------- GRID --------> */
     #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -408,7 +401,7 @@ import Explorer from "./Explorer.astro";
     }
     #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figcaption {
         text-align: center;
-        zoom: 0.5;
+        zoom: 0.625;
     }
     #Gallery:has(:global(#Switch input[id^="InfoON-"]:checked)) figcaption {
         display: none;
@@ -427,26 +420,18 @@ import Explorer from "./Explorer.astro";
             justify-self: end;
         }
         .wrap {
-            margin-top: var(--gallerygap);
+            margin-top: var(--spacer);
         }
         section {
             scroll-margin-top: calc(
-                var(--headergap) + var(--gallerygap) / 2 + var(--gallerygap) *
-                    1.25
+                var(--headergap) + var(--spacer) / 2 + var(--spacer) * 1.25
             );
         }
         :is(figure, .fullitem, .item) {
-            width: calc(
-                100vw - var(--gallerygap) * 5.25 - var(--headergap) * 3
-            );
+            width: calc(100vw - var(--spacer) * 5.25 - var(--headergap) * 3);
         }
 
         /* <-------- GRID --------> */
-        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
-            :global(#Navigator) {
-            padding-top: calc(var(--headergap) + var(--8));
-            margin-top: calc(0px - var(--headergap) + var(--8));
-        }
         #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
@@ -464,15 +449,10 @@ import Explorer from "./Explorer.astro";
 
     @media /* desktop */ (width > 1024px) {
         :is(figure, .fullitem, .item) {
-            width: calc(100vh - var(--headergap) * 2 - var(--gallerygap) * 10);
+            width: calc(100vh - var(--headergap) * 2 - var(--spacer) * 10);
         }
 
         /* <-------- GRID --------> */
-        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
-            :global(#Navigator) {
-            padding-top: calc(var(--gallerygap) * 1.75);
-            margin-top: calc(0px - var(--gallerygap) * 1.75);
-        }
         #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
             :is(figure, .fullitem, .item) {
             min-width: 0;
@@ -487,7 +467,7 @@ import Explorer from "./Explorer.astro";
 
     @media /* notebook */ (width > 1440px) {
         #Gallery {
-            padding: var(--gallerygap) calc(var(--gallerygap) * 2);
+            padding: var(--spacer) calc(var(--spacer) * 2);
         }
 
         /* <-------- GRID --------> */
@@ -506,48 +486,98 @@ import Explorer from "./Explorer.astro";
 
 <script is:inline>
     document.addEventListener("astro:page-load", () => {
-        // #Position
-        function updatePosition() {
-            const target = document.querySelector(":target");
+        // mouse dragging
+        const sliders = document.querySelectorAll("#Gallery main");
+        if (sliders) {
+            sliders.forEach((slider) => {
+                const figure = slider.querySelector("figure");
+                if (!figure) return;
 
-            document
-                .querySelectorAll("#Gallery section")
-                .forEach((category) => {
-                    const items = [...category.querySelectorAll("figure[id]")];
-                    const position = category.querySelector("#Position");
+                let isDown = false;
+                let startX = 0;
+                let lastStep = 0;
 
-                    const index = items.indexOf(target);
+                const stepSize = 40;
+                const step = figure.offsetWidth;
 
-                    position.textContent = index >= 0 ? index + 1 : 0;
+                slider.addEventListener("mousedown", (e) => {
+                    isDown = true;
+                    startX = e.pageX;
+                    lastStep = 0;
                 });
+                slider.addEventListener("mouseup", () => {
+                    isDown = false;
+                });
+                slider.addEventListener("mouseleave", () => {
+                    isDown = false;
+                });
+                slider.addEventListener("mousemove", (e) => {
+                    if (!isDown) return;
+
+                    e.preventDefault();
+
+                    const distance = startX - e.pageX;
+                    const currentStep = Math.trunc(distance / stepSize);
+                    const difference = currentStep - lastStep;
+
+                    if (difference !== 0) {
+                        slider.scrollBy({
+                            left: difference * step,
+                            behavior: "instant",
+                        });
+
+                        lastStep = currentStep;
+                    }
+                });
+            });
         }
 
-        document.querySelector("#Gallery").addEventListener("click", (e) => {
-            if (!e.target.closest("a[href^='#']")) return;
+        // #Position
+        function updatePosition() {
+            const categories = document.querySelectorAll("#Gallery section");
+            const target = document.querySelector(":target");
+            if (!categories) return;
+            if (!target) return;
 
-            requestAnimationFrame(updatePosition);
-        });
+            categories.forEach((category) => {
+                const items = [...category.querySelectorAll("figure[id]")];
+                const position = category.querySelector("#Position");
+                const index = items.indexOf(target);
+                if (!items) return;
+                if (!position) return;
+                if (!index) return;
+
+                position.textContent = index >= 0 ? index + 1 : 0;
+            });
+        }
+        
+        const gallery = document.querySelector("#Gallery");
+        if (gallery) {
+            gallery.addEventListener("click", (e) => {
+                if (!e.target.closest("a[href^='#']")) return;
+                requestAnimationFrame(updatePosition);
+            });
+        }
 
         updatePosition();
 
         // #Options :hover
-        document.querySelectorAll("#Options").forEach((options) => {
-            const dots = options.querySelector(".dots");
-            dots.addEventListener("mouseenter", () => {
-                const toggle = dots.querySelector(".toggle");
+        const options = document.querySelectorAll("#Options");
+        if (options) {
+            options.forEach((option) => {
+                const dots = option.querySelector(".dots");
+                if (!dots) return;
 
-                if (!dots || !toggle) return;
+                dots.addEventListener("mouseenter", () => {
+                    const toggle = dots.querySelector(".toggle");
+                    if (!toggle) return;
 
-                toggle.checked = true;
-                options.addEventListener("mouseleave", () => {
-                    toggle.checked = false;
+                    toggle.checked = true;
+                    option.addEventListener("mouseleave", () => {
+                        toggle.checked = false;
+                    });
                 });
             });
-        });
-
-        // Video: kill controls if jsReady
-        document.querySelectorAll("video").forEach((video) => {
-            video.removeAttribute("controls");
-        });
+        }
     });
 </script>

@@ -6,20 +6,20 @@ const { category, categoryid, color } = Astro.props;
 const items = category.items.filter((item: any) => item.on).length;
 ---
 
-<aside id="Navigator" style={`--color: ${color}`}>
+<aside id="Navigator">
     <div class="wrapper">
         <nav>
-            <button class="left" data-cursor="pointer">
+            <button class="left" title="Previous" data-cursor="pointer">
                 <div class="icon" />
             </button>
             <p class="position">
                 ( <span id="Position">0</span>/{items} )
             </p>
-            <button class="right" data-cursor="pointer">
+            <button class="right" title="Next" data-cursor="pointer">
                 <div class="icon" />
             </button>
         </nav>
-        <Switch categoryid={categoryid} color={color} />
+        <Switch categoryid={categoryid} />
     </div>
 </aside>
 
@@ -28,7 +28,7 @@ const items = category.items.filter((item: any) => item.on).length;
         --navigatorzoom: 3;
         --navigatorpixel: calc(var(--navigatorzoom) * 1px);
         --navigatorgap: calc(var(--navigatorzoom) * 7px);
-        padding: 0 var(--gallerygap);
+        padding: 0 var(--spacer);
         user-select: none;
     }
     .wrapper {
@@ -55,12 +55,12 @@ const items = category.items.filter((item: any) => item.on).length;
     .left .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-image: url("/assets/arrows.png");
         mask-size: 7px 28px;
         mask-position: 0px 0px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--navigatorzoom);
     }
     .position {
@@ -78,12 +78,39 @@ const items = category.items.filter((item: any) => item.on).length;
     .right .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-image: url("/assets/arrows.png");
         mask-size: 7px 28px;
         mask-position: 0px -7px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--navigatorzoom);
+    }
+
+    /* <-------- GRID --------> */
+    :global(#Gallery:has(#Switch input[id^="Grid-"]:checked)) #Navigator {
+        position: sticky;
+        top: var(--headergap);
+        background: rgb(from var(--categoryBackground) r g b / 80%);
+        backdrop-filter: blur(var(--6));
+        border-bottom: var(--border);
+        border-color: var(--borderColor);
+        border-radius: 0 0 var(--rad) var(--rad);
+        padding-top: calc(var(--headergap) - var(--2));
+        padding-bottom: calc(var(--spacer) / 2);
+        margin-top: calc(0px - var(--headergap) - var(--2));
+        margin-bottom: -1px;
+    }
+    @media /* tablet */ (width > 768px) {
+        :global(#Gallery:has(#Switch input[id^="Grid-"]:checked)) #Navigator {
+            padding-top: calc(var(--headergap) + var(--8));
+            margin-top: calc(0px - var(--headergap) + var(--8));
+        }
+    }
+    @media /* desktop */ (width > 1024px) {
+        :global(#Gallery:has(#Switch input[id^="Grid-"]:checked)) #Navigator {
+            padding-top: calc(var(--spacer) * 1.75);
+            margin-top: calc(0px - var(--spacer) * 1.75);
+        }
     }
 </style>

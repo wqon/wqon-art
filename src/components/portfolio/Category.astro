@@ -14,7 +14,7 @@ const total = portfolio.reduce(
     <label class="dropdown">
         <input class="toggle" type="checkbox" />
         <span id="Selector">Categories</span>
-        <div class="drop" data-cursor="pointer">
+        <div class="drop" title="Select Category" data-cursor="pointer">
             <div class="icon" />
         </div>
     </label>
@@ -47,7 +47,7 @@ const total = portfolio.reduce(
         --dropgap: calc(var(--dropzoom) * 7px + var(--droppad) * 2 + 2px);
         width: calc(var(--headergap) * 4);
         position: sticky;
-        top: calc(var(--headergap) + var(--gallerygap) / 2);
+        top: calc(var(--headergap) + var(--spacer) / 2);
         display: flex;
         flex-direction: column;
         border: var(--border);
@@ -65,7 +65,7 @@ const total = portfolio.reduce(
         justify-content: space-between;
         align-items: center;
         background: rgb(from var(--subaccent) r g b / 50%);
-        backdrop-filter: blur(var(--6)) invert(1);
+        backdrop-filter: var(--blur) invert(1);
     }
     #Selector {
         display: block;
@@ -87,7 +87,7 @@ const total = portfolio.reduce(
     .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/arrows.png");
+        mask-image: url("/assets/arrows.png");
         mask-size: 7px 28px;
         mask-position: 0px -14px;
         mask-repeat: no-repeat;
@@ -144,11 +144,11 @@ const total = portfolio.reduce(
     @media /* desktop */ (width > 768px) {
         .total {
             translate: 0 calc(var(--16) + var(--2));
-            margin-left: calc(var(--gallerygap) / 1.5);
+            margin-left: calc(var(--spacer) / 1.5);
             margin-bottom: 0;
         }
         #Category {
-            margin-right: calc(var(--gallerygap) / 1.5);
+            margin-right: calc(var(--spacer) / 1.5);
         }
     }
 </style>
@@ -170,6 +170,9 @@ const total = portfolio.reduce(
             },
         );
 
+        if (!selector) return;
+        if (!observer) return;
+
         document.querySelectorAll("#Gallery section").forEach((section) => {
             observer.observe(section);
         });
@@ -177,6 +180,9 @@ const total = portfolio.reduce(
         // kill :checked if missclick
         const toggle = document.querySelector("#Category .dropdown .toggle");
         const dropdown = document.querySelector(".dropdown");
+
+        if (!toggle) return;
+        if (!dropdown) return;
 
         document.addEventListener("click", (event) => {
             if (toggle.checked && !dropdown.contains(event.target)) {

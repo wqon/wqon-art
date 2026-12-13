@@ -1,25 +1,21 @@
 ---
 import Button from "../Button.astro";
-const { itemid, background, color, borderColor, cta, href, video } =
-    Astro.props;
+const { itemid, cta, href, video } = Astro.props;
 ---
 
-<div
-    id="Options"
-    style={`--background: ${background}; --color: ${color}; --borderColor: ${borderColor};`}
->
+<div id="Options">
     <div class="hidden">
         {cta && (
             <Button
                 id="buttonCTA"
                 primary
                 href={href}
-                background={background}
-                backgroundActive={background}
-                color={color}
-                colorActive={color}
-                borderColor={borderColor}
-                borderColorActive={borderColor}
+                background="var(--categoryBackground)"
+                backgroundActive="var(--categoryBackground)"
+                color="var(--categoryColor)"
+                colorActive="var(--categoryColor)"
+                borderColor="var(--categoryBorderColor)"
+                borderColorActive="var(--categoryBorderColor)"
             >
                 {cta}
             </Button>
@@ -28,21 +24,22 @@ const { itemid, background, color, borderColor, cta, href, video } =
             class="itemCopy"
             href={`/#${itemid}`}
             data-clipboard={`https://wqon.art/#${itemid}`}
+            title="Copy Link"
             data-cursor="pointer"
         >
             <div class="icon" />
         </a>
-        <div class="max" data-cursor="pointer">
+        <div class="max" title="Maximalize" data-cursor="pointer">
             <div class="icon" />
         </div>
     </div>
     <div class="visible">
-        <label class="dots" data-cursor="pointer">
+        <label class="dots" title="Options" data-cursor="pointer">
             <input id="setOptionsToggle" class="toggle" type="checkbox" />
             <div class="icon" />
         </label>
         {video && (
-            <label class="play" data-cursor="pointer">
+            <label class="play" title="Play/Pause Video" data-cursor="pointer">
                 <input
                     class="toggle"
                     type="checkbox"
@@ -83,9 +80,9 @@ const { itemid, background, color, borderColor, cta, href, video } =
         width: max-content;
         aspect-ratio: 1;
         display: block;
-        background: var(--background);
+        background: rgb(from var(--categoryBackground) r g b / 50%);
         border: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
         padding: var(--optpad);
     }
@@ -93,11 +90,11 @@ const { itemid, background, color, borderColor, cta, href, video } =
         width: 7px;
         aspect-ratio: 1;
         mask-image: url("/assets/_Portfolio/options.png");
-        mask-size: 7px 14px;
+        mask-size: 7px 49px;
         mask-position: 0px 0px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--optzoom);
     }
     .dots .toggle:checked ~ .icon {
@@ -110,29 +107,30 @@ const { itemid, background, color, borderColor, cta, href, video } =
         width: max-content;
         aspect-ratio: 1;
         display: block;
-        background: var(--background);
+        background: rgb(from var(--categoryBackground) r g b / 50%);
         border: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
         padding: var(--optpad);
     }
     .play .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/play.png");
-        mask-size: 7px 14px;
-        mask-position: 0px 0px;
+        mask-image: url("/assets/_Portfolio/options.png");
+        mask-size: 7px 49px;
+        mask-position: 0px -14px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--optzoom);
     }
     .play .toggle:checked ~ .icon {
-        mask-position: 0px -7px;
+        mask-position: 0px -21px;
     }
     :global(html:not(.jsReady)) .play {
         display: none;
     }
+
     .hidden {
         width: var(--optgap);
         display: none;
@@ -147,53 +145,55 @@ const { itemid, background, color, borderColor, cta, href, video } =
         width: max-content;
         aspect-ratio: 1;
         display: block;
-        background: var(--background);
+        background: rgb(from var(--categoryBackground) r g b / 50%);
         border: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
         padding: var(--optpad);
     }
     .max .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/max.png");
-        mask-size: 7px 14px;
-        mask-position: 0px 0px;
+        mask-image: url("/assets/_Portfolio/options.png");
+        mask-size: 7px 49px;
+        mask-position: 0px -28px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--optzoom);
     }
     .itemCopy {
         width: max-content;
         aspect-ratio: 1;
         display: block;
-        background: var(--background);
+        background: rgb(from var(--categoryBackground) r g b / 50%);
         border: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
         padding: var(--optpad);
     }
     .itemCopy .icon {
         width: 7px;
         aspect-ratio: 1;
-        mask-image: url("/assets/_Portfolio/copy.png");
-        mask-size: 7px 14px;
-        mask-position: 0px 0px;
+        mask-image: url("/assets/_Portfolio/options.png");
+        mask-size: 7px 49px;
+        mask-position: 0px -35px;
         mask-repeat: no-repeat;
         image-rendering: pixelated;
-        background: var(--color);
+        background: var(--categoryColor);
         zoom: var(--optzoom);
     }
     .copied .icon {
-        mask-position: 0px -7px;
+        mask-position: 0px -42px;
     }
     :global(#buttonCTA) {
         writing-mode: vertical-lr;
+        font-family: "Mellow";
         font-size: var(--s);
+        letter-spacing: 1;
         border-radius: var(--rad);
     }
-    :is(.dots, .play, .max, .itemCopy, :global(#buttonCTA)):active {
-        translate: 0 1px;
+    :is(.dots, .play, .max, .itemCopy, :global(#buttonCTA)) {
+        backdrop-filter: var(--blur);
     }
 </style>

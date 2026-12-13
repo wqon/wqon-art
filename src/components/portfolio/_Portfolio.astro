@@ -1,5 +1,6 @@
 ---
 import Hero from "./Hero.astro";
+import Keyboard from "./Keyboard.astro";
 import Gallery from "./Gallery.astro";
 import Resume from "./Resume.astro";
 import ServicesPreview from "../_widgets/ServicesPreview.astro";
@@ -9,6 +10,7 @@ import TipJar from "../_widgets/TipJar.astro";
 
 <article id="Portfolio">
     <Hero />
+    <Keyboard />
     <Gallery />
     <Resume />
     <ServicesPreview />
@@ -21,9 +23,15 @@ import TipJar from "../_widgets/TipJar.astro";
     :global(#Hero) {
         box-shadow: 0px -8px 0px 0px var(--passive);
     }
-    :global(#Gallery) {
+    :global(#Keyboard) {
         border-top: var(--border);
         border-color: var(--light);
+        border-radius: var(--rad) var(--rad) 0 0;
+    }
+    :global(#Gallery) {
+        box-shadow: 0px -8px 0px 0px var(--subpassive);
+        border-top: var(--border);
+        border-color: var(--passive);
         border-radius: var(--rad) var(--rad) 0 0;
     }
 
@@ -36,5 +44,11 @@ import TipJar from "../_widgets/TipJar.astro";
     }
     :global(#Gallery section > #Navigator) {
         z-index: 61;
+    }
+    :global(#Gallery .fullitem) {
+        z-index: 60;
+    }
+    :global(#Gallery figcaption) {
+        z-index: 59;
     }
 </style>
