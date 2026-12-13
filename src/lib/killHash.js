@@ -6,12 +6,12 @@ function killHash() {
       location.pathname + location.search,
     );
   }
-
-  window.addEventListener("hashchange", killHash);
 }
 
 // INIT -------->
+window.addEventListener("hashchange", killHash);
+
 document.addEventListener("astro:page-load", () => {
   killHash();
-  console.log("killHash() is initialized!");
+  console.log("🔪 killHash()");
 });

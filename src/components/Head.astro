@@ -44,11 +44,12 @@ const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
     <link rel="manifest" href="/site.webmanifest?v=20261120" />
 
     <script src="../lib/jsReady.js" />
+    <script src="../lib/webStorage.js" />
     <script src="../lib/killHash.js" />
     <script src="../lib/noDrag.js" />
-    <script src="../lib/clientStorage.js" />
     <script src="../lib/mouseFinger.js" />
     <script src="../lib/toClipboard.js" />
+    <script src="../lib/killControls.js" />
     <script
         data-goatcounter="https://stats.wqon.art/count"
         data-goatcounter-settings='{"no_onload": true}'
@@ -60,7 +61,7 @@ const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
                 path: location.pathname + location.search + location.hash,
             });
 
-            console.log("GoatCounter: visit counted!");
+            console.log("🐐 GoatCounter: visit counted!");
         });
     </script>
     <ClientRouter />

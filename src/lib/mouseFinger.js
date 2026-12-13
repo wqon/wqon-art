@@ -1,46 +1,57 @@
 function mouseFinger() {
-  document.querySelectorAll(".mouseFinger").forEach((slider) => {
+  const sliders = document.querySelectorAll(".mouseFinger");
+  if (!sliders) return;
+
+  sliders.forEach((slider) => {
     let isDown = false;
-    let startX = 0;
-    let lastStep = 0;
-
-    const stepSize = 40;
-
-    const step = slider.querySelector("figure").offsetWidth;
+    let isDragging = false;
+    let startX;
+    let scrollLeft;
 
     slider.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+
       isDown = true;
+      isDragging = false;
       startX = e.pageX;
-      lastStep = 0;
+      scrollLeft = slider.scrollLeft;
     });
 
-    window.addEventListener("mouseup", () => {
+    document.addEventListener("mouseup", () => {
       isDown = false;
     });
 
-    slider.addEventListener("mousemove", (e) => {
+    document.addEventListener("mousemove", (e) => {
       if (!isDown) return;
 
-      e.preventDefault();
+      const distance = e.pageX - startX;
 
-      const distance = startX - e.pageX;
-      const currentStep = Math.trunc(distance / stepSize);
-      const difference = currentStep - lastStep;
-
-      if (difference !== 0) {
-        slider.scrollBy({
-          left: difference * step,
-          behavior: "instant",
-        });
-
-        lastStep = currentStep;
+      if (Math.abs(distance) > 5) {
+        isDragging = true;
       }
+
+      if (!isDragging) return;
+
+      e.preventDefault();
+      slider.scrollLeft = scrollLeft - distance;
     });
+
+    slider.addEventListener(
+      "click",
+      (e) => {
+        if (!isDragging) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = false;
+      },
+      true,
+    );
   });
 }
 
 // INIT -------->
 document.addEventListener("astro:page-load", () => {
   mouseFinger();
-  console.log("mouseFinger() is initialized!");
+  console.log("👉 mouseFinger()");
 });

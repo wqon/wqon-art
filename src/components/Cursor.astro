@@ -76,12 +76,12 @@
         const cursor = document.querySelector("#Cursor");
         const offsetX = 6;
         const offsetY = 6;
+        if (!cursor) return;
 
         document.addEventListener("mousemove", (e) => {
             cursor.style.left = e.clientX + offsetX + "px";
             cursor.style.top = e.clientY + offsetY + "px";
         });
-
         document.querySelectorAll("[data-cursor]").forEach((el) => {
             el.addEventListener("mouseenter", () => {
                 cursor.classList.add(el.dataset.cursor);
@@ -105,6 +105,6 @@
     // INIT -------->
     document.addEventListener("astro:page-load", () => {
         Cursor();
-        console.log("Cursor() is initialized!");
+        console.log("🐁 Cursor()");
     });
 </script>
