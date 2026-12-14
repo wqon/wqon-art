@@ -6,7 +6,7 @@ import Pocket from "./Pocket.astro";
 import PocketMenu from "./PocketMenu.astro";
 ---
 
-<header>
+<header id="Header">
     <div class="content">
         <Logo />
         <Menu />
@@ -18,11 +18,11 @@ import PocketMenu from "./PocketMenu.astro";
 
 <style>
     @media /* mobile */ (width <= 768px) {
-        header :global(#Menu) {
+        #Header :global(#Menu) {
             display: none;
         }
 
-        header {
+        #Header {
             position: sticky;
             top: 0px;
         }
@@ -32,7 +32,7 @@ import PocketMenu from "./PocketMenu.astro";
         }
 
         /* <-------- BORDERS --------> */
-        header .content {
+        #Header .content {
             border: var(--border);
             border-radius: 0 0 var(--rad) var(--rad);
             overflow: clip;
@@ -50,12 +50,12 @@ import PocketMenu from "./PocketMenu.astro";
     }
 
     @media /* desktop */ (width > 768px) {
-        header :global(:is(#Promo, #Pocket)),
+        #Header :global(:is(#Promo, #Pocket)),
         :global(#PocketMenu) {
             display: none;
         }
 
-        header {
+        #Header {
             height: 100dvh;
             position: sticky;
             top: 0px;
@@ -68,7 +68,7 @@ import PocketMenu from "./PocketMenu.astro";
         }
 
         /* <-------- BORDERS --------> */
-        header {
+        #Header {
             border: var(--border);
             border-radius: 0 0 var(--rad) 0;
             overflow: clip;

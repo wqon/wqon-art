@@ -49,6 +49,7 @@
     --blur: blur(var(--6));
     --r: var(--2);
     --rad: var(--8);
+    --duration: 300ms;
 }
 
 /* <-------- CORE --------> */

@@ -12,70 +12,13 @@ import Cart from "./Cart.astro";
 
 <style>
     #Bar {
-        --transition: 300ms ease translate;
         position: sticky;
         top: 0px;
         display: grid;
         grid-template: calc(var(--headergap) + 1px) / auto 1fr auto;
         user-select: none;
-        transition: var(--transition);
     }
     :global(#Logotype) {
         padding: 0 var(--16);
     }
-    .miss {
-        translate: 0 -101%;
-    }
-
-    :global(#WQON-ART:has(#Bar.miss) #Category) {
-        top: calc(var(--spacer) / 2);
-    }
-    :global(#WQON-ART:has(#Bar.miss) #Navigator) {
-        top: 0 !important;
-    }
 </style>
-
-<script is:inline>
-    document.addEventListener("astro:page-load", () => {
-        // scroll off/on
-        const bar = document.querySelector("#Bar");
-        if (!bar) return;
-
-        let lastScrollY = window.scrollY;
-        let ticking = false;
-
-        function missBar() {
-            const currentScrollY = window.scrollY;
-            const cart = document.querySelector("#Cart .toggle");
-
-            if (cart?.checked) {
-                bar.classList.remove("miss");
-                lastScrollY = currentScrollY;
-                ticking = false;
-                return;
-            }
-
-            const nearBottom =
-                window.innerHeight + currentScrollY >=
-                document.documentElement.scrollHeight - 256;
-
-            if (nearBottom) {
-                bar.classList.remove("miss");
-            } else if (currentScrollY > lastScrollY && currentScrollY > 256) {
-                bar.classList.add("miss");
-            } else if (currentScrollY < lastScrollY) {
-                bar.classList.remove("miss");
-            }
-
-            lastScrollY = currentScrollY;
-            ticking = false;
-        }
-
-        window.addEventListener("scroll", () => {
-            if (!ticking) {
-                window.requestAnimationFrame(missBar);
-                ticking = true;
-            }
-        });
-    });
-</script>

@@ -1,6 +1,7 @@
 ---
 import "./global.css";
 import "./fontface.css";
+import Credit from "../components/Credit.astro";
 import Head from "../components/Head.astro";
 import Header from "../components/header/_Header.astro";
 import Bar from "../components/header/Bar.astro";
@@ -8,6 +9,7 @@ import Footer from "../components/footer/_Footer.astro";
 import Loader from "../components/Loader.astro";
 import Cursor from "../components/Cursor.astro";
 import Border from "../components/Border.astro";
+import MissHeader from "./missHeader.astro";
 
 const {
     title,
@@ -23,8 +25,7 @@ const {
 ---
 
 <!doctype html>
-<!-- Designed & developed with <3 by WQON using human intelligence. -->
-<!-- For technical details, see https://github.com/wqon/wqon-art. -->
+<Credit />
 <html lang="en">
     <Head
         title={title}
@@ -48,6 +49,7 @@ const {
     <Loader />
     <Cursor />
     <Border />
+    <MissHeader />
 </html>
 
 <style>
@@ -58,7 +60,7 @@ const {
     :global(#Border) {
         z-index: 512;
     }
-    :global(body > .wrapper > header) {
+    :global(#Header) {
         z-index: 128;
     }
     :global(#PocketMenu) {
@@ -181,3 +183,33 @@ const {
         }
     }
 </style>
+
+<script is:inline>
+    function killFullscreen() {
+        const toggle = document.querySelectorAll(
+            "input[name='fullscreen'][id^='FullscreenOFF-']:checked",
+        );
+        if (!toggle) return;
+
+        const nearBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 256;
+        if (!nearBottom) return;
+
+        toggle.forEach((input) => {
+            const off = document.querySelector(
+                `#${input.id.replace("FullscreenOFF-", "FullscreenON-")}`,
+            );
+
+            if (off) off.checked = true;
+        });
+    }
+
+    // INIT -------->
+    window.addEventListener("scroll", killFullscreen);
+
+    document.addEventListener("astro:page-load", () => {
+        killFullscreen();
+        console.log("🖥️ killFullscreen()");
+    });
+</script>

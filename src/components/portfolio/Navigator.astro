@@ -9,13 +9,23 @@ const items = category.items.filter((item: any) => item.on).length;
 <aside id="Navigator">
     <div class="wrapper">
         <nav>
-            <button class="left" title="Previous" data-cursor="pointer">
+            <button
+                class="left"
+                title="Previous"
+                data-cursor="pointer"
+                data-direction="-1"
+            >
                 <div class="icon" />
             </button>
             <p class="position">
                 ( <span id="Position">0</span>/{items} )
             </p>
-            <button class="right" title="Next" data-cursor="pointer">
+            <button
+                class="right"
+                title="Next"
+                data-cursor="pointer"
+                data-direction="1"
+            >
                 <div class="icon" />
             </button>
         </nav>
@@ -94,7 +104,7 @@ const items = category.items.filter((item: any) => item.on).length;
         background: rgb(from var(--categoryBackground) r g b / 80%);
         backdrop-filter: blur(var(--6));
         border-bottom: var(--border);
-        border-color: var(--borderColor);
+        border-color: var(--categoryBorderColor);
         border-radius: 0 0 var(--rad) var(--rad);
         padding-top: calc(var(--headergap) - var(--2));
         padding-bottom: calc(var(--spacer) / 2);

@@ -80,14 +80,11 @@ const randomid = Math.random().toString(36).substring(2, 10);
     }
 
     /* <-------- KILL UI --------> */
-    :global(
-        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked) > .wrapper > header,
-        #WQON-ART:has(input[id^="FullscreenOFF-"]:checked)
-            > .wrapper
-            > main
-            > #Bar
-    ) {
+    :global(#WQON-ART:has(input[id^="FullscreenOFF-"]:checked) #Header) {
         display: none;
+    }
+    :global(#WQON-ART:has(input[id^="FullscreenOFF-"]:checked) #Bar) {
+        translate: 0 -101%;
     }
     :global(
         #WQON-ART:has(input[id^="FullscreenOFF-"]:checked) > .wrapper > main

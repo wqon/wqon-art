@@ -25,7 +25,6 @@
 
 🎨 portfolio.json ---->
 {
-"on": true,
 "archive": false,
 "id": "",
 "title": "",
@@ -73,11 +72,13 @@
 <a href="link" data-astro-prefetch>
     -> It preloads the page on :hover.
 
+|----> CLIENTROUTER
+data-astro-reload
+-> It leaves the link alone
 <element transition:name="name">
-    -> It loads the element with the same name only once visiting the website.
-
+-> It loads the element with the same name only once visiting the website.
 <element transition:persist>
-    -> It leaves the element loaded during navigation.
+-> It leaves the element loaded during navigation.
 
 |----> RANDOMIZED ID
 const randomid = Math.random().toString(36).substring(2, 10);
