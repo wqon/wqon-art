@@ -1,0 +1,94 @@
+<style is:global>
+    @media /* mobile */ (width <= 768px) {
+        #Header {
+            translate: auto auto;
+            transition: var(--duration) ease translate;
+        }
+        #Header.miss {
+            translate: 0 -101%;
+        }
+        #Category,
+        #Navigator {
+            transition: var(--duration) ease top;
+        }
+        #WQON-ART:has(#Header.miss) #Category {
+            top: calc(var(--spacer) / 2);
+        }
+        #WQON-ART:has(#Header.miss) #Navigator {
+            top: 0 !important;
+        }
+    }
+
+    @media /* desktop */ (width > 768px) {
+        #Bar {
+            translate: 0 0;
+            transition: var(--duration) ease translate;
+        }
+        #Bar.miss {
+            translate: 0 -101%;
+        }
+        #Category,
+        #Navigator {
+            transition: var(--duration) ease top;
+        }
+        #WQON-ART:has(#Bar.miss) #Category {
+            top: calc(var(--spacer) / 2);
+        }
+        #WQON-ART:has(#Bar.miss) #Navigator {
+            top: 0 !important;
+        }
+    }
+</style>
+
+<script is:inline>
+    let ticking = false;
+    let lastScrollY = window.scrollY;
+
+    function missHeader() {
+        const header = document.querySelector(
+            window.innerWidth <= 768 ? "#Header" : "#Bar",
+        );
+        if (!header) return;
+        const killMiss = document.querySelector(
+            window.innerWidth <= 768 ? "#Bar" : "#Header",
+        );
+        killMiss?.classList.remove("miss");
+
+        const currentScrollY = window.scrollY;
+
+        const toggle = document.querySelector("#Cart .toggle, #Pocket .toggle");
+        if (toggle?.checked) {
+            header.classList.remove("miss");
+            lastScrollY = currentScrollY;
+            ticking = false;
+            return;
+        }
+        const nearBottom =
+            window.innerHeight + currentScrollY >=
+            document.documentElement.scrollHeight - 256;
+        if (nearBottom) {
+            header.classList.remove("miss");
+        } else if (currentScrollY > lastScrollY && currentScrollY > 256) {
+            header.classList.add("miss");
+        } else if (currentScrollY < lastScrollY) {
+            header.classList.remove("miss");
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+    }
+
+    // INIT -------->
+    window.addEventListener("scroll", () => {
+        if (!ticking) {
+            window.requestAnimationFrame(missHeader);
+            ticking = true;
+        }
+    });
+
+    document.addEventListener("astro:page-load", () => {
+        lastScrollY = window.scrollY;
+        missHeader();
+        console.log("👁️ missHeader()");
+    });
+</script>
