@@ -138,9 +138,6 @@ a {
     display: inline-block;
     text-decoration: none;
 }
-:is(p, span) a:hover {
-    translate: 0 -1px;
-}
 :is(p, span) a:active {
     translate: 0 1px;
 }

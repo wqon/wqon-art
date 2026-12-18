@@ -15,13 +15,13 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.2.0",
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.5.0"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "wrangler": "^4.173.0"
+    "wrangler": "^4.176.0"
   }
 }

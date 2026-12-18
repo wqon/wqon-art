@@ -18,8 +18,8 @@
       },
       {
         "on": true,
-        "title": "HIRE ME",
-        "href": "/hire-me/",
+        "title": "COMMISSIONS",
+        "href": "/commissions/",
         "blank": false
       },
       {
@@ -38,18 +38,24 @@
     "plus": [
       {
         "on": true,
-        "title": "SUPPORT",
-        "href": "/support/",
+        "title": "ABOUT",
+        "href": "/about/",
         "blank": false
       },
       {
         "on": true,
-        "title": "ABOUT",
-        "href": "/about/",
+        "title": "SUPPORT",
+        "href": "/support/",
         "blank": false
       }
     ],
     "footer": [
+      {
+        "on": true,
+        "title": "Downloads",
+        "href": "/downloads/",
+        "blank": false
+      },
       {
         "on": true,
         "title": "Privacy",
@@ -60,12 +66,6 @@
         "on": true,
         "title": "Terms",
         "href": "/terms/",
-        "blank": false
-      },
-      {
-        "on": true,
-        "title": "Account",
-        "href": "/account/",
         "blank": false
       }
     ],
@@ -96,9 +96,9 @@
       },
       {
         "on": true,
-        "title": "Tumblr",
-        "href": "https://www.tumblr.com/wqonart",
-        "width": "6px",
+        "title": "GitHub",
+        "href": "https://github.com/wqon",
+        "width": "8px",
         "height": "8px",
         "blank": true
       },
@@ -115,14 +115,6 @@
         "title": "INPRNT",
         "href": "https://www.inprnt.com/",
         "width": "9px",
-        "height": "8px",
-        "blank": true
-      },
-      {
-        "on": true,
-        "title": "GitHub",
-        "href": "https://github.com/wqon",
-        "width": "8px",
         "height": "8px",
         "blank": true
       }

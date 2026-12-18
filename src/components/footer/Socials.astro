@@ -1,5 +1,5 @@
 ---
-import config from "../../config.json";
+import config from "../../data/_config.json";
 ---
 
 <address id="Socials">
@@ -48,15 +48,18 @@ import config from "../../config.json";
         background: var(--black);
     }
     .link:is(:hover, :active) .icon {
-        translate: 1px 0px;
+        background: var(--white);
+    }
+    .link:active .icon {
+        translate: -1px 0px;
     }
 
     @media /* desktop */ (width > 768px) {
         #Socials {
             flex-direction: row;
         }
-        .link:is(:hover, :active) .icon {
-            translate: 0px -1px;
+        .link:active .icon {
+            translate: 0px 1px;
         }
     }
 </style>

@@ -14,7 +14,7 @@
                 width="593"
                 height="208"
                 rx="104"
-                fill="var(--white)"
+                fill="var(--light)"
                 stroke="var(--fill)"
                 stroke-width="9"
             />
@@ -66,33 +66,7 @@
         translate: 0 1px;
     }
     .hello {
-        fill: hsl(0 88% 64%);
-        stroke: var(--dark);
-        stroke-width: var(--1);
-        animation: 16s linear infinite Rainbow;
-    }
-    @keyframes Rainbow {
-        0% {
-            fill: hsl(0 88% 64%);
-        }
-        16.6% {
-            fill: hsl(32 88% 58%);
-        }
-        33.3% {
-            fill: hsl(51 88% 58%);
-        }
-        50% {
-            fill: hsl(137 88% 46%);
-        }
-        66.6% {
-            fill: hsl(220 88% 63%);
-        }
-        83.3% {
-            fill: hsl(294 83% 78%);
-        }
-        100% {
-            fill: hsl(360 88% 64%);
-        }
+        fill: var(--subaccent);
     }
 
     @media /* desktop */ (width > 768px) {

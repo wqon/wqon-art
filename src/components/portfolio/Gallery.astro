@@ -178,8 +178,10 @@ import Options from "./Options.astro";
             )}
         </div>
     </div>
-    <p class="archive" data-cursor="pointer">
-        <a href="/archive">See archived items... →</a>
+    <p class="archive">
+        <a href="/archive" data-cursor="pointer">
+            See archived works... →
+        </a>
     </p>
 </article>
 
@@ -355,7 +357,7 @@ import Options from "./Options.astro";
         color: var(--light);
         opacity: 0.5;
     }
-    .archive:is(:hover, :active) a {
+    .archive a:is(:hover, :active) {
         opacity: 1;
     }
 
