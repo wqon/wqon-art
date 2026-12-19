@@ -1,0 +1,89 @@
+---
+import "./global.css";
+import "./fontface.css";
+import Credit from "../../Credit.astro";
+import Head from "../../Head.astro";
+import Cursor from "../../Cursor.astro";
+import Border from "../../Border.astro";
+
+const {
+    title,
+    description,
+    theme,
+    canon,
+    ogTitle,
+    ogDescription,
+    ogImage,
+    position,
+    items,
+    itemid,
+    left,
+    right,
+    src,
+    alt,
+    caption,
+    cta,
+    href,
+} = Astro.props;
+---
+
+<!doctype html>
+<Credit />
+<html lang="en">
+    <Head
+        title={title}
+        description={description}
+        theme={theme}
+        canon={canon}
+        ogTitle={ogTitle}
+        ogDescription={ogDescription}
+        ogImage={ogImage}
+    />
+    <body>
+        <article>
+            <nav>
+                <button
+                    class="copy"
+                    data-clipboard={`https://wqon.art/explorer/${itemid}/`}
+                >
+                    <div class="icon" />
+                </button>
+                <p class="position">
+                    {position}/{items}
+                </p>
+                <a class="close" href={`https://wqon.art/${itemid}`}>
+                    <div class="icon" />
+                </a>
+                <a
+                    class="left"
+                    href={`https://wqon.art/explorer/${left}/`}
+                    data-cursor="pointer"
+                >
+                    <div class="icon" />
+                </a>
+                <a
+                    class="right"
+                    href={`https://wqon.art/explorer/${right}/`}
+                    data-cursor="pointer"
+                >
+                    <div class="icon" />
+                </a>
+            </nav>
+            <figure>
+                <img src={src} alt={alt} />
+                <figcaption>
+                    <h1>{title}</h1>
+                    <p>
+                        {caption} {cta && <a href={href}>{cta}</a>}
+                    </p>
+                </figcaption>
+            </figure>
+        </article>
+    </body>
+    <Cursor />
+    <Border />
+</html>
+
+<style is:global></style>
+
+<script is:inline></script>

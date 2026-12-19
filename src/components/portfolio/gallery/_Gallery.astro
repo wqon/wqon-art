@@ -1,5 +1,5 @@
 ---
-import portfolio from "../../data/portfolio.json";
+import portfolio from "../../../data/portfolio.json";
 import Category from "./Category.astro";
 import Navigator from "./Navigator.astro";
 import Options from "./Options.astro";
@@ -227,9 +227,7 @@ import Options from "./Options.astro";
         border: var(--border);
         border-color: var(--categoryBorderColor);
         border-radius: var(--rad);
-        scroll-margin-top: calc(
-            var(--headergap) + var(--spacer) / 2 + var(--spacer) * 2
-        );
+        scroll-margin-top: calc(var(--headergap) + var(--spacer));
     }
     section:target {
         outline: var(--4) solid var(--categoryBorderColor);
@@ -280,8 +278,7 @@ import Options from "./Options.astro";
         scroll-snap-type: x mandatory;
     }
     :is(figure, .fullitem, .item) {
-        width: calc(100vw - var(--spacer) * 5.25);
-        max-width: unset;
+        width: clamp(16rem, -32rem + 100vw, 32rem);
         height: auto;
     }
     figure {
@@ -382,7 +379,7 @@ import Options from "./Options.astro";
     }
     #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) figcaption {
         text-align: center;
-        zoom: 0.625;
+        zoom: 0.75;
     }
     #Gallery:has(:global(#Switch input[id^="InfoON-"]:checked)) figcaption {
         display: none;
@@ -403,14 +400,6 @@ import Options from "./Options.astro";
         .wrap {
             margin-top: var(--spacer);
         }
-        section {
-            scroll-margin-top: calc(
-                var(--headergap) + var(--spacer) / 2 + var(--spacer) * 1.25
-            );
-        }
-        :is(figure, .fullitem, .item) {
-            width: calc(100vw - var(--spacer) * 5.25 - var(--headergap) * 3);
-        }
 
         /* <-------- GRID --------> */
         #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
@@ -429,10 +418,6 @@ import Options from "./Options.astro";
     }
 
     @media /* desktop */ (width > 1024px) {
-        :is(figure, .fullitem, .item) {
-            width: calc(100vh - var(--headergap) * 2 - var(--spacer) * 10);
-        }
-
         /* <-------- GRID --------> */
         #Gallery:has(:global(#Switch input[id^="Grid-"]:checked))
             :is(figure, .fullitem, .item) {

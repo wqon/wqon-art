@@ -1,5 +1,5 @@
 ---
-import Fullscreen from "../Fullscreen.astro";
+import Fullscreen from "../../Fullscreen.astro";
 const { categoryid } = Astro.props;
 ---
 
@@ -45,7 +45,11 @@ const { categoryid } = Astro.props;
             <div class="icon" />
         </label>
 
-        <Fullscreen color="var(--categoryColor)" zoom="var(--navigatorzoom)" />
+        <Fullscreen
+            color="var(--categoryColor)"
+            zoom="var(--navigatorzoom)"
+            alt
+        />
 
         <input id={`InfoON-${categoryid}`} name="info" type="radio" />
         <label
@@ -128,7 +132,7 @@ const { categoryid } = Astro.props;
         aspect-ratio: 1;
         display: block;
         background: var(--void);
-        margin-right: calc(1px - var(--navigatorpixel));
+        margin-right: calc(1px - var(--navigatorpixel) * 2);
     }
     :is(.infoOn, .infoOff) .icon {
         width: 7px;
