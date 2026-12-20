@@ -12,26 +12,26 @@
     "header": [
       {
         "on": true,
-        "title": "PORTFOLIO",
+        "title": "WORK",
         "href": "/",
         "blank": false
       },
       {
         "on": true,
-        "title": "COMMISSIONS",
+        "title": "HIRE ME",
         "href": "/commissions/",
+        "blank": false
+      },
+      {
+        "on": true,
+        "title": "NOTES",
+        "href": "/notes/",
         "blank": false
       },
       {
         "on": true,
         "title": "SHOP",
         "href": "https://wqonart.itch.io/",
-        "blank": false
-      },
-      {
-        "on": true,
-        "title": "POSTS",
-        "href": "/posts/",
         "blank": false
       }
     ],
@@ -52,12 +52,6 @@
     "footer": [
       {
         "on": true,
-        "title": "Downloads",
-        "href": "/downloads/",
-        "blank": false
-      },
-      {
-        "on": true,
         "title": "Privacy",
         "href": "/privacy/",
         "blank": false
@@ -66,6 +60,12 @@
         "on": true,
         "title": "Terms",
         "href": "/terms/",
+        "blank": false
+      },
+      {
+        "on": true,
+        "title": "Log In",
+        "href": "/account/",
         "blank": false
       }
     ],
