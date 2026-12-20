@@ -35,21 +35,13 @@
         "blank": false
       }
     ],
-    "plus": [
+    "footer": [
       {
         "on": true,
-        "title": "ABOUT",
-        "href": "/about/",
+        "title": "Account",
+        "href": "/account/",
         "blank": false
       },
-      {
-        "on": true,
-        "title": "SUPPORT",
-        "href": "/support/",
-        "blank": false
-      }
-    ],
-    "footer": [
       {
         "on": true,
         "title": "Privacy",
@@ -60,12 +52,6 @@
         "on": true,
         "title": "Terms",
         "href": "/terms/",
-        "blank": false
-      },
-      {
-        "on": true,
-        "title": "Log In",
-        "href": "/account/",
         "blank": false
       }
     ],

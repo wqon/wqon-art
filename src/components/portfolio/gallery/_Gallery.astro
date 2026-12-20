@@ -361,7 +361,7 @@ import Options from "./Options.astro";
     /* <-------- GRID --------> */
     #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(1, minmax(0, 1fr));
         grid-auto-flow: row;
         grid-auto-rows: max-content;
         overflow-x: hidden;
@@ -383,6 +383,13 @@ import Options from "./Options.astro";
     }
     #Gallery:has(:global(#Switch input[id^="InfoON-"]:checked)) figcaption {
         display: none;
+    }
+
+    @media /* mobile */ (width > 448px) {
+        /* <-------- GRID --------> */
+        #Gallery:has(:global(#Switch input[id^="Grid-"]:checked)) main {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
 
     @media /* tablet */ (width > 768px) {
