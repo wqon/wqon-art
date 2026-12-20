@@ -8,11 +8,11 @@ import Logotype from "./Logotype.astro";
     <div class="wrapper">
         <label class="mode" data-cursor="pointer">
             <input class="mode-toggle" id="setHandMode" type="checkbox" />
-            <span class="left">I&rsquo;m left-handed!</span>
-            <span class="right">I&rsquo;m right-handed!</span>
+            <span class="left">I’m left-handed!</span>
+            <span class="right">I’m right-handed!</span>
         </label>
         <div class="links">
-            {config.menu.header.concat(config.menu.plus).map(
+            {config.menu.header.map(
                 (link) =>
                     link.on && (
                         <a

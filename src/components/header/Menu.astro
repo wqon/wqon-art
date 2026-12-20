@@ -24,39 +24,6 @@ import config from "../../data/_config.json";
                 </a>
             ),
     )}
-
-    <label class="plus" data-cursor="pointer">
-        <input class="toggle" type="checkbox" />
-        <div class="icon" />
-    </label>
-
-    <div class="plus-menu">
-        {config.menu.plus.map(
-            (link) =>
-                link.on && (
-                    <a
-                        class={
-                            Astro.url.pathname === link.href
-                                ? "pageActive"
-                                : undefined
-                        }
-                        href={
-                            Astro.url.pathname === link.href
-                                ? undefined
-                                : link.href
-                        }
-                        target={link.blank ? "_blank" : "_self"}
-                        data-cursor={
-                            Astro.url.pathname === link.href
-                                ? undefined
-                                : "pointer"
-                        }
-                    >
-                        <span>{link.title}</span>
-                    </a>
-                ),
-        )}
-    </div>
 </nav>
 
 <style>
@@ -99,77 +66,5 @@ import config from "../../data/_config.json";
     }
     .pageActive:active span {
         transform: none;
-    }
-
-    .toggle {
-        display: none;
-    }
-    .plus {
-        width: max-content;
-        position: relative;
-        display: block;
-        aspect-ratio: 1;
-        background: var(--passive);
-        padding: var(--logopad);
-    }
-    .icon {
-        width: 7px;
-        aspect-ratio: 1;
-        mask-image: url("/assets/plus.png");
-        mask-size: 7px 77px;
-        mask-position: 0px 0px;
-        mask-repeat: no-repeat;
-        image-rendering: pixelated;
-        background: var(--black);
-        zoom: var(--logozoom);
-    }
-    .toggle:checked ~ .icon {
-        animation: 300ms steps(3, end) forwards toPlusX;
-    }
-    @keyframes toPlusX {
-        from {
-            mask-position: 0px -14px;
-        }
-        to {
-            mask-position: 0px -35px;
-        }
-    }
-    .plus:hover .toggle:not(:checked) ~ .icon {
-        animation: 200ms steps(2, end) 200ms forwards toPlusArrow;
-    }
-    @keyframes toPlusArrow {
-        from {
-            mask-position: 0px 0px;
-        }
-        to {
-            mask-position: 0px -14px;
-        }
-    }
-    .plus:active .icon {
-        transform: var(--scale);
-    }
-
-    .plus-menu {
-        width: calc(var(--headergap) + 1px);
-        height: 100%;
-        position: absolute;
-        bottom: var(--headergap);
-        display: flex;
-        flex-direction: column;
-        background: var(--passive);
-        border-right: var(--border);
-        padding-top: var(--headergap);
-        visibility: hidden;
-        translate: -101% 0;
-        transition:
-            translate 200ms ease-out,
-            visibility 0ms 200ms allow-discrete;
-    }
-    .plus:has(.toggle:checked) ~ .plus-menu {
-        visibility: visible;
-        translate: 0 0;
-        transition:
-            translate 200ms ease-out,
-            visibility 0ms allow-discrete;
     }
 </style>
