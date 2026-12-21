@@ -1,21 +1,24 @@
 ---
 import portfolio from "../../../data/portfolio.json";
+import Keyboard from "./Keyboard.astro";
 import Category from "./Category.astro";
 import Navigator from "./Navigator.astro";
 import Options from "./Options.astro";
 ---
 
+<Keyboard />
 <article id="Gallery">
     <div class="wrapper">
         <Category />
         <div class="wrap">
             {portfolio.map(
-                (category) =>
+                (category, index) =>
                     category.on && (
                         <section
                             id={category.id}
                             style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --categoryBorderColor: ${category.borderColor}`}
                             data-category={category.title}
+                            data-index={index + 1}
                         >
                             <header>
                                 <a
@@ -458,7 +461,7 @@ import Options from "./Options.astro";
 </style>
 
 <script is:inline>
-    const speed = 100;
+    const speed = 200;
     let interval;
     function killInterval() {
         clearInterval(interval);
@@ -528,49 +531,49 @@ import Options from "./Options.astro";
     // mouse dragging
     function mouseFingerGallery() {
         const sliders = document.querySelectorAll("#Gallery main");
-        if (sliders) {
-            sliders.forEach((slider) => {
+
+        sliders.forEach((slider) => {
+            const stepSize = 40;
+            let startX = 0;
+            let lastStep = 0;
+            let step = 0;
+
+            function onMove(e) {
+                e.preventDefault();
+
+                const distance = startX - e.pageX;
+                const currentStep = Math.trunc(distance / stepSize);
+                const difference = currentStep - lastStep;
+
+                if (difference !== 0) {
+                    slider.scrollBy({
+                        left: difference * step,
+                        behavior: "instant",
+                    });
+                    lastStep = currentStep;
+                }
+            }
+
+            function onUp() {
+                document.removeEventListener("mousemove", onMove);
+                document.removeEventListener("mouseup", onUp);
+                window.removeEventListener("blur", onUp);
+            }
+
+            slider.addEventListener("mousedown", (e) => {
+                if (e.button !== 0) return;
+
                 const figure = slider.querySelector("figure");
                 if (!figure) return;
 
-                let isDown = false;
-                let startX = 0;
-                let lastStep = 0;
+                step = figure.offsetWidth;
+                startX = e.pageX;
+                lastStep = 0;
 
-                const stepSize = 40;
-                const step = figure.offsetWidth;
-
-                slider.addEventListener("mousedown", (e) => {
-                    isDown = true;
-                    startX = e.pageX;
-                    lastStep = 0;
-                });
-                slider.addEventListener("mouseup", () => {
-                    isDown = false;
-                });
-                slider.addEventListener("mouseleave", () => {
-                    isDown = false;
-                });
-                slider.addEventListener("mousemove", (e) => {
-                    if (!isDown) return;
-
-                    e.preventDefault();
-
-                    const distance = startX - e.pageX;
-                    const currentStep = Math.trunc(distance / stepSize);
-                    const difference = currentStep - lastStep;
-
-                    if (difference !== 0) {
-                        slider.scrollBy({
-                            left: difference * step,
-                            behavior: "instant",
-                        });
-
-                        lastStep = currentStep;
-                    }
-                });
+                document.addEventListener("mousemove", onMove);
+                document.addEventListener("mouseup", onUp);
             });
-        }
+        });
     }
 
     // #Options :hover
@@ -594,57 +597,10 @@ import Options from "./Options.astro";
         }
     }
 
-    // KEYBOARD
-    function galleryKeyboard() {
-        document.addEventListener("keydown", (e) => {
-            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-            if (e.target.closest("input, textarea, select, [contenteditable]"))
-                return;
-
-            e.preventDefault();
-            if (e.repeat) return;
-
-            const direction = e.key === "ArrowLeft" ? -1 : 1;
-
-            function navigate() {
-                const gallery = document.querySelector("#Gallery");
-                if (!gallery) return;
-
-                const figures = [
-                    ...gallery.querySelectorAll("figure[data-index]"),
-                ];
-                if (!figures.length) return;
-
-                const target = gallery.querySelector("figure:target");
-
-                const currentIndex = target
-                    ? figures.indexOf(target)
-                    : direction > 0
-                      ? -1
-                      : 0;
-
-                const nextIndex =
-                    (currentIndex + direction + figures.length) %
-                    figures.length;
-
-                location.hash = figures[nextIndex].id;
-            }
-
-            navigate();
-            killInterval();
-            interval = setInterval(navigate, speed);
-        });
-
-        document.addEventListener("keyup", (e) => {
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-                clearInterval(interval);
-            }
-        });
-    }
-
     // INIT -------->
     window.addEventListener("hashchange", itemPosition);
 
+    document.addEventListener("astro:before-swap", killInterval);
     document.addEventListener("astro:page-load", () => {
         const gallery = document.querySelector("#Gallery");
         if (!gallery) return;
@@ -655,11 +611,7 @@ import Options from "./Options.astro";
         optionsHover();
 
         console.log(
-            "#Gallery: ✅ itemPostition(), ✅ mouseFingerGallery(), ✅ optionsHover(), ✅ galleryKeyboard();",
+            "#Gallery: ✅ itemPostition(), ✅ mouseFingerGallery(), ✅ optionsHover()",
         );
     });
-
-    galleryKeyboard();
-
-    document.addEventListener("astro:before-swap", killInterval);
 </script>

@@ -735,5 +735,31 @@
         "href": ""
       }
     ]
+  },
+  {
+    "archive": true,
+    "id": "Archive",
+    "title": "Archived Works",
+    "description": "",
+    "background": "var(--passive)",
+    "color": "var(--dark)",
+    "border": true,
+    "borderColor": "var(--light)",
+    "items": [
+      {
+        "on": true,
+        "id": "",
+        "src": "",
+        "title": "",
+        "caption": "",
+        "alt": "",
+        "width": 0,
+        "height": 0,
+        "pixelated": true,
+        "year": 2026,
+        "cta": "",
+        "href": ""
+      }
+    ]
   }
 ]

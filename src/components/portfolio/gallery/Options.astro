@@ -23,15 +23,20 @@ const { itemid, cta, href, video } = Astro.props;
         <a
             class="itemCopy"
             href={`/#${itemid}`}
-            data-clipboard={`https://wqon.art/#${itemid}`}
             title="Copy Link"
+            data-clipboard={`https://wqon.art/explorer/${itemid}/`}
             data-cursor="pointer"
         >
             <div class="icon" />
         </a>
-        <div class="max" title="Maximalize" data-cursor="pointer">
+        <a
+            class="max"
+            href={`/explorer/${itemid}/`}
+            title="Maximalize"
+            data-cursor="pointer"
+        >
             <div class="icon" />
-        </div>
+        </a>
     </div>
     <div class="visible">
         <label class="dots" title="Options" data-cursor="pointer">
