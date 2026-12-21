@@ -1,12 +1,14 @@
 ---
 import portfolio from "../../../data/portfolio.json";
 
-const total = portfolio.reduce(
-    (sum, category) =>
-        sum +
-        (category.on ? category.items.filter((item) => item.on).length : 0),
-    0,
-);
+const { archive } = Astro.props;
+const total = portfolio
+    .filter((category) => (archive ? category.archive : !category.archive))
+    .reduce(
+        (sum, category) =>
+            sum + category.items.filter((item) => item.on).length,
+        0,
+    );
 ---
 
 <span class="total">{total} works in total</span>
@@ -55,6 +57,7 @@ const total = portfolio.reduce(
         border-radius: var(--r);
         user-select: none;
         pointer-events: auto;
+        z-index: 63;
     }
     #Category:has(.toggle:checked) {
         border-radius: var(--r) var(--r) 0 0;

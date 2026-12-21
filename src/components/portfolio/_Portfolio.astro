@@ -27,26 +27,4 @@ import TipJar from "../_widgets/TipJar.astro";
         border-color: var(--light);
         border-radius: var(--rad) var(--rad) 0 0;
     }
-    :global(#Gallery) {
-        border-top: var(--border);
-        border-color: var(--passive);
-        border-radius: var(--rad) var(--rad) 0 0;
-    }
-
-    /* <-------- Z --------> */
-    :global(#Category) {
-        z-index: 63;
-    }
-    :global(#Gallery section > header) {
-        z-index: 62;
-    }
-    :global(#Gallery section > #Navigator) {
-        z-index: 61;
-    }
-    :global(#Gallery .fullitem) {
-        z-index: 60;
-    }
-    :global(#Gallery figcaption) {
-        z-index: 59;
-    }
 </style>

@@ -2,30 +2,41 @@
 import config from "../data/_config.json";
 import { ClientRouter } from "astro:transitions";
 
-const { title, description, theme, canon, ogTitle, ogDescription, ogImage } =
-    Astro.props;
+const {
+    title,
+    altTitle,
+    description,
+    theme,
+    canon,
+    ogTitle,
+    ogDescription,
+    ogImage,
+} = Astro.props;
 ---
 
 <head>
     <meta charset="utf-8" />
-    <title>{config.title ?? `${title} - WQON`}</title>
-    <meta name="description" content={config.description ?? description} />
+    <title>{title ? `${title} | WQON` : altTitle}</title>
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="WQON (Lukáš Nox)" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content={config.theme ?? theme} />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="canonical" content={config.canon ?? canon} />
+    <meta name="theme-color" content={theme ? theme : "#0000CC"} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="canonical" content={`https://wqon.art/${canon}`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={config.og.title ?? ogTitle} />
+    <meta
+        property="og:title"
+        content={ogTitle ? ogTitle : `${title ? title : altTitle}`}
+    />
     <meta
         property="og:description"
-        content={config.og.description ?? ogDescription}
+        content={ogDescription ? ogDescription : description}
     />
-    <meta property="og:url" content={config.canon ?? canon} />
-    <meta property="og:image" content={config.og.image ?? ogImage} />
+    <meta property="og:url" content={canon} />
+    <meta property="og:image" content={ogImage} />
 
     <link
         rel="icon"
