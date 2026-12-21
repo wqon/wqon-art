@@ -1,0 +1,390 @@
+<aside id="Keyboard">
+    <div class="wrap">
+        <div class="left">
+            <div class="icon" />
+        </div>
+        <div class="right">
+            <div class="icon" />
+        </div>
+        <span>browse works</span>
+    </div>
+    <div class="wrap">
+        <div class="up">
+            <div class="icon" />
+        </div>
+        <div class="down">
+            <div class="icon" />
+        </div>
+        <span>switch categories</span>
+    </div>
+    <div class="wrap">
+        <div class="copy">
+            <div class="icon" />
+        </div>
+        <span>copy link</span>
+    </div>
+    <div class="wrap">
+        <div class="esc">
+            <div class="icon" />
+        </div>
+        <span>unselect</span>
+    </div>
+    <div class="wrap">
+        <div class="spacebar">
+            <div class="icon" />
+        </div>
+        <span>maximalize</span>
+    </div>
+</aside>
+
+<style>
+    #Keyboard {
+        --keyboardzoom: 3;
+        --keyboardpixel: calc(var(--keyboardzoom) * 1px);
+        --keyboardcolor: var(--black);
+        display: none;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: calc(var(--keyboardpixel) * 8);
+        background: var(--subpassive);
+        color: var(--keyboardcolor);
+        font-size: var(--s);
+        box-shadow: 0px 8px 0px 0px var(--subpassive);
+        padding: var(--spacer);
+        user-select: none;
+    }
+    .wrap {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: calc(var(--keyboardpixel) * 2);
+    }
+
+    /* LEFT/RIGHT ----> */
+    .left {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .left .icon {
+        width: 9px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .left:active .icon {
+        mask-position: -9px 0px;
+    }
+    .right {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .right .icon {
+        width: 9px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -18px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .right:active .icon {
+        mask-position: -27px 0px;
+    }
+
+    /* UP/DOWN ----> */
+    .up {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .up .icon {
+        width: 9px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -36px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .up:active .icon {
+        mask-position: -45px 0px;
+    }
+    .down {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .down .icon {
+        width: 9px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -54px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .down:active .icon {
+        mask-position: -63px 0px;
+    }
+
+    /* copy ----> */
+    .copy {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .copy .icon {
+        width: 9px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -72px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .copy:active .icon {
+        mask-position: -81px 0px;
+    }
+
+    /* ESC ----> */
+    .esc {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .esc .icon {
+        width: 12px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -90px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .esc:active .icon {
+        mask-position: -102px 0px;
+    }
+
+    /* SPACEBAR ----> */
+    .spacebar {
+        width: max-content;
+        height: max-content;
+        display: block;
+        background: var(--void);
+    }
+    .spacebar .icon {
+        width: 36px;
+        height: 11px;
+        mask-image: url("/assets/_Portfolio/keypads.png");
+        mask-size: 186px 11px;
+        mask-position: -114px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--keyboardcolor);
+        zoom: var(--keyboardzoom);
+    }
+    .spacebar:active .icon {
+        mask-position: -150px 0px;
+    }
+
+    :global(figure.copied) {
+        filter: invert(1);
+    }
+
+    @media /* desktop */ (width > 768px) {
+        #Keyboard {
+            display: flex;
+        }
+    }
+</style>
+
+<script is:inline>
+    function galleryKeyboard() {
+        // ↔
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            e.preventDefault();
+            if (e.repeat) return;
+            const direction = e.key === "ArrowLeft" ? -1 : 1;
+
+            function navigate() {
+                const gallery = document.querySelector("#Gallery");
+                if (!gallery) return;
+                const figures = [
+                    ...gallery.querySelectorAll("figure[data-index]"),
+                ];
+                if (!figures.length) return;
+
+                const target = gallery.querySelector(":target");
+                if (target && target.matches("section[data-index]")) {
+                    const inCategory = [
+                        ...target.querySelectorAll("figure[data-index]"),
+                    ];
+                    if (inCategory.length) {
+                        const first =
+                            direction > 0 ? inCategory[0] : inCategory.at(-1);
+                        location.hash = first.id;
+                        return;
+                    }
+                }
+
+                const currentIndex = target
+                    ? figures.indexOf(target)
+                    : direction > 0
+                      ? -1
+                      : 0;
+                const nextIndex =
+                    (currentIndex + direction + figures.length) %
+                    figures.length;
+
+                location.hash = figures[nextIndex].id;
+            }
+
+            navigate();
+            killInterval();
+            interval = setInterval(navigate, speed);
+        });
+
+        document.addEventListener("keyup", (e) => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                clearInterval(interval);
+            }
+        });
+
+        // ↕
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            e.preventDefault();
+            if (e.repeat) return;
+            const direction = e.key === "ArrowUp" ? -1 : 1;
+
+            function navigate() {
+                const gallery = document.querySelector("#Gallery");
+                if (!gallery) return;
+                const categories = [
+                    ...gallery.querySelectorAll("section[data-index]"),
+                ];
+                if (!categories.length) return;
+
+                const target = gallery.querySelector(":target");
+                const current = target
+                    ? target.closest("section[data-index]")
+                    : null;
+                const currentIndex = current
+                    ? categories.indexOf(current)
+                    : direction > 0
+                      ? -1
+                      : 0;
+                const nextIndex =
+                    (currentIndex + direction + categories.length) %
+                    categories.length;
+
+                location.hash = categories[nextIndex].id;
+            }
+
+            navigate();
+            killInterval();
+            interval = setInterval(navigate, speed);
+        });
+
+        document.addEventListener("keyup", (e) => {
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                clearInterval(interval);
+            }
+        });
+
+        // C
+        document.addEventListener("keydown", (e) => {
+            if (e.code !== "KeyC") return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (e.repeat) return;
+            const target = document.querySelector("figure:target");
+            if (!target || !target.id) return;
+            const url = `https://wqon.art/explorer/${encodeURIComponent(target.id)}/`;
+
+            navigator.clipboard
+                .writeText(url)
+                .then(() => {
+                    target.classList.add("copied");
+                    console.log(`Copied: ${url}`);
+
+                    setTimeout(() => {
+                        target.classList.remove("copied");
+                    }, 100);
+                })
+                .catch((err) => {
+                    console.error("Copying failed:", err);
+                });
+        });
+
+        // ESC
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (!location.hash) return;
+
+            location.hash = "#null";
+            history.replaceState(null, "", location.pathname + location.search);
+        });
+
+        // " "
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== " ") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            const target = document.querySelector(":target");
+            if (!target || !target.id) return;
+            e.preventDefault();
+            if (e.repeat) return;
+
+            location.href = `/explorer/${encodeURIComponent(target.id)}/`;
+        });
+
+        // double click
+        document.addEventListener("dblclick", (e) => {
+            const item = e.target.closest("figure");
+            if (!item) return;
+            const target = document.querySelector(":target");
+            if (!target || !target.id || !target.contains(item)) return;
+
+            location.href = `/explorer/${encodeURIComponent(target.id)}/`;
+        });
+    }
+
+    // INIT -------->
+    galleryKeyboard();
+    console.log("#Gallery: ✅ galleryKeyboard();");
+</script>
