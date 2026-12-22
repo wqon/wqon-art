@@ -11,6 +11,7 @@ const {
     ogTitle,
     ogDescription,
     ogImage,
+    killRobots,
 } = Astro.props;
 ---
 
@@ -23,8 +24,10 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={theme ? theme : "#0000CC"} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="canonical" content={`https://wqon.art/${canon}`} />
+    <meta name="canonical" content={`https://wqon.art${canon}`} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="author" href="/humans.txt" />
+    {killRobots && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
     <meta
@@ -36,7 +39,7 @@ const {
         content={ogDescription ? ogDescription : description}
     />
     <meta property="og:url" content={canon} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImage ? ogImage : "/og.png"} />
 
     <link
         rel="icon"
