@@ -370,7 +370,7 @@
             e.preventDefault();
             if (e.repeat) return;
 
-            location.href = `/explorer/${encodeURIComponent(target.id)}/`;
+            location.href = `/${encodeURIComponent(target.id)}/`;
         });
 
         // double click
@@ -380,7 +380,7 @@
             const target = document.querySelector(":target");
             if (!target || !target.id || !target.contains(item)) return;
 
-            location.href = `/explorer/${encodeURIComponent(target.id)}/`;
+            location.href = `/${encodeURIComponent(target.id)}/`;
         });
     }
 
