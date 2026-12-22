@@ -13,8 +13,11 @@ const { archive } = Astro.props;
     <div class="wrapper">
         <Category archive={archive} />
         <div class="wrap">
-            {portfolio.map((category, index) =>
-                (archive ? category.archive : !category.archive) ? (
+            {portfolio
+                .filter((category) =>
+                    archive ? category.archive : !category.archive,
+                )
+                .map((category, index) => (
                     <section
                         id={category.id}
                         style={`--categoryBackground: ${category.background}; --selectionBackground: ${category.color}; --categoryColor: ${category.color}; --selectionColor: ${category.background}; --categoryBorderColor: ${category.borderColor}`}
@@ -157,8 +160,7 @@ const { archive } = Astro.props;
                             })}
                         </main>
                     </section>
-                ) : null,
-            )}
+                ))}
         </div>
     </div>
     <p class="archive">
@@ -469,12 +471,10 @@ const { archive } = Astro.props;
             const navigate = () => {
                 const category = button.closest("section");
                 if (!category) return;
-
                 const figures = [
                     ...category.querySelectorAll("figure[data-index]"),
                 ];
                 if (!figures.length) return;
-
                 const direction = Number(button.dataset.direction);
                 const target = category.querySelector("figure:target");
                 const currentIndex = target
@@ -485,7 +485,6 @@ const { archive } = Astro.props;
                 const nextIndex =
                     (currentIndex + direction + figures.length) %
                     figures.length;
-
                 const next = figures[nextIndex];
                 if (next) location.hash = next.id;
             };
@@ -533,7 +532,6 @@ const { archive } = Astro.props;
 
             function onMove(e) {
                 e.preventDefault();
-
                 const distance = startX - e.pageX;
                 const currentStep = Math.trunc(distance / stepSize);
                 const difference = currentStep - lastStep;
@@ -555,7 +553,6 @@ const { archive } = Astro.props;
 
             slider.addEventListener("mousedown", (e) => {
                 if (e.button !== 0) return;
-
                 const figure = slider.querySelector("figure");
                 if (!figure) return;
 

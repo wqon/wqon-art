@@ -11,7 +11,7 @@ const total = portfolio
     );
 ---
 
-<span class="total">{total} works in total</span>
+<span class="total">{total} works</span>
 <nav id="Category">
     <label class="dropdown">
         <input class="toggle" type="checkbox" />
@@ -21,17 +21,18 @@ const total = portfolio
         </div>
     </label>
     <div class="categories">
-        {portfolio.map(
-            (category) =>
-                category.on && (
-                    <a href={`#${category.id}`} data-cursor="pointer">
-                        <span>
-                            {category.title} (
-                            {category.items.filter((item) => item.on).length})
-                        </span>
-                    </a>
-                ),
-        )}
+        {portfolio
+            .filter((category) =>
+                archive ? category.archive : !category.archive,
+            )
+            .map((category) => (
+                <a href={`#${category.id}`} data-cursor="pointer">
+                    <span>
+                        {category.title} (
+                        {category.items.filter((item) => item.on).length})
+                    </span>
+                </a>
+            ))}
     </div>
 </nav>
 

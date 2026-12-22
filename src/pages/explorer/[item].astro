@@ -1,5 +1,47 @@
 ---
-export function getStaticPaths() {
-    return [];
+import portfolio from "../../data/portfolio.json";
+import Explorer from "../../components/portfolio/gallery/_Explorer.astro";
+
+export async function getStaticPaths() {
+    const items = portfolio.flatMap((category) =>
+        category.items
+            .filter((item) => item.on)
+            .map((item) => ({ category, item })),
+    );
+
+    return items.map(({ category, item }, index) => ({
+        params: { item: String(item.id) },
+        props: {
+            category,
+            item,
+            position: index + 1,
+            total: items.length,
+        },
+    }));
 }
+
+const { category, item, position, total } = Astro.props;
 ---
+
+<Explorer
+    title={item.title}
+    description={item.caption}
+    theme={category.background}
+    canon={`/explorer/${item.id}`}
+    ogTitle={`Work: ${item.title} by WQON`}
+    ogDescription={item.caption}
+    ogImage={item.src}
+    background={category.background}
+    color={category.color}
+    border={category.border}
+    position={position}
+    total={total}
+    itemid={item.id}
+    left={}
+    right={}
+    src={item.src}
+    alt={item.alt}
+    caption={item.caption}
+    cta={item.cta}
+    href={item.href}
+/>

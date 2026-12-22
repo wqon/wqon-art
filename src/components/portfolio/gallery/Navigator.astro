@@ -1,9 +1,8 @@
 ---
-import portfolio from "../../../data/portfolio.json";
 import Switch from "./Switch.astro";
 
-const { category, categoryid, color } = Astro.props;
-const items = category.items.filter((item: any) => item.on).length;
+const { category, categoryid } = Astro.props;
+const total = category.items.filter((item: any) => item.on).length;
 ---
 
 <aside id="Navigator">
@@ -18,7 +17,7 @@ const items = category.items.filter((item: any) => item.on).length;
                 <div class="icon" />
             </button>
             <p class="position">
-                ( <span id="Position">0</span>/{items} )
+                ( <span id="Position">0</span>/{total} )
             </p>
             <button
                 class="right"

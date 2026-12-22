@@ -1,6 +1,6 @@
 ---
-import "./global.css";
-import "./fontface.css";
+import "../../../lib/global.css";
+import "../../../lib/fontface.css";
 import Credit from "../../Credit.astro";
 import Head from "../../Head.astro";
 import Cursor from "../../Cursor.astro";
@@ -14,8 +14,11 @@ const {
     ogTitle,
     ogDescription,
     ogImage,
+    background,
+    color,
+    border,
     position,
-    items,
+    total,
     itemid,
     left,
     right,
@@ -31,7 +34,7 @@ const {
 <Credit />
 <html lang="en">
     <Head
-        title={title}
+        altTitle={`${title} by WQON`}
         description={description}
         theme={theme}
         canon={canon}
@@ -39,51 +42,216 @@ const {
         ogDescription={ogDescription}
         ogImage={ogImage}
     />
-    <body>
-        <article>
+    <body style={`--exBackground: ${background};--exColor: ${color};`}>
+        <article id="Explorer">
+            <figure>
+                <img
+                    class="item"
+                    style={`border: ${border ? "var(--border)" : "none"}; border-color: var(--exColor);`}
+                    src={src}
+                    alt={alt}
+                />
+                <figcaption>
+                    <h1>{title}</h1>
+                    <p>
+                        {caption}{" "}
+                        {cta && (
+                            <a href={href} data-cursor="pointer">
+                                {cta}
+                            </a>
+                        )}
+                    </p>
+                </figcaption>
+            </figure>
             <nav>
                 <button
                     class="copy"
+                    data-cursor="pointer"
                     data-clipboard={`https://wqon.art/explorer/${itemid}/`}
                 >
                     <div class="icon" />
                 </button>
-                <p class="position">
-                    {position}/{items}
-                </p>
-                <a class="close" href={`https://wqon.art/${itemid}`}>
-                    <div class="icon" />
-                </a>
-                <a
-                    class="left"
-                    href={`https://wqon.art/explorer/${left}/`}
-                    data-cursor="pointer"
-                >
-                    <div class="icon" />
-                </a>
-                <a
-                    class="right"
-                    href={`https://wqon.art/explorer/${right}/`}
-                    data-cursor="pointer"
-                >
+                <div id="Navigator">
+                    <a
+                        class="left"
+                        href={`https://wqon.art/explorer/${left}/`}
+                        data-cursor="pointer"
+                    >
+                        <div class="icon" />
+                    </a>
+                    <p class="position">
+                        ( {position}/{total} )
+                    </p>
+                    <a
+                        class="right"
+                        href={`https://wqon.art/explorer/${right}/`}
+                        data-cursor="pointer"
+                    >
+                        <div class="icon" />
+                    </a>
+                </div>
+                <a class="close" href={`/#${itemid}`} data-cursor="pointer">
                     <div class="icon" />
                 </a>
             </nav>
-            <figure>
-                <img src={src} alt={alt} />
-                <figcaption>
-                    <h1>{title}</h1>
-                    <p>
-                        {caption} {cta && <a href={href}>{cta}</a>}
-                    </p>
-                </figcaption>
-            </figure>
         </article>
     </body>
     <Cursor />
-    <Border />
+    <Border color="var(--exColor);" />
 </html>
 
-<style is:global></style>
+<style is:global>
+    ::selection {
+        background: var(--exColor);
+        color: var(--exBackground);
+    }
+    body {
+        background: var(--exBackground);
+        color: var(--exColor);
+        user-select: none;
+    }
+    #Explorer {
+        width: 100wv;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    figure {
+        width: 100%;
+        max-width: 768px;
+        display: block;
+        padding: var(--gap);
+    }
+    .item {
+        min-width: 100%;
+        width: 100%;
+        height: auto;
+        border-radius: var(--r);
+    }
+    figcaption {
+        text-align: center;
+        user-select: text;
+        zoom: 0.75;
+        margin-top: var(--gap);
+    }
+    h1 {
+        font-size: var(--h3);
+    }
+    a {
+        color: var(--exColor) !important;
+    }
+
+    /* NAV ----> */
+    nav {
+        --exzoom: 4;
+        width: 100%;
+        position: fixed;
+        bottom: 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: var(--gap);
+    }
+    .copy {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .copy .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/hash.png");
+        mask-size: 7px 14px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--exColor);
+        zoom: var(--exzoom);
+    }
+    .copy:active .icon {
+        translate: 0 1px;
+    }
+    .copied .icon {
+        mask-position: 0px -7px;
+    }
+    #Navigator {
+        display: flex;
+        flex-direction: row;
+        justify-centent: center;
+        align-items: center;
+    }
+    .left {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .left .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/arrows.png");
+        mask-size: 7px 28px;
+        mask-position: 0px 0px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--exColor);
+        zoom: var(--exzoom);
+    }
+    .left:active .icon {
+        translate: 0 1px;
+    }
+    .position {
+        width: var(--96);
+        display: block;
+        font-size: var(--m);
+        line-height: 0;
+        text-align: center;
+        opacity: 0.5;
+    }
+    .right {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .right .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/arrows.png");
+        mask-size: 7px 28px;
+        mask-position: 0px -7px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--exColor);
+        zoom: var(--exzoom);
+    }
+    .right:active .icon {
+        translate: 0 1px;
+    }
+    .close {
+        width: max-content;
+        aspect-ratio: 1;
+        display: block;
+        background: var(--void);
+    }
+    .close .icon {
+        width: 7px;
+        aspect-ratio: 1;
+        mask-image: url("/assets/cancel.png");
+        mask-size: 7px 35px;
+        mask-position: 0px -7px;
+        mask-repeat: no-repeat;
+        image-rendering: pixelated;
+        background: var(--exColor);
+        zoom: var(--exzoom);
+    }
+    .close:active .icon {
+        translate: 0 1px;
+    }
+</style>
 
 <script is:inline></script>
