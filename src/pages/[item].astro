@@ -1,6 +1,6 @@
 ---
-import portfolio from "../../data/portfolio.json";
-import Explorer from "../../components/portfolio/gallery/_Explorer.astro";
+import portfolio from "../data/portfolio.json";
+import Explorer from "../components/portfolio/gallery/_Explorer.astro";
 
 export async function getStaticPaths() {
     const items = portfolio.flatMap((category) =>
