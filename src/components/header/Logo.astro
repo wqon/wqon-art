@@ -58,34 +58,39 @@
 </style>
 
 <script is:inline>
-    document.querySelectorAll("#Logo").forEach((logo) => {
-        const wn = logo.querySelector(".wn");
+    document.addEventListener("astro:page-load", () => {
+        const wn = document.querySelectorAll("#Logo");
+        if (!wn) return;
 
-        setTimeout(() => {
-            wn.classList.remove("home");
-            wn.style.setProperty("mask-position", "0px 0px");
+        wn.forEach((logo) => {
+            const wn = logo.querySelector(".wn");
 
-            let animation;
+            setTimeout(() => {
+                wn.classList.remove("home");
+                wn.style.setProperty("mask-position", "0px 0px");
 
-            logo.addEventListener("mouseenter", () => {
-                animation = wn.animate(
-                    [
-                        { maskPosition: "0px 0px" },
-                        { maskPosition: "0px -49px" },
-                    ],
-                    {
-                        duration: 700,
-                        easing: "steps(7, end)",
-                        fill: "forwards",
-                    },
-                );
-            });
+                let animation;
 
-            logo.addEventListener("mouseleave", () => {
-                if (animation) {
-                    animation.reverse();
-                }
-            });
-        }, 1700);
+                logo.addEventListener("mouseenter", () => {
+                    animation = wn.animate(
+                        [
+                            { maskPosition: "0px 0px" },
+                            { maskPosition: "0px -49px" },
+                        ],
+                        {
+                            duration: 700,
+                            easing: "steps(7, end)",
+                            fill: "forwards",
+                        },
+                    );
+                });
+
+                logo.addEventListener("mouseleave", () => {
+                    if (animation) {
+                        animation.reverse();
+                    }
+                });
+            }, 1700);
+        });
     });
 </script>
