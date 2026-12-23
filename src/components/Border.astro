@@ -1,8 +1,12 @@
 ---
-const { color } = Astro.props;
+const { color, full } = Astro.props;
 ---
 
-<div id="Border" style={`--color: ${color ? color : "var(--dark);"}`} />
+<div
+    id="Border"
+    class={full && "full"}
+    style={`--color: ${color ? color : "var(--dark)"};`}
+/>
 
 <style>
     #Border {
@@ -13,7 +17,9 @@ const { color } = Astro.props;
         border-color: var(--color);
         pointer-events: none;
     }
-
+    .full {
+        border: var(--border);
+    }
     @media /* desktop */ (width > 768px) {
         #Border {
             border: var(--border);
