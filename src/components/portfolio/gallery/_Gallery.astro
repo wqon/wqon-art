@@ -9,7 +9,7 @@ const { archive } = Astro.props;
 ---
 
 <Keyboard />
-<article id="Gallery">
+<article id="Gallery" style={archive && "border: none !important;"}>
     <div class="wrapper">
         <Category archive={archive} />
         <div class="wrap">
@@ -41,123 +41,103 @@ const { archive } = Astro.props;
                             categoryid={category.id}
                         />
                         <main data-cursor="grab" tabindex="-1">
-                            {category.items.map((item, index) => {
-                                const isImage =
-                                    /\.(png|jpe?g|gif|webp|avif)$/i.test(
-                                        item.src,
-                                    );
-                                const isVideo = /\.(mp4|webm|mov)$/i.test(
-                                    item.src,
-                                );
-
-                                return (
-                                    <>
-                                        <figure
-                                            id={item.id}
-                                            data-index={index + 1}
-                                        >
-                                            {item.on && isImage ? (
-                                                <div class="fullitem">
-                                                    <a
-                                                        class="id"
-                                                        href={`#${item.id}`}
-                                                        data-astro-reload
-                                                    >
-                                                        <img
-                                                            class={
-                                                                item.pixelated
-                                                                    ? "item"
-                                                                    : "hd item"
-                                                            }
-                                                            style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                            src={item.src}
-                                                            alt={item.alt}
-                                                            width={item.width}
-                                                            height={item.height}
-                                                        />
-                                                    </a>
-                                                    <Options
-                                                        itemid={item.id}
-                                                        cta={item.cta || null}
-                                                        href={item.href || null}
-                                                    />
-                                                </div>
-                                            ) : isVideo ? (
-                                                <div class="fullitem videoWrap">
-                                                    <a
-                                                        class="id"
-                                                        href={`#${item.id}`}
-                                                        data-astro-reload
-                                                    >
-                                                        <video
-                                                            class="item video"
-                                                            style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                            width={item.width}
-                                                            height={item.height}
-                                                            poster={item.alt}
-                                                            muted
-                                                            loop
-                                                            controls
-                                                            playsinline
-                                                            preload="none"
-                                                            tabindex="-1"
-                                                        >
-                                                            <source
-                                                                src={item.src}
-                                                                type="video/mp4"
-                                                            />
-                                                            <img
-                                                                class={
-                                                                    item.pixelated
-                                                                        ? "item"
-                                                                        : "hd item"
-                                                                }
-                                                                style={`border: ${category.border ? "var(--border)" : "none"};`}
-                                                                src={item.src}
-                                                                width={
-                                                                    item.width
-                                                                }
-                                                                height={
-                                                                    item.height
-                                                                }
-                                                            />
-                                                        </video>
-                                                    </a>
-                                                    <Options
-                                                        itemid={item.id}
-                                                        background={
-                                                            category.background
-                                                        }
-                                                        color={category.color}
-                                                        borderColor={
-                                                            category.borderColor
-                                                        }
-                                                        cta={item.cta || null}
-                                                        href={item.href || null}
-                                                        video
-                                                    />
-                                                </div>
-                                            ) : null}
+                            {category.items.map((item, index) => (
+                                <figure id={item.id} data-index={index + 1}>
+                                    {item.on && item.video ? (
+                                        <div class="fullitem videoWrap">
                                             <a
                                                 class="id"
                                                 href={`#${item.id}`}
-                                                tabindex="-1"
                                                 data-astro-reload
                                             >
-                                                <figcaption>
-                                                    <h3>{item.title}</h3>
-                                                    <p>
-                                                        {archive
-                                                            ? `${item.year}; `
-                                                            : null}
-                                                        {item.caption}
-                                                    </p>
-                                                </figcaption>
+                                                <video
+                                                    class="item video"
+                                                    style={`border: ${category.border ? "var(--border)" : "none"};`}
+                                                    width={item.width}
+                                                    height={item.height}
+                                                    poster={item.src}
+                                                    muted
+                                                    loop
+                                                    controls
+                                                    playsinline
+                                                    preload="none"
+                                                    tabindex="-1"
+                                                >
+                                                    <source
+                                                        src={item.video}
+                                                        type="video/mp4"
+                                                    />
+                                                    <img
+                                                        class={
+                                                            item.pixelated
+                                                                ? "item"
+                                                                : "hd item"
+                                                        }
+                                                        style={`border: ${category.border ? "var(--border)" : "none"};`}
+                                                        src={item.src}
+                                                        alt={item.alt}
+                                                        width={item.width}
+                                                        height={item.height}
+                                                    />
+                                                </video>
                                             </a>
-                                        </figure>
-                                    </>
-                                );
-                            })}
+                                            <Options
+                                                itemid={item.id}
+                                                background={category.background}
+                                                color={category.color}
+                                                borderColor={
+                                                    category.borderColor
+                                                }
+                                                cta={item.cta || null}
+                                                href={item.href || null}
+                                                video
+                                            />
+                                        </div>
+                                    ) : (
+                                        <div class="fullitem">
+                                            <a
+                                                class="id"
+                                                href={`#${item.id}`}
+                                                data-astro-reload
+                                            >
+                                                <img
+                                                    class={
+                                                        item.pixelated
+                                                            ? "item"
+                                                            : "hd item"
+                                                    }
+                                                    style={`border: ${category.border ? "var(--border)" : "none"};`}
+                                                    src={item.src}
+                                                    alt={item.alt}
+                                                    width={item.width}
+                                                    height={item.height}
+                                                />
+                                            </a>
+                                            <Options
+                                                itemid={item.id}
+                                                cta={item.cta || null}
+                                                href={item.href || null}
+                                            />
+                                        </div>
+                                    )}
+                                    <a
+                                        class="id"
+                                        href={`#${item.id}`}
+                                        tabindex="-1"
+                                        data-astro-reload
+                                    >
+                                        <figcaption>
+                                            <h3>{item.title}</h3>
+                                            <p>
+                                                {archive
+                                                    ? `${item.year}; `
+                                                    : null}
+                                                {item.caption}
+                                            </p>
+                                        </figcaption>
+                                    </a>
+                                </figure>
+                            ))}
                         </main>
                     </section>
                 ))}

@@ -231,8 +231,8 @@
             if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
             if (e.target.closest("input, textarea, select, [contenteditable]"))
                 return;
-            e.preventDefault();
             if (e.repeat) return;
+            e.preventDefault();
             const direction = e.key === "ArrowLeft" ? -1 : 1;
 
             function navigate() {
@@ -284,8 +284,8 @@
             if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
             if (e.target.closest("input, textarea, select, [contenteditable]"))
                 return;
-            e.preventDefault();
             if (e.repeat) return;
+            e.preventDefault();
             const direction = e.key === "ArrowUp" ? -1 : 1;
 
             function navigate() {
@@ -332,7 +332,7 @@
             if (e.repeat) return;
             const target = document.querySelector("figure:target");
             if (!target || !target.id) return;
-            const url = `https://wqon.art/explorer/${encodeURIComponent(target.id)}/`;
+            const url = `https://wqon.art/${encodeURIComponent(target.id)}/`;
 
             navigator.clipboard
                 .writeText(url)
@@ -365,7 +365,7 @@
             if (e.key !== " ") return;
             if (e.target.closest("input, textarea, select, [contenteditable]"))
                 return;
-            const target = document.querySelector(":target");
+            const target = document.querySelector("figure:target");
             if (!target || !target.id) return;
             e.preventDefault();
             if (e.repeat) return;

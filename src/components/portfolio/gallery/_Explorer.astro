@@ -9,6 +9,7 @@ import Border from "../../Border.astro";
 const {
     title,
     description,
+    caption,
     theme,
     canon,
     ogTitle,
@@ -17,14 +18,17 @@ const {
     background,
     color,
     border,
+    borderColor,
     position,
     total,
     itemid,
     left,
     right,
     src,
+    video,
     alt,
-    caption,
+    width,
+    height,
     cta,
     href,
 } = Astro.props;
@@ -45,12 +49,39 @@ const {
     <body style={`--exBackground: ${background};--exColor: ${color};`}>
         <article id="Explorer">
             <figure>
-                <img
-                    class="item"
-                    style={`border: ${border ? "var(--border)" : "none"}; border-color: var(--exColor);`}
-                    src={src}
-                    alt={alt}
-                />
+                <div class="wrapper">
+                    {video ? (
+                        <video
+                            class="item video"
+                            style={`border: ${border ? "var(--border)" : "none"}; border-color: var(--exColor);`}
+                            width={width}
+                            height={height}
+                            poster={src}
+                            muted
+                            loop
+                            autoplay
+                            playsinline
+                            tabindex="-1"
+                        >
+                            <source src={video} type="video/mp4" />
+                            <img
+                                class="item"
+                                style={`border: ${border ? "var(--border)" : "none"}; border-color: var(--exColor);`}
+                                src={src}
+                                alt={alt}
+                                width={width}
+                                height={height}
+                            />
+                        </video>
+                    ) : (
+                        <img
+                            class="item"
+                            style={`border: ${border ? "var(--border)" : "none"}; border-color: var(--exColor);`}
+                            src={src}
+                            alt={alt}
+                        />
+                    )}
+                </div>
                 <figcaption>
                     <h1>{title}</h1>
                     <p>
@@ -72,21 +103,13 @@ const {
                     <div class="icon" />
                 </button>
                 <div id="Navigator">
-                    <a
-                        class="left"
-                        href={`https://wqon.art/${left}/`}
-                        data-cursor="pointer"
-                    >
+                    <a class="left" href={`/${left}`} data-cursor="pointer">
                         <div class="icon" />
                     </a>
                     <p class="position">
                         ( {position}/{total} )
                     </p>
-                    <a
-                        class="right"
-                        href={`https://wqon.art/${right}/`}
-                        data-cursor="pointer"
-                    >
+                    <a class="right" href={`/${right}`} data-cursor="pointer">
                         <div class="icon" />
                     </a>
                 </div>
@@ -97,7 +120,7 @@ const {
         </article>
     </body>
     <Cursor />
-    <Border color="var(--exColor);" />
+    <Border color={borderColor} full />
 </html>
 
 <style is:global>
@@ -111,24 +134,41 @@ const {
         user-select: none;
     }
     #Explorer {
-        width: 100wv;
+        --exzoom: 4;
+        --exgap: calc(var(--exzoom) * 7px + var(--gap) * 2);
+        width: 100vw;
         height: 100vh;
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        flex-direction: row;
         overflow: hidden;
     }
     figure {
-        width: 100%;
-        max-width: 768px;
-        display: block;
-        padding: var(--gap);
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--gap);
+        margin: var(--exgap) 0;
+    }
+    .wrapper {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
     }
     .item {
-        min-width: 100%;
-        width: 100%;
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        width: auto;
         height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
         border-radius: var(--r);
     }
     figcaption {
@@ -136,17 +176,21 @@ const {
         user-select: text;
         zoom: 0.75;
         margin-top: var(--gap);
+        opacity: 0.5;
     }
     h1 {
-        font-size: var(--h3);
+        font-size: var(--l);
+    }
+    p {
+        font-size: var(--m);
     }
     a {
         color: var(--exColor) !important;
+        text-decoration: underline;
     }
 
     /* NAV ----> */
     nav {
-        --exzoom: 4;
         width: 100%;
         position: fixed;
         bottom: 0;
@@ -252,6 +296,78 @@ const {
     .close:active .icon {
         translate: 0 1px;
     }
+
+    @media /* desktop */ (width > 768px) {
+        .wrapper {
+            flex-direction: column;
+        }
+    }
 </style>
 
-<script is:inline></script>
+<script is:inline>
+    function explorerKeyboard() {
+        const explorer = document.querySelector("#Explorer");
+        if (!explorer) return;
+
+        // <-
+        document.addEventListener("keydown", (e) => {
+            if (e.code !== "ArrowLeft") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (e.repeat) return;
+            e.preventDefault();
+            const left = document.querySelector(".left");
+            if (!left) return;
+
+            left.click();
+        });
+
+        // ->
+        document.addEventListener("keydown", (e) => {
+            if (e.code !== "ArrowRight") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (e.repeat) return;
+            e.preventDefault();
+            const right = document.querySelector(".right");
+            if (!right) return;
+
+            right.click();
+        });
+
+        // C
+        document.addEventListener("keydown", (e) => {
+            if (e.code !== "KeyC") return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (e.repeat) return;
+            const copy = document.querySelector(".copy");
+            if (!copy) return;
+
+            copy.click();
+        });
+
+        // " ", ESC
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== " " && e.key !== "Escape") return;
+            if (e.target.closest("input, textarea, select, [contenteditable]"))
+                return;
+            if (e.repeat) return;
+            e.preventDefault();
+            const close = document.querySelector(".close");
+            if (!close) return;
+
+            close.click();
+        });
+
+        // missclick
+        document.addEventListener("click", (e) => {
+            if (e.target.closest("figure, nav")) return;
+            document.querySelector(".close")?.click();
+        });
+    }
+
+    // INIT ---->
+    explorerKeyboard();
+</script>

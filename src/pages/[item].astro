@@ -9,23 +9,30 @@ export async function getStaticPaths() {
             .map((item) => ({ category, item })),
     );
 
-    return items.map(({ category, item }, index) => ({
-        params: { item: String(item.id) },
-        props: {
-            category,
-            item,
-            position: index + 1,
-            total: items.length,
-        },
-    }));
+    return items.map(({ category, item }, index) => {
+        const left = items.at(index - 1)!.item.id;
+        const right = items[(index + 1) % items.length].item.id;
+        return {
+            params: { item: String(item.id) },
+            props: {
+                category,
+                item,
+                left,
+                right,
+                position: index + 1,
+                total: items.length,
+            },
+        };
+    });
 }
 
-const { category, item, position, total } = Astro.props;
+const { category, item, left, right, position, total } = Astro.props;
 ---
 
 <Explorer
     title={item.title}
     description={item.caption}
+    caption={item.caption}
     theme={category.background}
     canon={`/${item.id}`}
     ogTitle={`Work: ${item.title} by WQON`}
@@ -34,14 +41,17 @@ const { category, item, position, total } = Astro.props;
     background={category.background}
     color={category.color}
     border={category.border}
+    borderColor={category.borderColor}
     position={position}
     total={total}
     itemid={item.id}
-    left={}
-    right={}
+    left={left}
+    right={right}
     src={item.src}
+    video={item.video}
     alt={item.alt}
-    caption={item.caption}
+    width={item.width}
+    height={item.height}
     cta={item.cta}
     href={item.href}
 />
