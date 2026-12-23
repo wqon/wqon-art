@@ -38,6 +38,7 @@
 "on": true,
 "id": "",
 "src": "",
+"video": "",
 "title": "",
 "caption": "",
 "alt": "",
