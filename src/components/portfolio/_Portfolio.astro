@@ -19,7 +19,9 @@ import TipJar from "../_widgets/TipJar.astro";
 <style>
     /* <-------- BORDERS --------> */
     :global(#Hero) {
-        box-shadow: 0px -8px 0px 0px var(--passive);
+        box-shadow:
+            0px -8px 0px 0px var(--subpassive),
+            0px 8px 0px 0px var(--subpassive);
     }
     :global(#Keyboard) {
         box-shadow: 0px 8px 0px 0px var(--subpassive);
